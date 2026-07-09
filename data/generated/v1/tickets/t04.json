@@ -1,0 +1,52 @@
+{
+  "doc_id": "t04",
+  "type": "ticket",
+  "seeded_defects": [
+    "conflict-002/side_b"
+  ],
+  "content": {
+    "ticket_id": "TW-48213",
+    "title": "Need to re-query raw events from Q4 2025 for audit",
+    "requester": "Nathan Brecher",
+    "assignee": "aisha",
+    "status": "Resolved",
+    "created_at": "2026-03-12T09:24:00Z",
+    "comments": [
+      {
+        "author": "Nathan Brecher",
+        "ts": "2026-03-12T09:24:00Z",
+        "text": "Hi team — we're going through an internal audit and I need to pull raw event-level data from October and November 2025 out of Ternwave. When I run the query for that range in the Query API I'm getting empty results even though the dashboards clearly show activity for those months. Is something broken on the ingestion side, or am I doing something wrong with the query?"
+      },
+      {
+        "author": "aisha",
+        "ts": "2026-03-12T11:02:00Z",
+        "text": "Hey Nathan, thanks for reaching out! Nothing looks broken on our side — your ingestion has been healthy the whole time. This is more likely a data-retention thing given how far back you're going. Let me loop in our data engineering team to confirm before I give you a wrong answer."
+      },
+      {
+        "author": "aisha",
+        "ts": "2026-03-12T11:05:00Z",
+        "text": "@ingrid — customer is trying to query raw events from Oct/Nov 2025 and getting nothing back, but the aggregated dashboards for that period still render fine. Can you confirm what's expected here?"
+      },
+      {
+        "author": "ingrid",
+        "ts": "2026-03-12T13:40:00Z",
+        "text": "Yep, this is working as intended. We only keep raw events for 30 days — anything older than that exists solely in aggregates. So for Oct/Nov 2025 the individual events are already gone; what you're seeing in the dashboards are the rolled-up aggregates we compute and retain long-term. The Query API only returns actual raw events, which is why that date range comes back empty."
+      },
+      {
+        "author": "aisha",
+        "ts": "2026-03-12T13:58:00Z",
+        "text": "Thanks Ingrid! Nathan — to summarize: raw event-level data is only retained for 30 days, and beyond that we only hold the aggregated metrics. That's why your dashboards still show the trends for those months but the raw event query returns nothing. For the audit, the aggregates are the only source available for that period. Happy to help you pull those if they'd satisfy your auditors."
+      },
+      {
+        "author": "Nathan Brecher",
+        "ts": "2026-03-13T08:15:00Z",
+        "text": "Ah, understood — that makes sense. The aggregate numbers should actually be enough for what the auditors want (they mostly care about monthly totals and unique counts). If you could point me at the best way to export those aggregates for Oct/Nov 2025 that'd be great."
+      },
+      {
+        "author": "aisha",
+        "ts": "2026-03-13T09:30:00Z",
+        "text": "Perfect. You can grab the monthly aggregates straight from the dashboard export (CSV) for that range, or I can send you a saved report scoped to Oct/Nov. Let me know which is easier and I'll set it up. Marking this resolved for now — reopen if you hit any snags with the export!"
+      }
+    ]
+  }
+}

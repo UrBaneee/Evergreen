@@ -1,0 +1,58 @@
+{
+  "doc_id": "s11",
+  "type": "slack",
+  "seeded_defects": [
+    "conflict-002/side_a"
+  ],
+  "content": {
+    "channel": "#data-eng",
+    "topic_summary": "Clarifying how long raw event data is kept before it gets rolled up, prompted by a customer question about historical event access.",
+    "messages": [
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:12:00Z",
+        "text": "hey data folks, quick q — a customer (Brightloom) is asking whether they can pull individual raw events from ~4 months ago. i wasn't sure what our actual retention window is 😅"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:15:00Z",
+        "text": "oh i've wondered this too. is it forever or does it get compressed at some point?"
+      },
+      {
+        "user": "ingrid",
+        "ts": "2026-05-14T09:19:00Z",
+        "text": "it's not forever definitely. gets rolled up eventually. sam would know the exact number off the top of his head"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T09:24:00Z",
+        "text": "yep — we retain raw event data for 90 days before rollup. so anything older than that only exists in the aggregated/rolled-up form, not as individual events."
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:26:00Z",
+        "text": "ahh ok so 4 months ago = past the 90 day window = no dice on raw events?"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T09:27:00Z",
+        "text": "correct. beyond 90 days they'll only be able to see the rollups in dashboards/reports, not query the individual events."
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:29:00Z",
+        "text": "good to know, filing that away for demos too"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:31:00Z",
+        "text": "perfect, that's exactly what i needed. i'll let Brightloom know their recent stuff (<90d) is fine but the older stuff is aggregate only. thanks sam! 🙏"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T09:33:00Z",
+        "text": "np. if they need longer raw retention that's a conversation with sales/solutions, but standard is the 90 days."
+      }
+    ]
+  }
+}

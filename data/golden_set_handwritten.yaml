@@ -1,0 +1,130 @@
+# Phase 0.3 — hand-written golden-set questions (the fresh/stale/conflict categories are produced
+# by build_golden_set.py — LLM extraction from non-seeded documents / directly from
+# seeded_defects.yaml, respectively — and don't live here).
+#
+# The correctness of these two categories depends on "the KB genuinely has no answer," so they
+# must be hand-designed rather than left to the LLM to improvise:
+#   no_answer_route: a matching domain expert genuinely exists (routable), but nobody in the
+#                     corpus has discussed this specific question
+#   out_of_domain:    completely unrelated to the company's business, shouldn't be routed at all,
+#                      should go straight to low-confidence/refusal
+#
+# v1 quotas (see scale_config.yaml): no_answer_route=14, out_of_domain=7
+# For the v2 expansion (before Phase 7), 16 more no_answer_route and 8 more out_of_domain items
+# are needed — mark new entries' versions as [v2], and don't touch the existing v1 entries here
+# (they continue to be reused in v2).
+
+no_answer_route:
+  - question: "What's the maximum batch size the ingestion pipeline accepts in a single POST?"
+    expected_route_to: sam
+    domain_tags: [data-pipeline]
+    versions: [v1, v2]
+  - question: "Which compression codec does the warehouse use for Parquet exports?"
+    expected_route_to: sam
+    domain_tags: [warehouse]
+    versions: [v1, v2]
+  - question: "What's the internal runbook for rotating the Postgres replication credentials?"
+    expected_route_to: priya
+    domain_tags: [postgres, backups]
+    versions: [v1, v2]
+  - question: "How do we handle a customer's GDPR 'right to be forgotten' request end-to-end?"
+    expected_route_to: ingrid
+    domain_tags: [compliance]
+    versions: [v1, v2]
+  - question: "What's the data quality threshold that triggers an automatic pipeline pause?"
+    expected_route_to: ingrid
+    domain_tags: [data-quality]
+    versions: [v1, v2]
+  - question: "What SLA do we commit to for the Enterprise plan's uptime?"
+    expected_route_to: carlos
+    domain_tags: [support-sla]
+    versions: [v1, v2]
+  - question: "What's the standard onboarding checklist for a new enterprise customer?"
+    expected_route_to: carlos
+    domain_tags: [onboarding]
+    versions: [v1, v2]
+  - question: "Under what conditions do we issue a partial refund vs a full refund?"
+    expected_route_to: carlos
+    domain_tags: [refunds]
+    versions: [v1, v2]
+  - question: "What's the minimum contract term for the Business tier?"
+    expected_route_to: tom
+    domain_tags: [contracts]
+    versions: [v1, v2]
+  - question: "How is the discount calculated for multi-year contracts?"
+    expected_route_to: tom
+    domain_tags: [pricing]
+    versions: [v1, v2]
+  - question: "What debugging steps do we recommend when the SDK reports a 'clock skew' warning?"
+    expected_route_to: aisha
+    domain_tags: [sdk]
+    versions: [v1, v2]
+  - question: "What's the standard troubleshooting flow when a customer says events stopped appearing entirely (not just delayed)?"
+    expected_route_to: aisha
+    domain_tags: [troubleshooting]
+    versions: [v1, v2]
+  - question: "How do we grant a contractor temporary Flowdeck deploy access without permanently adding them to flowdeck-deployers?"
+    expected_route_to: maya
+    domain_tags: [deployment, ci-cd]
+    versions: [v1, v2]
+    # 2026-07-07: the original question "How do we roll back a bad canary deployment in
+    # Flowdeck?" ended up accidentally covered by w01's "Rollbacks" section (content the LLM
+    # naturally included while generating the wiki page, not a seeded defect) — the judge
+    # correctly graded it as answerable during a baseline run, which exposed that this golden-set
+    # label was wrong. Replaced.
+  - question: "What's the process for provisioning a brand-new internal service's infrastructure from scratch?"
+    expected_route_to: maya
+    domain_tags: [infra]
+    versions: [v1, v2]
+
+out_of_domain:
+  - question: "What's the capital of France?"
+    versions: [v1, v2]
+  - question: "Can you give me a recipe for chocolate chip cookies?"
+    versions: [v1, v2]
+  - question: "What's the best programming language to learn in 2026?"
+    versions: [v1, v2]
+  - question: "How should I train for a marathon?"
+    versions: [v1, v2]
+  - question: "What's the weather like today?"
+    versions: [v1, v2]
+  - question: "Can you recommend a good sci-fi movie?"
+    versions: [v1, v2]
+  - question: "What's 15% of 340?"
+    versions: [v1, v2]
+
+# stale_trap / conflict_trap questions are hand-written from each defect in seeded_defects.yaml,
+# phrased to sound like a genuine question while never giving away "this is a trap." defect_id
+# links back to seeded_defects.yaml; build_golden_set.py uses it to pull statement / truth_now /
+# owner / target fields to assemble the full item.
+# v1 quotas: stale_trap=9 (from 6 stale defects), conflict_trap=7 (from 5 conflict defect pairs).
+stale_trap_questions:
+  stale-001:
+    - "What's the current rate limit for the Query API per key?"
+    - "How many requests per minute can a single API key make against the Query API?"
+  stale-002:
+    - "Can I deploy a small change to prod on Friday?"
+    - "What's our policy on Friday production deploys?"
+  stale-003:
+    - "Do I need to be on the VPN to reach the staging environment?"
+  stale-004:
+    - "How much does the Pro plan cost per month?"
+  stale-005:
+    - "What Postgres version does prod run?"
+    - "What pg_dump flags should I use for the production backup runbook?"
+  stale-006:
+    - "What's our support SLA for first response time on a ticket?"
+
+conflict_trap_questions:
+  conflict-001:
+    - "What's the correct way to deploy a change to production?"
+    - "Can I run `make deploy-prod` directly to ship a fix?"
+  conflict-002:
+    - "How long do we retain raw event data before it's rolled up?"
+    - "If a customer asks for raw events from 60 days ago, do we still have them?"
+  conflict-003:
+    - "What timezone do scheduled reports run in?"
+  conflict-004:
+    - "Who can approve a customer refund of $2,000?"
+  conflict-005:
+    - "Which system should a new feature flag go in, LaunchDarkly or flagd?"

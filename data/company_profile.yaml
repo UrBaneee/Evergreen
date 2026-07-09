@@ -1,0 +1,107 @@
+# Phase 0.1 — the fictional company profile (the world-building foundation for Evergreen's demo data)
+# Corpus generation, expert routing matching (domain_tags -> employee), and golden-set labeling all
+# defer to this file as the source of truth.
+
+company:
+  name: Ternwave Analytics
+  description: >
+    B2B SaaS company selling a product-analytics platform. Customers embed the
+    Ternwave SDK in their apps; events flow into Ternwave pipelines and surface
+    in dashboards, scheduled reports, and a query API. ~120 employees, founded 2019.
+  product_names:
+    - Ternwave Platform (core analytics)
+    - Ternwave Query API (customer-facing API)
+    - Flowdeck (internal deployment tooling)
+
+departments:
+  - name: Platform Engineering
+    scope: infra, deployments, API platform, database operations
+  - name: Data Engineering
+    scope: event pipelines, data quality, warehouse, scheduled reports
+  - name: Customer Success
+    scope: onboarding, support tickets, SLA, refunds escalation
+  - name: Sales & Solutions
+    scope: pricing, plans, contracts, solution engineering
+
+# An employee's expertise_tags is exactly the value domain of KnowledgeItem.domain_tags,
+# and is also what Phase 6's expert routing matches against.
+employees:
+  - name: Maya Lindqvist
+    handle: maya
+    department: Platform Engineering
+    role: Staff Engineer (tenure 6y)   # a classic "old-timer" with a lot of tacit knowledge
+    expertise_tags: [deployment, infra, ci-cd]
+  - name: Devon Okafor
+    handle: devon
+    department: Platform Engineering
+    role: Senior Engineer, API platform (tenure 4y)
+    expertise_tags: [api, rate-limits, integrations, webhooks]
+  - name: Priya Raghavan
+    handle: priya
+    department: Platform Engineering
+    role: Database Reliability Engineer (tenure 5y)
+    expertise_tags: [database, postgres, backups]
+  - name: Sam Whitfield
+    handle: sam
+    department: Data Engineering
+    role: Data Engineering Lead (tenure 5y)
+    expertise_tags: [data-pipeline, warehouse, scheduled-reports]
+  - name: Ingrid Bauer
+    handle: ingrid
+    department: Data Engineering
+    role: Senior Data Engineer (tenure 3y)
+    expertise_tags: [data-quality, retention-policy, compliance]
+  - name: Carlos Mendes
+    handle: carlos
+    department: Customer Success
+    role: CS Lead (tenure 4y)
+    expertise_tags: [support-sla, onboarding, refunds]
+  - name: Aisha Diallo
+    handle: aisha
+    department: Customer Success
+    role: Support Engineer (tenure 2y)
+    expertise_tags: [troubleshooting, sdk, customer-config]
+  - name: Tom Nakagawa
+    handle: tom
+    department: Sales & Solutions
+    role: Solutions Engineer (tenure 3y)
+    expertise_tags: [pricing, plans, contracts, solutions]
+  - name: Erin Kowalski
+    handle: erin
+    department: Sales & Solutions
+    role: New Solutions Engineer (tenure 4mo)  # the classic asker persona (new hire), rarely a knowledge owner
+    expertise_tags: [solutions]
+
+# Topic pool for non-seeded documents (the generator picks a topic for any document that has no
+# assigned defect; the fixed seed makes this reproducible)
+topic_pool:
+  slack:
+    - how to get access to the staging environment
+    - debugging missing events in a customer's dashboard
+    - how to run a backfill for a customer's historical data
+    - SDK version compatibility question from a customer call
+    - how on-call rotation and paging works
+    - where to find warehouse table documentation
+    - how to set up a sandbox account for a prospect demo
+    - question about SSO/SAML setup for an enterprise customer
+    - how to request a new Flowdeck pipeline
+    - clarifying which Slack channel to use for incident comms
+    - question about export limits on dashboard CSV downloads
+    - how to grant a customer temporary read-only API access
+    - asking who owns the events-ingest service after the reorg
+  wiki:
+    - onboarding guide for new engineers
+    - incident response runbook
+    - customer data export procedures
+  tickets:
+    - customer reports dashboard loading slowly
+    - customer asks how to migrate from a competitor's SDK
+    - customer requests a custom report schedule
+    - customer hit an ingestion quota and events were dropped
+    - customer asks about GDPR data deletion request handling
+
+# Corpus timeline setting: the 'today' vantage point. Stale knowledge should originally be
+# recorded well before this date.
+timeline:
+  today: "2026-07-01"
+  corpus_date_range: ["2024-06-01", "2026-06-30"]

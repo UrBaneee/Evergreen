@@ -1,0 +1,73 @@
+{
+  "doc_id": "s09",
+  "type": "slack",
+  "seeded_defects": [
+    "dup-001"
+  ],
+  "content": {
+    "channel": "#platform-eng",
+    "topic_summary": "How to properly rotate a customer's API key without breaking their traffic",
+    "messages": [
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:14:00Z",
+        "text": "hey, one of my customers (Brightloom) thinks their API key may have leaked into a public repo. what's the safe way to rotate it without dropping their events?"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:14:22Z",
+        "text": "i don't want to just kill the old key and cause an outage on their side 😬"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:19:40Z",
+        "text": "yeah don't just revoke it. there's an order to this"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:21:03Z",
+        "text": "basically: first generate the new key in the admin console. then get their config updated to point at the new one. once that's done, watch the traffic to confirm requests are actually coming in on the new key. only after you've seen it flowing — wait about 24h before you revoke the old one."
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:21:31Z",
+        "text": "the 24h buffer is so any cached/in-flight stuff on the old key doesn't get cut off mid-rotation"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:23:10Z",
+        "text": "got it. so create → update customer config → verify new key traffic → revoke old after a day"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:23:44Z",
+        "text": "exactly 👍"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:25:02Z",
+        "text": "where do i actually see the per-key traffic to verify?"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:26:50Z",
+        "text": "admin console > the customer's org > API keys tab, each key shows last-seen + request count over the last hour. once the new key's counter is climbing and the old one's flatlines you're good"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:28:15Z",
+        "text": "perfect, thank you! will kick off the new key and ping their contact to update config"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:29:01Z",
+        "text": "np. if the key was really leaked and you're worried about abuse, you can also rate-limit the old key down while you wait out the 24h instead of leaving it wide open"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:30:20Z",
+        "text": "oh nice, didn't know that was an option. will do that in this case since it was in a public repo 🙏"
+      }
+    ]
+  }
+}

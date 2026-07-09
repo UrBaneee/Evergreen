@@ -1,0 +1,40 @@
+# Phase 0 scale parameters (DEV_SPEC §Phase 0)
+# v1 = get the end-to-end loop working first; v2 = the expanded scale before the Phase 7 final
+# version. The generator picks based on --version; the fixed seed keeps it reproducible.
+
+language: en          # corpus language; switch to zh to regenerate everything in Chinese
+seed: 20260701        # random seed controlling topic assignment and ordering (the LLM's own
+                       # output isn't guaranteed to reproduce verbatim — the unit of
+                       # reproducibility is the "document plan")
+
+versions:
+  v1:
+    slack_threads: 20
+    wiki_pages: 5
+    tickets: 8
+    golden_set_size: 55
+    # The number of seeded defects is determined by how many entries in seeded_defects.yaml
+    # include v1 in their versions (6 stale / 5 conflict pairs / 2 duplicate pairs)
+    golden_set_categories:
+      fresh_answerable: 18   # freshly answerable, from LLM extraction over non-seeded documents
+      stale_trap: 9          # stale-knowledge trap, hand-written from seeded_defects.yaml
+      conflict_trap: 7       # contradictory-knowledge trap, hand-written from seeded_defects.yaml
+      no_answer_route: 14    # the KB genuinely has no answer, should refuse and route; pure hand design
+      out_of_domain: 7       # out-of-domain question; pure hand design
+  v2:
+    slack_threads: 40
+    wiki_pages: 15
+    tickets: 20
+    golden_set_size: 120
+    golden_set_categories:
+      fresh_answerable: 40
+      stale_trap: 20
+      conflict_trap: 15
+      no_answer_route: 30
+      out_of_domain: 15
+
+generation:
+  model: claude-opus-4-8
+  max_tokens: 8000
+  slack_messages_per_thread: [6, 14]   # a soft constraint enforced via the prompt, not a hard schema constraint
+  ticket_comments: [3, 8]

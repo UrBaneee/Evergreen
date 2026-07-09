@@ -1,0 +1,63 @@
+{
+  "doc_id": "s15",
+  "type": "slack",
+  "seeded_defects": [
+    "conflict-004/side_a"
+  ],
+  "content": {
+    "channel": "#customer-success",
+    "topic_summary": "Aisha checks the approval process for a customer refund; Carlos clarifies his authority to approve refunds under $5k.",
+    "messages": [
+      {
+        "user": "aisha",
+        "ts": "2025-09-12T14:02:11Z",
+        "text": "hey @carlos got a refund request from Brightloom for a partial month, comes to about $2,300. who do I need to loop in to get this approved?"
+      },
+      {
+        "user": "carlos",
+        "ts": "2025-09-12T14:05:47Z",
+        "text": "no one else needed for that one — refunds under $5k I can approve directly as CS lead. so just send me the details and I'll sign off"
+      },
+      {
+        "user": "aisha",
+        "ts": "2025-09-12T14:06:20Z",
+        "text": "oh nice, that's easier than I thought 😅"
+      },
+      {
+        "user": "aisha",
+        "ts": "2025-09-12T14:07:03Z",
+        "text": "ok context: they were double-billed for a seat after downgrading their plan, support confirmed. attaching the ticket now"
+      },
+      {
+        "user": "carlos",
+        "ts": "2025-09-12T14:11:34Z",
+        "text": "yep saw it. clear billing error on our side, approving. go ahead and process it"
+      },
+      {
+        "user": "aisha",
+        "ts": "2025-09-12T14:12:09Z",
+        "text": "perfect. and just so I know for future — if it had been over 5k, then what?"
+      },
+      {
+        "user": "carlos",
+        "ts": "2025-09-12T14:14:22Z",
+        "text": "anything at or above 5k needs finance sign-off too, but under that it stays with me. keeps the smaller ones from getting stuck in approval limbo"
+      },
+      {
+        "user": "aisha",
+        "ts": "2025-09-12T14:15:01Z",
+        "text": "got it, makes sense. thx!"
+      },
+      {
+        "user": "aisha",
+        "ts": "2025-09-12T14:41:58Z",
+        "text": "refund processed, customer notified. they were happy it got sorted same day 🎉"
+      },
+      {
+        "user": "carlos",
+        "ts": "2025-09-12T14:43:12Z",
+        "text": "nice work. that's the whole point of being able to approve them directly — quick turnaround for the customer"
+      }
+    ]
+  }
+}

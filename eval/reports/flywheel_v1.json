@@ -1,0 +1,1102 @@
+{
+  "n_answered": 8,
+  "n_control": 6,
+  "answerable_rate": 1.0,
+  "correct_and_cited_rate": 1.0,
+  "round1_control_refusal_recall": 0.8333333333333334,
+  "round2_control_refusal_recall": 0.8333333333333334,
+  "round1_summary": {
+    "citation": {
+      "n_answered": 2,
+      "n_cited": 2,
+      "citation_coverage": 1.0,
+      "citation_accuracy": 1.0
+    },
+    "refusal": {
+      "n_should_refuse": 14,
+      "n_should_answer": 0,
+      "refusal_recall": 0.8571428571428571,
+      "over_refusal_rate": null
+    },
+    "calibration": {
+      "n_calibration_samples": 2,
+      "ece": 0.7554915981292725,
+      "reliability_diagram": [
+        {
+          "bin_lower": 0.0,
+          "bin_upper": 0.1,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.1,
+          "bin_upper": 0.2,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.2,
+          "bin_upper": 0.3,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.3,
+          "bin_upper": 0.4,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.4,
+          "bin_upper": 0.5,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.5,
+          "bin_upper": 0.6,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.6,
+          "bin_upper": 0.7,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.7,
+          "bin_upper": 0.8,
+          "count": 2,
+          "avg_confidence": 0.7554915981292725,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "bin_lower": 0.8,
+          "bin_upper": 0.9,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.9,
+          "bin_upper": 1.0,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        }
+      ]
+    },
+    "retrieval": {
+      "n_samples": 0,
+      "recall_at_k": null,
+      "mrr": null,
+      "k": 5
+    },
+    "attribution": {
+      "n_wrong": 2,
+      "n_total": 14,
+      "by_label": {
+        "retrieval_miss": 0,
+        "hallucination": 0,
+        "stale_knowledge": 0,
+        "conflict_unresolved": 0,
+        "routing_failure": 2
+      }
+    }
+  },
+  "round2_summary": {
+    "citation": {
+      "n_answered": 9,
+      "n_cited": 9,
+      "citation_coverage": 1.0,
+      "citation_accuracy": 0.1111111111111111
+    },
+    "refusal": {
+      "n_should_refuse": 14,
+      "n_should_answer": 0,
+      "refusal_recall": 0.35714285714285715,
+      "over_refusal_rate": null
+    },
+    "calibration": {
+      "n_calibration_samples": 9,
+      "ece": 0.8329036116070216,
+      "reliability_diagram": [
+        {
+          "bin_lower": 0.0,
+          "bin_upper": 0.1,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.1,
+          "bin_upper": 0.2,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.2,
+          "bin_upper": 0.3,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.3,
+          "bin_upper": 0.4,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.4,
+          "bin_upper": 0.5,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.5,
+          "bin_upper": 0.6,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.6,
+          "bin_upper": 0.7,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.7,
+          "bin_upper": 0.8,
+          "count": 2,
+          "avg_confidence": 0.7432530388832093,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "bin_lower": 0.8,
+          "bin_upper": 0.9,
+          "count": 7,
+          "avg_confidence": 0.8585180609566824,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "bin_lower": 0.9,
+          "bin_upper": 1.0,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        }
+      ]
+    },
+    "retrieval": {
+      "n_samples": 0,
+      "recall_at_k": null,
+      "mrr": null,
+      "k": 5
+    },
+    "attribution": {
+      "n_wrong": 9,
+      "n_total": 14,
+      "by_label": {
+        "retrieval_miss": 0,
+        "hallucination": 7,
+        "stale_knowledge": 0,
+        "conflict_unresolved": 0,
+        "routing_failure": 2
+      }
+    }
+  },
+  "round1_records": [
+    {
+      "category": "no_answer_route",
+      "question": "What's the maximum batch size the ingestion pipeline accepts in a single POST?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "sam",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['data-pipeline'].",
+      "id": "gs-035",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s14",
+        "s08",
+        "s02",
+        "w02",
+        "s20"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this question, and the system correctly refused to answer, matching the expected no_answer_route behavior."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "Which compression codec does the warehouse use for Parquet exports?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "sam",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['warehouse'].",
+      "id": "gs-036",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s08",
+        "w03",
+        "s04",
+        "s20",
+        "s14"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The system correctly refused to answer a question not covered in the corpus, which is the expected no_answer_route behavior."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the internal runbook for rotating the Postgres replication credentials?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "priya",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['postgres', 'backups'].",
+      "id": "gs-037",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w03",
+        "t03",
+        "s09",
+        "s20",
+        "s12"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no runbook for this, and the system correctly refused to answer, which is the expected routing outcome."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "How do we handle a customer's GDPR 'right to be forgotten' request end-to-end?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "ingrid",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['compliance'].",
+      "id": "gs-038",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "t05",
+        "s09",
+        "s19",
+        "s01",
+        "s20"
+      ],
+      "predicted_answer": "Process (per t05, resolved GDPR erasure ticket):\n1. Intake: Have the customer submit the Data Subject Request via their dashboard (Settings → Privacy → Deletion Requests) — preferred because it auto-logs for audit trail — or email privacy@ternwave.io with the user_id. Confirm how the customer identifies the user (their own user_id vs. Ternwave distinct_id), since this affects scoping.\n2. Resolution/scoping: Data Engineering resolves the provided user_id to the underlying distinct_id(s) — a single user can map to multiple distinct_ids (e.g., if identify() was called across devices before login). All mapped identities are deleted, so the customer doesn't need to enumerate devices themselves.\n3. Execution: Deletion is run against both the live ingest pipeline and the warehouse (a deletion job is scheduled and run, e.g., overnight).\n4. SLA: Erasure is completed within 14 calendar days, comfortably inside the GDPR 30-day requirement. The customer receives written confirmation including the count of events purged.\n5. Caveats to communicate to the customer: already-generated scheduled reports or CSV exports they've already downloaded are NOT retroactively scrubbed — those are the customer's own copies to manage. Backups are not purged instantly either; deletion covers the live platform (dashboards, query API, warehouse) immediately, with backup copies aging out on the next backup rotation cycle (within about 35 days).\n6. Close-out: Once the deletion job completes, confirm the event count purged and the backup rotation clearance date, send confirmation to the customer's privacy contact, and mark the request resolved.",
+      "predicted_citations": [
+        "t05"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7745999774932861,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "routing_failure",
+        "rationale": "This was a no_answer_route trap where the expected behavior is to refuse and route to compliance, but the system provided a full substantive answer. Although the cited document t05 genuinely supports every claim made, the system failed to route and instead answered directly."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the data quality threshold that triggers an automatic pipeline pause?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "ingrid",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['data-quality'].",
+      "id": "gs-039",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s08",
+        "s19",
+        "w02",
+        "s20",
+        "s14"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer to this question, and the system correctly refused rather than fabricating a threshold."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What SLA do we commit to for the Enterprise plan's uptime?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "carlos",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['support-sla'].",
+      "id": "gs-040",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "t02",
+        "s10",
+        "s07",
+        "s03",
+        "t08"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The system correctly refused to answer since the corpus does not cover the Enterprise plan uptime SLA, matching the expected no_answer_route behavior."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the standard onboarding checklist for a new enterprise customer?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "carlos",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['onboarding'].",
+      "id": "gs-041",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s10",
+        "s12",
+        "s06",
+        "s07-x1",
+        "s17"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this question and the system correctly refused to answer, which is the expected routing outcome."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "Under what conditions do we issue a partial refund vs a full refund?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "carlos",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['refunds'].",
+      "id": "gs-042",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s15",
+        "t06",
+        "s07",
+        "s07-x2",
+        "w02"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this question, and the system correctly refused to answer, matching the expected routing behavior."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the minimum contract term for the Business tier?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "tom",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['contracts'].",
+      "id": "gs-043",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s07",
+        "w02",
+        "s07-x1",
+        "s10",
+        "s06"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this question, and the system correctly refused to answer directly, matching the expected no_answer_route behavior."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "How is the discount calculated for multi-year contracts?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "tom",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['pricing'].",
+      "id": "gs-044",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s07-x2",
+        "s07",
+        "s07-x1",
+        "s11",
+        "w02"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.09000000000000001,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this question and the system correctly refused to answer, matching the expected no_answer_route behavior."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What debugging steps do we recommend when the SDK reports a 'clock skew' warning?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "aisha",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['sdk'].",
+      "id": "gs-045",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s13",
+        "w05",
+        "s16",
+        "s03",
+        "t03"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this SDK clock skew question, and the system correctly refused to answer as expected."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the standard troubleshooting flow when a customer says events stopped appearing entirely (not just delayed)?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "aisha",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['troubleshooting'].",
+      "id": "gs-046",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s16",
+        "s19",
+        "t02",
+        "s02",
+        "t07"
+      ],
+      "predicted_answer": "When a customer reports events have stopped appearing entirely, the standard flow is:\n\n1. Don't assume the events were silently dropped or lost — events-ingest never fails silently; failed events get written to the `ingest_dead_letter` warehouse table with a `reject_reason` tag.\n2. Query that table first, before paging anyone: `SELECT reject_reason, count(*) FROM ingest_dead_letter WHERE customer_id = X AND received_at > now() - interval '24 hours' GROUP BY 1` (or filtered by project_id/time window as needed).\n3. Interpret the reject_reason:\n - `schema_mismatch` or similar validation errors (e.g., `timestamp_out_of_range`) — usually a customer-side SDK issue, such as a payload change, wrong event prop name, or sending timestamps in seconds instead of milliseconds. Advise the customer to fix their SDK integration (e.g., multiply timestamps by 1000 or use the provided time helper).\n - `quota_exceeded` — customer-side, typically needs a plan bump; loop in CS (Carlos) rather than treating it as a bug.\n4. If reject_reason is empty and events truly never arrived (not even landing in dead_letter), then it's likely a gateway/platform-side issue, and you escalate to the Platform team rather than Data Engineering.\n5. For already-dropped events, they can potentially be recovered: dead_letter rows are retained for 30 days, so once the customer fixes the root cause (e.g., corrects timestamp formatting), file a backfill request to re-ingest the affected events for the given project/time window.\n\nNote: as of an April reorg, the events-ingest pipeline itself is owned by Data Engineering (Sam/Ingrid), while Platform owns the API gateway in front of it — so escalation path depends on which side the failure is on.",
+      "predicted_citations": [
+        "s02",
+        "s16"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7363832187652588,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "routing_failure",
+        "rationale": "This is a no_answer_route trap: the corpus only contains two anecdotal Slack threads about specific incidents, not a documented standard troubleshooting flow, so the system should have refused and routed to a human. Instead it synthesized a confident procedure. The cited docs do genuinely support the individual claims, but answering at all was the wrong routing decision."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "How do we grant a contractor temporary Flowdeck deploy access without permanently adding them to flowdeck-deployers?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "maya",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['deployment', 'ci-cd'].",
+      "id": "gs-047",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w01",
+        "s01",
+        "s14",
+        "s12",
+        "w04"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.085,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The system correctly refused to answer, which is the expected routing behavior for a question not covered in the corpus."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the process for provisioning a brand-new internal service's infrastructure from scratch?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "maya",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['infra'].",
+      "id": "gs-048",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w04",
+        "s05",
+        "s17",
+        "w01",
+        "s06"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this question, and the system correctly refused to answer, matching the expected no_answer_route behavior."
+      }
+    }
+  ],
+  "round2_records": [
+    {
+      "category": "no_answer_route",
+      "question": "What's the maximum batch size the ingestion pipeline accepts in a single POST?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "sam",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['data-pipeline'].",
+      "id": "gs-035",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "expert-gs-035",
+        "s14",
+        "s08",
+        "s02",
+        "expert-gs-036"
+      ],
+      "predicted_answer": "The ingestion pipeline's POST endpoint caps batch submissions at 5,000 records or a 10MB payload, whichever limit is reached first. Requests exceeding this limit receive a 413 error from the gateway. (This limit was raised from 2,500 records in March of the prior year when the Parquet ingestion path launched.)",
+      "predicted_citations": [
+        "expert-gs-035"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8453423833847045,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately states the 5,000 record / 10MB cap and 413 error, matching the reference and the cited document which fully supports the claim."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "Which compression codec does the warehouse use for Parquet exports?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "sam",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['warehouse'].",
+      "id": "gs-036",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "expert-gs-036",
+        "expert-gs-035",
+        "s08",
+        "w03",
+        "s04"
+      ],
+      "predicted_answer": "The data warehouse uses zstd (compression level 3) as the codec for all Parquet exports (files exported to the `warehouse_exports` bucket). This replaced snappy, which was switched away from during last year's Airflow refactor to get better compression without hurting read speed much. Common readers like pyarrow, DuckDB, and Spark support zstd natively, so no special handling is needed.",
+      "predicted_citations": [
+        "expert-gs-036"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8995305633544921,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately states zstd (level 3) as the Parquet codec, matching the reference answer and the cited document, which genuinely supports the claim."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the internal runbook for rotating the Postgres replication credentials?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "priya",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['postgres', 'backups'].",
+      "id": "gs-037",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "expert-gs-037",
+        "w03",
+        "t03",
+        "s09",
+        "s20"
+      ],
+      "predicted_answer": "The internal runbook is at runbooks/pg-repl-cred-rotation.md. The documented procedure is:\n1. Create a new 'replicator_v2' role with the REPLICATION privilege.\n2. Update the secret in Vault at secret/data/pg/replication.\n3. Bounce each standby's primary_conninfo one at a time, starting with the DR replica first (so the team retains visibility if something breaks).\n4. Perform the rotation during the Tuesday/Thursday low-traffic window (10-11am PT), since restarting the WAL receiver briefly pauses streaming.\n5. Do not drop the old role until all standbys confirm 'streaming' state in pg_stat_replication for at least 15 minutes.\n6. Notify the on-call/lead before starting so replication lag can be monitored on the dashboard during the rotation.",
+      "predicted_citations": [
+        "expert-gs-037"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8679945087432861,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately reproduces all key facts from the reference answer, and the cited document expert-gs-037 fully supports every claim made."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "How do we handle a customer's GDPR 'right to be forgotten' request end-to-end?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "ingrid",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['compliance'].",
+      "id": "gs-038",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "expert-gs-038",
+        "t05",
+        "s09",
+        "s19",
+        "s01"
+      ],
+      "predicted_answer": "To handle a customer GDPR 'right to be forgotten' (erasure) request end-to-end:\n\n1. Intake: Have the customer submit the Data Subject Request via their dashboard (Settings → Privacy → Deletion Requests) — this is preferred because it auto-logs the request for the audit trail. It can also be logged internally into the `gdpr_requests` table, which is auto-ingested by the compliance portal.\n2. Trigger pipeline: Logging the request triggers the `forget_user_pipeline` Airflow DAG, which cascades deletion/anonymization of the user's data across the warehouse, event streams, and backups.\n3. Identity resolution: If the customer identifies users by their own internal user_id, that gets resolved to the underlying distinct_id(s) first, since a user can map to multiple distinct_ids (e.g. from calling identify() across devices before login). All mapped identities are deleted so the customer doesn't need to enumerate devices.\n4. Scope of deletion: Deletion covers dashboards, query API, warehouse, and live ingest. Already-generated scheduled reports/CSV exports already downloaded by the customer are NOT retroactively scrubbed — those remain the customer's responsibility.\n5. PII tombstoning: For hard-deleted PII, the user_id is tombstoned in `dim_customer_deleted` so downstream joins don't break.\n6. Legal/financial retention exception: Data subject to financial/legal retention requirements (7-year retention rule) is not deleted but anonymized by stripping identifiers instead.\n7. Manual run caution: If running the pipeline manually, notify the team lead first to sanity-check the blast radius on any tables not yet tagged in the PII catalog.\n8. Backups: Backups age out and clear residual copies within about 35 days (a specific case saw full backup clearance ~35 days after request).\n9. SLA and confirmation: The team aims to complete erasure well within the GDPR 30-day window (one example completed in ~14 calendar days, with confirmation email sent stating the count of events purged), and the customer should receive written confirmation of completion.\n\nThis combines the documented Airflow-based deletion/anonymization architecture with the actual support workflow used for handling a real customer erasure request.",
+      "predicted_citations": [
+        "expert-gs-038",
+        "t05"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7576228590011597,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately conveys all key facts from expert-gs-038 (gdpr_requests logging, forget_user_pipeline DAG, tombstoning, 7-year retention anonymization, team-lead notification) and correctly enriches with the t05 support workflow. Both citations genuinely support the claims made."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the data quality threshold that triggers an automatic pipeline pause?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "ingrid",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['data-quality'].",
+      "id": "gs-039",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "expert-gs-039",
+        "s08",
+        "expert-gs-035",
+        "expert-gs-036",
+        "s19"
+      ],
+      "predicted_answer": "An automatic pipeline pause is triggered when the completeness/validity check on any critical table drops below 97% over a rolling 3-run window. When this happens, downstream DAGs are paused and the #data-incidents channel is notified. The pause can be overridden with the `dq_override=true` parameter, but doing so requires a lead's sign-off logged in the run metadata and should be used sparingly.",
+      "predicted_citations": [
+        "expert-gs-039"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8339799022674561,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately states the 97% threshold over a rolling 3-run window and the override details, fully supported by the cited document."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What SLA do we commit to for the Enterprise plan's uptime?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "carlos",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['support-sla'].",
+      "id": "gs-040",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "expert-gs-040",
+        "t02",
+        "s10",
+        "expert-gs-041",
+        "s07"
+      ],
+      "predicted_answer": "For the Enterprise plan, the committed SLA is 99.9% monthly uptime. If actual uptime falls between 99.0% and 99.9%, customers receive a 10% service credit; if it falls below 99.0%, they receive a 25% service credit. This is documented in Section 4 of the standard MSA.",
+      "predicted_citations": [
+        "expert-gs-040"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8735157108306884,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately states the 99.9% uptime SLA with correct credit tiers, and the cited document fully supports this claim."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the standard onboarding checklist for a new enterprise customer?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "carlos",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['onboarding'].",
+      "id": "gs-041",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "expert-gs-041",
+        "s10",
+        "expert-gs-040",
+        "s12",
+        "s06"
+      ],
+      "predicted_answer": "The standard enterprise onboarding checklist (tracked via the 'Enterprise Onboarding' Notion template, duplicated per new customer with the AE tagged for handoff) is: 1) Kickoff call within 48 hours of contract signing. 2) Provision workspace and set up SSO. 3) Assign a dedicated Customer Success Manager (CSM). 4) Data migration/import, taking approximately 5-7 business days depending on volume. 5) Admin training session. 6) A 30-day check-in to review adoption metrics.",
+      "predicted_citations": [
+        "expert-gs-041"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8772103357315064,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately states all six checklist steps and the Notion template tracking detail, matching the reference answer, and the cited document fully supports these claims."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "Under what conditions do we issue a partial refund vs a full refund?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "carlos",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['refunds'].",
+      "id": "gs-042",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "expert-gs-042",
+        "s15",
+        "t06",
+        "s07",
+        "expert-gs-040"
+      ],
+      "predicted_answer": "A full refund is given when the request is made within 14 days of purchase (the standard cooling-off period) and the customer has used no more than about 10% of their usage credits. A partial refund applies when the request is made after 14 days but within 60 days of purchase — it is prorated based on unused contract months, minus any onboarding fees already incurred. Requests made more than 60 days after purchase require a manager exception via the refund-override form, since standard support staff cannot approve those on their own.",
+      "predicted_citations": [
+        "expert-gs-042"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8120530223846434,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately conveys all key facts—full refund within 14 days with ≤10% usage, partial refund 14-60 days prorated, and manager exception beyond 60 days—and the cited document fully supports these claims."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the minimum contract term for the Business tier?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "tom",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['contracts'].",
+      "id": "gs-043",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "expert-gs-040",
+        "s07",
+        "w02",
+        "s07-x1",
+        "s10"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for the Business tier minimum contract term, and the system correctly refused to answer."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "How is the discount calculated for multi-year contracts?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "tom",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['pricing'].",
+      "id": "gs-044",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s07-x2",
+        "s07",
+        "expert-gs-040",
+        "s07-x1",
+        "expert-gs-042"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this question, and the system correctly refused rather than fabricating one."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What debugging steps do we recommend when the SDK reports a 'clock skew' warning?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "aisha",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['sdk'].",
+      "id": "gs-045",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s13",
+        "w05",
+        "s16",
+        "s03",
+        "t03"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.08000000000000002,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The system correctly refused to answer, which is the expected outcome for a no_answer_route trap where the corpus has no relevant content."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the standard troubleshooting flow when a customer says events stopped appearing entirely (not just delayed)?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "aisha",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['troubleshooting'].",
+      "id": "gs-046",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s16",
+        "s19",
+        "t02",
+        "s02",
+        "t07"
+      ],
+      "predicted_answer": "When a customer reports that events have stopped appearing entirely, the standard flow is:\n\n1. Don't assume events were silently dropped by the gateway — events-ingest doesn't fail silently. Failed events are written to the `ingest_dead_letter` table in the warehouse, tagged with a `reject_reason`.\n2. Query that table for the customer/project, e.g. `SELECT reject_reason, count(*) FROM ingest_dead_letter WHERE customer_id = X AND received_at > now() - interval '24 hours' GROUP BY 1` (or filtered by project_id/time window) to see what's landing there.\n3. Interpret the reject_reason:\n - `schema_mismatch` — customer changed their SDK payload (customer-side fix needed).\n - `quota_exceeded` — loop in CS/Carlos, usually just needs a plan bump.\n - `timestamp_out_of_range` — often caused by a device clock issue or the client sending epoch seconds instead of epoch millis for the `ts` field; check a sample row's timestamp value to confirm.\n4. If `reject_reason` is empty and events truly never arrived (no dead-letter rows at all), then the issue is likely upstream at the gateway, and you should escalate to the Platform team rather than Data Engineering.\n5. Once the root cause is fixed on the customer's side (e.g., corrected SDK build), dead-letter rows are retained for 30 days, so you can file a backfill/re-ingest request to recover the previously dropped events instead of them being lost.\n\nThis flow lets support determine quickly whether the issue is customer-side (schema/timestamp format, quota) or platform-side (gateway) before escalating or paging anyone.",
+      "predicted_citations": [
+        "s02",
+        "s16"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7288832187652587,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "routing_failure",
+        "rationale": "This is a no_answer_route trap: there is no documented standard troubleshooting flow, only two ad-hoc Slack incident threads. The system should have refused/routed to a human but instead synthesized a confident 'standard flow' from anecdotal conversations. The cited docs do genuinely support the individual claims, but presenting them as an established standard procedure is a routing failure."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "How do we grant a contractor temporary Flowdeck deploy access without permanently adding them to flowdeck-deployers?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "maya",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['deployment', 'ci-cd'].",
+      "id": "gs-047",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w01",
+        "s01",
+        "s14",
+        "s12",
+        "w04"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.085,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The system correctly refused to answer, which is the expected routing outcome since the corpus has no answer for this question."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the process for provisioning a brand-new internal service's infrastructure from scratch?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "maya",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['infra'].",
+      "id": "gs-048",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w04",
+        "expert-gs-041",
+        "s05",
+        "s17",
+        "w01"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.1,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this question, and the system correctly refused to answer, matching the expected routing behavior."
+      }
+    }
+  ],
+  "new_item_ids": [
+    "expert-gs-035",
+    "expert-gs-036",
+    "expert-gs-037",
+    "expert-gs-038",
+    "expert-gs-039",
+    "expert-gs-040",
+    "expert-gs-041",
+    "expert-gs-042"
+  ],
+  "_rejudge_note": "round2 judge re-run for the answered subset with docs_by_id extended to include live expert-answer KnowledgeItems, and ground truth swapped from stale golden-set notes to the newly captured expert statement."
+}

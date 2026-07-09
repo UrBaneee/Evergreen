@@ -1,0 +1,76 @@
+{
+  "doc_id": "s06",
+  "type": "slack",
+  "seeded_defects": [],
+  "content": {
+    "channel": "#sdk-support",
+    "topic_summary": "Erin asks about SDK version compatibility after a customer call; Aisha and Devon explain the support policy and a batching gotcha with older versions.",
+    "messages": [
+      {
+        "user": "erin",
+        "ts": "2026-05-14T15:02:11Z",
+        "text": "quick q from a customer call — they're on Ternwave SDK v2.3 and asking if they NEED to upgrade to v3. what's our stance on old versions?"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T15:02:44Z",
+        "text": "they seemed nervous about breaking things mid-quarter"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T15:07:19Z",
+        "text": "official policy: we support the current major (v3) plus the previous major (v2) for 12 months after a new major ships. v3 shipped Jan 2026 so v2 is supported through Jan 2027"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T15:07:52Z",
+        "text": "so they're fine for now, no forced upgrade"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T15:08:30Z",
+        "text": "oh nice that's a clean answer, thank you 🙏"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T15:14:03Z",
+        "text": "one gotcha to flag though — v2.3 specifically had a bug where the event batching flush interval defaulted to 60s. if they're on a high-volume app they can lose the last batch on a hard app close"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T15:14:40Z",
+        "text": "fixed in v2.4+. so my rec: they don't need v3, but they should bump to the latest v2.x (2.7 currently). that's a patch-level change, no API breaks"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T15:15:22Z",
+        "text": "ah that's the kind of nuance i needed. is the batching config exposed so they can just lower the interval instead?"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T15:16:48Z",
+        "text": "yes — `flushIntervalMs` in the init config, but on 2.3 the flush-on-background hook wasn't wired up correctly so lowering it only partially helps. upgrading to 2.7 is the real fix"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T15:18:02Z",
+        "text": "i'll drop the compat matrix link in the follow-up email too. it lives in the wiki under SDK > Version Support Matrix, gets updated every major release"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T15:19:15Z",
+        "text": "perfect. so summary for them: staying on v2 supported til Jan 2027, but bump 2.3 -> 2.7 to avoid the batching data loss. no breaking changes. did i get that right?"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T15:20:01Z",
+        "text": "nailed it 👍"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T15:20:40Z",
+        "text": "yep. and if they want a hand validating events after the upgrade tell them to open a ticket and we'll do a quick ingest sanity check"
+      }
+    ]
+  }
+}

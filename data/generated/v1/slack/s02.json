@@ -1,0 +1,71 @@
+{
+  "doc_id": "s02",
+  "type": "slack",
+  "seeded_defects": [],
+  "content": {
+    "channel": "#eng-general",
+    "topic_summary": "Clarifying ownership of the events-ingest service after the recent reorg",
+    "messages": [
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:12:00Z",
+        "text": "quick q — who owns events-ingest these days? got a customer whose events stopped flowing and I'm not sure who to ping after the reorg"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:14:00Z",
+        "text": "i was wondering the same, the old wiki page still lists someone who left lol"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T09:16:00Z",
+        "text": "it moved under Data Engineering in the reorg. Platform still owns the API gateway in front of it but the ingest pipeline itself is Sam's team now"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T09:19:00Z",
+        "text": "yep, events-ingest is ours (Data Eng) as of April. Ingrid and I are the primary owners"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:20:00Z",
+        "text": "ah great. so for dropped events who do I go to first?"
+      },
+      {
+        "user": "ingrid",
+        "ts": "2026-05-14T09:24:00Z",
+        "text": "depends on the failure. gotcha here: events-ingest doesn't drop silently — it writes rejects to the `ingest_dead_letter` table in the warehouse tagged with a `reject_reason`. Before paging anyone, run `SELECT reject_reason, count(*) FROM ingest_dead_letter WHERE customer_id = X AND received_at > now() - interval '24 hours' GROUP BY 1`. 90% of the time it's `schema_mismatch` (customer changed their SDK payload) or `quota_exceeded`, both of which are customer-side"
+      },
+      {
+        "user": "ingrid",
+        "ts": "2026-05-14T09:25:00Z",
+        "text": "if reject_reason is empty and events truly aren't arriving, THEN it's likely the gateway and you ping Platform, not us"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:27:00Z",
+        "text": "oh that's super helpful, didn't know about the dead_letter table. saving this"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T09:28:00Z",
+        "text": "+1, and if it's quota_exceeded loop in Carlos/CS before assuming it's a bug — usually just needs a plan bump"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T09:30:00Z",
+        "text": "i'll update the service owner wiki page today so it's not pointing at ghosts anymore 😅"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:31:00Z",
+        "text": "thank you both 🙏"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:41:00Z",
+        "text": "update: it was schema_mismatch, customer bumped their SDK and renamed an event prop. resolved, no page needed. thanks ingrid!"
+      }
+    ]
+  }
+}

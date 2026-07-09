@@ -1,0 +1,93 @@
+<svg viewBox="0 0 1180 620" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#444"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1180" height="620" fill="#ffffff"/>
+
+  <!-- Eval harness banner -->
+  <rect x="40" y="20" width="1100" height="70" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="590" y="48" text-anchor="middle" font-size="17" font-weight="700" fill="#3730a3">Eval Harness (cross-cutting, first-class citizen)</text>
+  <text x="590" y="70" text-anchor="middle" font-size="13" fill="#4338ca">golden set regression · citation accuracy · refusal calibration · confidence reliability diagram · error attribution</text>
+
+  <line x1="590" y1="90" x2="590" y2="130" stroke="#6366f1" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="605" y="115" font-size="11" fill="#6366f1">evaluates every stage</text>
+
+  <!-- Row 1: pipeline boxes -->
+  <!-- box 1: extraction -->
+  <rect x="40" y="130" width="220" height="100" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="150" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">① Knowledge Capture</text>
+  <text x="150" y="178" text-anchor="middle" font-size="12" fill="#78350f">Slack thread JSON</text>
+  <text x="150" y="196" text-anchor="middle" font-size="12" fill="#78350f">structured LLM extraction</text>
+  <text x="150" y="214" text-anchor="middle" font-size="11" fill="#92400e">src/extraction/</text>
+
+  <line x1="260" y1="180" x2="310" y2="180" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- box 2: review queue -->
+  <rect x="310" y="130" width="220" height="100" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="420" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">② Review Queue</text>
+  <text x="420" y="178" text-anchor="middle" font-size="12" fill="#14532d">Confirm / Edit / Reject</text>
+  <text x="420" y="196" text-anchor="middle" font-size="12" fill="#14532d">candidate → active</text>
+  <text x="420" y="214" text-anchor="middle" font-size="11" fill="#166534">app/review_queue.py</text>
+
+  <line x1="530" y1="180" x2="580" y2="180" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- box 3: storage -->
+  <rect x="580" y="130" width="220" height="100" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="690" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">③ Storage + Retrieval</text>
+  <text x="690" y="178" text-anchor="middle" font-size="12" fill="#1e3a8a">SQLite (state machine)</text>
+  <text x="690" y="196" text-anchor="middle" font-size="12" fill="#1e3a8a">FAISS / retrieval_adapter</text>
+  <text x="690" y="214" text-anchor="middle" font-size="11" fill="#1e40af">src/store/ · src/retrieval/</text>
+
+  <line x1="800" y1="180" x2="850" y2="180" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- box 4: QA -->
+  <rect x="850" y="130" width="220" height="100" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="1.5"/>
+  <text x="960" y="158" text-anchor="middle" font-size="14" font-weight="700" fill="#9d174d">④ Tiered QA</text>
+  <text x="960" y="178" text-anchor="middle" font-size="12" fill="#831843">HIGH / MEDIUM / LOW</text>
+  <text x="960" y="196" text-anchor="middle" font-size="12" fill="#831843">explicit linear confidence</text>
+  <text x="960" y="214" text-anchor="middle" font-size="11" fill="#9d174d">src/qa/ · app/qa_page.py</text>
+
+  <!-- down arrow from QA to routing (low confidence) -->
+  <line x1="960" y1="230" x2="960" y2="330" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="975" y="285" font-size="11" fill="#444">low confidence → refuse</text>
+
+  <!-- Row 2: routing flywheel -->
+  <rect x="850" y="330" width="220" height="110" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="960" y="358" text-anchor="middle" font-size="14" font-weight="700" fill="#991b1b">⑤ Expert Routing Flywheel</text>
+  <text x="960" y="378" text-anchor="middle" font-size="12" fill="#7f1d1d">domain-tag matching</text>
+  <text x="960" y="396" text-anchor="middle" font-size="12" fill="#7f1d1d">capture → structure → KB</text>
+  <text x="960" y="414" text-anchor="middle" font-size="12" fill="#7f1d1d">re-ask → now answerable</text>
+  <text x="960" y="430" text-anchor="middle" font-size="11" fill="#991b1b">src/routing/</text>
+
+  <!-- arrow from routing back to review queue -->
+  <line x1="850" y1="385" x2="530" y2="385" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="530" y1="385" x2="530" y2="230" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="580" y="378" font-size="11" fill="#444">structured expert answer feeds back in as a new candidate</text>
+
+  <!-- Row 3: lifecycle -->
+  <rect x="310" y="330" width="220" height="110" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="420" y="358" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">⑥ Lifecycle Maintenance</text>
+  <text x="420" y="378" text-anchor="middle" font-size="12" fill="#4c1d95">conflict detection (deterministic)</text>
+  <text x="420" y="396" text-anchor="middle" font-size="12" fill="#4c1d95">maintenance agent (Agent SDK)</text>
+  <text x="420" y="414" text-anchor="middle" font-size="12" fill="#4c1d95">stale / disputed status</text>
+  <text x="420" y="430" text-anchor="middle" font-size="11" fill="#5b21b6">src/lifecycle/</text>
+
+  <!-- arrow storage <-> lifecycle -->
+  <line x1="690" y1="230" x2="690" y2="280" stroke="#444" stroke-width="1.5"/>
+  <line x1="690" y1="280" x2="530" y2="280" stroke="#444" stroke-width="1.5"/>
+  <line x1="530" y1="280" x2="530" y2="330" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="420" y1="330" x2="420" y2="280" stroke="#444" stroke-width="1.5"/>
+  <line x1="420" y1="280" x2="690" y2="280" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="500" y="273" font-size="11" fill="#444">patrols &amp; updates item status</text>
+
+  <!-- Legend / tech stack -->
+  <rect x="40" y="480" width="1100" height="110" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="60" y="505" font-size="13" font-weight="700" fill="#334155">Framework division of labor</text>
+  <text x="60" y="527" font-size="12" fill="#475569">• Claude Agent SDK — ONLY the maintenance agent (⑥): the one node with genuine multi-step autonomous decisions</text>
+  <text x="60" y="547" font-size="12" fill="#475569">• Structured LLM calls (JSON schema, no agent wrapper) — extraction (①), conflict 3-way classification (⑥), routing tag inference (⑤)</text>
+  <text x="60" y="567" font-size="12" fill="#475569">• Anti-self-preference: judge model (opus-4-8) always differs from the answering model (sonnet-5) being graded — enforced by a hard assertion in eval/runner.py</text>
+  <text x="60" y="585" font-size="11" fill="#64748b">Storage: SQLite · Retrieval: FAISS (local, via retrieval_adapter Protocol — swappable for MCP) · UI: Streamlit · Eval: LLM-as-judge + deterministic metrics</text>
+</svg>

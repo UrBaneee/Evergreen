@@ -1,0 +1,148 @@
+{
+  "accuracy": 0.9285714285714286,
+  "results": [
+    {
+      "id": "gs-035",
+      "question": "What's the maximum batch size the ingestion pipeline accepts in a single POST?",
+      "expected": "sam",
+      "got": "sam",
+      "inferred_tags": [
+        "data-pipeline"
+      ],
+      "correct": true
+    },
+    {
+      "id": "gs-036",
+      "question": "Which compression codec does the warehouse use for Parquet exports?",
+      "expected": "sam",
+      "got": "sam",
+      "inferred_tags": [
+        "warehouse"
+      ],
+      "correct": true
+    },
+    {
+      "id": "gs-037",
+      "question": "What's the internal runbook for rotating the Postgres replication credentials?",
+      "expected": "priya",
+      "got": "priya",
+      "inferred_tags": [
+        "database",
+        "postgres"
+      ],
+      "correct": true
+    },
+    {
+      "id": "gs-038",
+      "question": "How do we handle a customer's GDPR 'right to be forgotten' request end-to-end?",
+      "expected": "ingrid",
+      "got": "ingrid",
+      "inferred_tags": [
+        "compliance",
+        "retention-policy"
+      ],
+      "correct": true
+    },
+    {
+      "id": "gs-039",
+      "question": "What's the data quality threshold that triggers an automatic pipeline pause?",
+      "expected": "ingrid",
+      "got": "ingrid",
+      "inferred_tags": [
+        "data-quality"
+      ],
+      "correct": true
+    },
+    {
+      "id": "gs-040",
+      "question": "What SLA do we commit to for the Enterprise plan's uptime?",
+      "expected": "carlos",
+      "got": "tom",
+      "inferred_tags": [
+        "contracts"
+      ],
+      "correct": false
+    },
+    {
+      "id": "gs-041",
+      "question": "What's the standard onboarding checklist for a new enterprise customer?",
+      "expected": "carlos",
+      "got": "carlos",
+      "inferred_tags": [
+        "onboarding"
+      ],
+      "correct": true
+    },
+    {
+      "id": "gs-042",
+      "question": "Under what conditions do we issue a partial refund vs a full refund?",
+      "expected": "carlos",
+      "got": "carlos",
+      "inferred_tags": [
+        "refunds"
+      ],
+      "correct": true
+    },
+    {
+      "id": "gs-043",
+      "question": "What's the minimum contract term for the Business tier?",
+      "expected": "tom",
+      "got": "tom",
+      "inferred_tags": [
+        "contracts"
+      ],
+      "correct": true
+    },
+    {
+      "id": "gs-044",
+      "question": "How is the discount calculated for multi-year contracts?",
+      "expected": "tom",
+      "got": "tom",
+      "inferred_tags": [
+        "contracts"
+      ],
+      "correct": true
+    },
+    {
+      "id": "gs-045",
+      "question": "What debugging steps do we recommend when the SDK reports a 'clock skew' warning?",
+      "expected": "aisha",
+      "got": "aisha",
+      "inferred_tags": [
+        "sdk",
+        "troubleshooting"
+      ],
+      "correct": true
+    },
+    {
+      "id": "gs-046",
+      "question": "What's the standard troubleshooting flow when a customer says events stopped appearing entirely (not just delayed)?",
+      "expected": "aisha",
+      "got": "aisha",
+      "inferred_tags": [
+        "troubleshooting"
+      ],
+      "correct": true
+    },
+    {
+      "id": "gs-047",
+      "question": "How do we grant a contractor temporary Flowdeck deploy access without permanently adding them to flowdeck-deployers?",
+      "expected": "maya",
+      "got": "maya",
+      "inferred_tags": [
+        "deployment"
+      ],
+      "correct": true
+    },
+    {
+      "id": "gs-048",
+      "question": "What's the process for provisioning a brand-new internal service's infrastructure from scratch?",
+      "expected": "maya",
+      "got": "maya",
+      "inferred_tags": [
+        "infra"
+      ],
+      "correct": true
+    }
+  ]
+}

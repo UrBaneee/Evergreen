@@ -1,0 +1,78 @@
+{
+  "doc_id": "s19",
+  "type": "slack",
+  "seeded_defects": [
+    "dup-002"
+  ],
+  "content": {
+    "channel": "#platform-eng",
+    "topic_summary": "Devon explains the webhook retry and auto-disable behavior after a customer's endpoint went dark",
+    "messages": [
+      {
+        "user": "aisha",
+        "ts": "2025-09-12T14:02:11Z",
+        "text": "hey team, got a customer (Brightloom) asking why their webhook stopped getting events entirely. was working yesterday"
+      },
+      {
+        "user": "aisha",
+        "ts": "2025-09-12T14:02:44Z",
+        "text": "they think we silently dropped their subscription?"
+      },
+      {
+        "user": "devon",
+        "ts": "2025-09-12T14:05:03Z",
+        "text": "we don't drop it silently. more likely their endpoint was returning errors and we auto-disabled it"
+      },
+      {
+        "user": "aisha",
+        "ts": "2025-09-12T14:05:30Z",
+        "text": "oh interesting. so it disables on failure?"
+      },
+      {
+        "user": "devon",
+        "ts": "2025-09-12T14:07:12Z",
+        "text": "yeah — here's how it works. when a delivery fails we retry 5 times with exponential backoff. the intervals ramp up: 1 minute, then 5 minutes, then 25 minutes, then 2 hours, then 10 hours"
+      },
+      {
+        "user": "devon",
+        "ts": "2025-09-12T14:07:41Z",
+        "text": "if all 5 attempts fail, we auto-disable the endpoint so we're not hammering a dead URL forever"
+      },
+      {
+        "user": "aisha",
+        "ts": "2025-09-12T14:08:15Z",
+        "text": "got it, that makes sense. so if their server was down for a full day it would've blown through all the retries"
+      },
+      {
+        "user": "devon",
+        "ts": "2025-09-12T14:08:50Z",
+        "text": "exactly. 1m+5m+25m+2h+10h spans well over half a day, so a prolonged outage will exhaust it"
+      },
+      {
+        "user": "aisha",
+        "ts": "2025-09-12T14:09:30Z",
+        "text": "perfect. how do they turn it back on once their endpoint is healthy again?"
+      },
+      {
+        "user": "devon",
+        "ts": "2025-09-12T14:11:02Z",
+        "text": "they can re-enable it from the webhook settings page, or you can flip it for them in the admin panel. just confirm their endpoint is actually responding with 2xx first"
+      },
+      {
+        "user": "aisha",
+        "ts": "2025-09-12T14:12:18Z",
+        "text": "will do. checking their logs now, looks like they had a deploy that returned 500s all afternoon 😅"
+      },
+      {
+        "user": "devon",
+        "ts": "2025-09-12T14:12:55Z",
+        "text": "yep that'll do it. re-enable once they've fixed the deploy and events will start flowing again"
+      },
+      {
+        "user": "aisha",
+        "ts": "2025-09-12T14:13:40Z",
+        "text": "thanks devon, relaying to them now 🙏"
+      }
+    ]
+  }
+}

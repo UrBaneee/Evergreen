@@ -1,0 +1,81 @@
+{
+  "doc_id": "s10",
+  "type": "slack",
+  "seeded_defects": [],
+  "content": {
+    "channel": "#sso-help",
+    "topic_summary": "Erin asks how to set up SSO/SAML for an enterprise prospect; Devon walks through the process and shares a gotcha about the ACS URL and entity IDs.",
+    "messages": [
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:12:00Z",
+        "text": "hey team, got an enterprise prospect (Northbridge) asking about SAML SSO. is that something we support on all plans or just enterprise? and how do I actually set it up for them?"
+      },
+      {
+        "user": "tom",
+        "ts": "2026-05-14T09:15:00Z",
+        "text": "SSO/SAML is enterprise-tier only. it's part of the security add-on bundle so make sure that's in the contract before promising it"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:16:00Z",
+        "text": "got it, it's in the draft contract. so once they sign, what's the actual flow?"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:20:00Z",
+        "text": "i think there's a self-serve toggle in the admin panel now? we flipped it for a customer last month"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T09:24:00Z",
+        "text": "the toggle exists but for a fresh enterprise tenant you still need platform eng to enable the SSO flag on the org record first. self-serve config only shows up after that flag is on"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T09:26:00Z",
+        "text": "once it's enabled, the admin goes to Settings > Security > SSO. they upload their IdP metadata XML or paste the entity ID + SSO URL + cert manually. our ACS (assertion consumer service) URL is https://auth.ternwave.com/saml/acs/{org_slug} — note the org_slug is per-tenant, NOT a shared endpoint"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T09:28:00Z",
+        "text": "gotcha that bites everyone: our SP entity ID is https://auth.ternwave.com/saml/metadata/{org_slug} and the customer's IdP MUST send the NameID as the email address in the format urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress. if they send a persistent NameID it'll create orphaned users and login silently fails with a generic 'access denied'. Okta and Azure AD default to persistent so tell them explicitly to switch it"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:30:00Z",
+        "text": "oh that's super helpful, they're on Azure AD. so I should flag the emailAddress NameID thing up front"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T09:31:00Z",
+        "text": "yes. also for Azure specifically, the group claim needs to be named `ternwave_role` if they want SCIM-less role mapping, otherwise everyone lands as a plain viewer"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:33:00Z",
+        "text": "do we support SCIM auto-provisioning too or is it just JIT?"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T09:35:00Z",
+        "text": "JIT provisioning is on by default. SCIM is available but it's a separate enablement and honestly a bit finicky — recommend JIT unless they specifically need deprovisioning automation for compliance"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:36:00Z",
+        "text": "perfect. can you or someone flip the SSO flag once the contract closes? I'll ping you"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T09:37:00Z",
+        "text": "yep just drop the org_slug in #platform-eng with a link to the closed deal and we'll enable it. usually same day"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:38:00Z",
+        "text": "amazing, thank you 🙏"
+      }
+    ]
+  }
+}

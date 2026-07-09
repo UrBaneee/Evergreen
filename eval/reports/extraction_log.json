@@ -1,0 +1,763 @@
+[
+  {
+    "item_id": "s01-x1",
+    "source": "s01",
+    "owner": "devon",
+    "domain_tags": [
+      "api",
+      "access-control"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "To grant a customer temporary read-only API access, use a scoped token via Flowdeck instead of a full API key: `flowdeck tokens create --tenant <tenant_id> --scope query:read --ttl <days>d`. The query:read scope only allows GETs against the Query API (no writes, config changes, or export triggers)."
+  },
+  {
+    "item_id": "s01-x2",
+    "source": "s01",
+    "owner": "devon",
+    "domain_tags": [
+      "api",
+      "access-control",
+      "troubleshooting"
+    ],
+    "valid_until": null,
+    "statement": "Scoped API tokens stop functioning at their TTL expiry but remain visible in the tenant's token table until the nightly reaper job runs and sweeps them; a customer seeing an expired token listed after its TTL is expected behavior, not a bug."
+  },
+  {
+    "item_id": "s01-x3",
+    "source": "s01",
+    "owner": "devon",
+    "domain_tags": [
+      "api",
+      "access-control"
+    ],
+    "valid_until": "2026-12-28",
+    "statement": "The maximum TTL for a customer-scoped API token is 30 days; requesting a longer TTL silently clamps to 30 days rather than erroring."
+  },
+  {
+    "item_id": "s01-x4",
+    "source": "s01",
+    "owner": "devon",
+    "domain_tags": [
+      "api",
+      "access-control",
+      "support-sla"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "Support engineers can self-serve creation of read-only scoped API tokens for customers without approval; any token with write or admin scope requires Platform team sign-off documented in the support ticket."
+  },
+  {
+    "item_id": "s01-x5",
+    "source": "s01",
+    "owner": "carlos",
+    "domain_tags": [
+      "compliance",
+      "access-control"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "When issuing a temporary customer API token, log the requester name and reason in the customer's account notes to maintain an audit trail, required for SOC2 compliance."
+  },
+  {
+    "item_id": "s01-x6",
+    "source": "s01",
+    "owner": "devon",
+    "domain_tags": [
+      "api",
+      "security"
+    ],
+    "valid_until": null,
+    "statement": "Temporary API tokens should be sent to customers via the secure share link, not included as raw text in email."
+  },
+  {
+    "item_id": "s02-x1",
+    "source": "s02",
+    "owner": "sam",
+    "domain_tags": [
+      "ownership",
+      "org-structure",
+      "events-ingest"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "As of April, the events-ingest pipeline is owned by the Data Engineering team (primary owners: Sam and Ingrid), while the API gateway in front of it remains owned by the Platform team."
+  },
+  {
+    "item_id": "s02-x2",
+    "source": "s02",
+    "owner": "ingrid",
+    "domain_tags": [
+      "troubleshooting",
+      "data-pipeline",
+      "events-ingest"
+    ],
+    "valid_until": null,
+    "statement": "To diagnose dropped events for a customer in events-ingest: check the `ingest_dead_letter` table in the warehouse (rejects are tagged with a `reject_reason`) using a query like `SELECT reject_reason, count(*) FROM ingest_dead_letter WHERE customer_id = X AND received_at > now() - interval '24 hours' GROUP BY 1`. Most rejects fall into `schema_mismatch` (customer changed their SDK payload) or `quota_exceeded` — both customer-side issues, not bugs."
+  },
+  {
+    "item_id": "s02-x3",
+    "source": "s02",
+    "owner": "ingrid",
+    "domain_tags": [
+      "troubleshooting",
+      "events-ingest",
+      "ownership"
+    ],
+    "valid_until": null,
+    "statement": "If a customer's events truly aren't arriving in events-ingest and the `ingest_dead_letter` table shows no reject_reason (i.e., it's empty), the issue is likely with the API gateway, so Platform should be paged instead of Data Engineering."
+  },
+  {
+    "item_id": "s02-x4",
+    "source": "s02",
+    "owner": "devon",
+    "domain_tags": [
+      "support-sla",
+      "events-ingest",
+      "troubleshooting"
+    ],
+    "valid_until": null,
+    "statement": "When a dropped-events issue is diagnosed as `quota_exceeded` in the ingest_dead_letter table, loop in Carlos/CS before assuming it's a bug, since it usually just requires a plan bump."
+  },
+  {
+    "item_id": "s03-x1",
+    "source": "s03",
+    "owner": "maya",
+    "domain_tags": [
+      "deployment",
+      "infra-policy"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "Production deploys are frozen from Thursday 4pm through the weekend — the policy is to never ship to prod after Thursday 4pm, with no deploys on Fridays."
+  },
+  {
+    "item_id": "s04-x1",
+    "source": "s04",
+    "owner": "sam",
+    "domain_tags": [
+      "data-pipeline",
+      "documentation"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "The authoritative source for warehouse table/column documentation is the dbt docs site at data.internal.ternwave.com/docs, which auto-generates from models and stays current. The wiki page with column lists is stale and should not be trusted."
+  },
+  {
+    "item_id": "s04-x2",
+    "source": "s04",
+    "owner": "sam",
+    "domain_tags": [
+      "data-pipeline",
+      "api"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "For customer-facing field availability, reference the `events_clean` table, not `events_raw`. `events_raw` contains unprocessed SDK data including malformed/duplicate rows, while `events_clean` is deduped and type-coerced. Only fields in `events_clean` are queryable via the Query API."
+  },
+  {
+    "item_id": "s04-x3",
+    "source": "s04",
+    "owner": "sam",
+    "domain_tags": [
+      "api",
+      "data-pipeline"
+    ],
+    "valid_until": null,
+    "statement": "Custom event properties in the `events_clean` table are stored in a nested `properties` JSON column rather than as top-level columns, so customers should not expect a fixed schema for custom props. They are accessed in the Query API using the syntax `properties.your_key`."
+  },
+  {
+    "item_id": "s04-x4",
+    "source": "s04",
+    "owner": "ingrid",
+    "domain_tags": [
+      "data-pipeline",
+      "retention"
+    ],
+    "valid_until": "2026-12-28",
+    "statement": "The events_clean warehouse table retains data for 25 months by default; older data rolls to cold storage and is not available in the live warehouse."
+  },
+  {
+    "item_id": "s05-x1",
+    "source": "s05",
+    "owner": "devon",
+    "domain_tags": [
+      "deployment",
+      "platform-eng"
+    ],
+    "valid_until": null,
+    "statement": "To deploy a fix to production, checkout the release branch (ensuring your change is merged into it), then run `make deploy-prod`, which handles the build and push."
+  },
+  {
+    "item_id": "s06-x1",
+    "source": "s06",
+    "owner": "aisha",
+    "domain_tags": [
+      "sdk",
+      "support-policy"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "Ternwave SDK support policy: the current major version plus the previous major version are supported for 12 months after a new major version ships. Since v3 shipped in January 2026, v2 is supported through January 2027."
+  },
+  {
+    "item_id": "s06-x2",
+    "source": "s06",
+    "owner": "devon",
+    "domain_tags": [
+      "sdk",
+      "troubleshooting"
+    ],
+    "valid_until": null,
+    "statement": "Ternwave SDK v2.3 has a bug where the event batching flush interval defaults to 60s, and the flush-on-background hook is not wired up correctly, which can cause loss of the last batch on a hard app close (especially for high-volume apps). This is fixed in v2.4+; customers on v2.3 should upgrade to the latest v2.x (currently v2.7) as a patch-level change with no API breaks."
+  },
+  {
+    "item_id": "s06-x3",
+    "source": "s06",
+    "owner": "devon",
+    "domain_tags": [
+      "sdk",
+      "troubleshooting"
+    ],
+    "valid_until": null,
+    "statement": "The flush interval for Ternwave SDK event batching is configurable via `flushIntervalMs` in the init config, but on v2.3 lowering it only partially mitigates data loss risk because the flush-on-background hook was broken; upgrading to v2.7 is the real fix."
+  },
+  {
+    "item_id": "s06-x4",
+    "source": "s06",
+    "owner": "aisha",
+    "domain_tags": [
+      "sdk",
+      "documentation"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "The SDK Version Support Matrix, which shows which SDK major versions are currently supported, is maintained on the wiki under SDK > Version Support Matrix and is updated with every major release."
+  },
+  {
+    "item_id": "s07-x1",
+    "source": "s07",
+    "owner": "tom",
+    "domain_tags": [
+      "pricing"
+    ],
+    "valid_until": "2026-12-28",
+    "statement": "The Pro plan is priced at $499/month, billed annually (approximately $5,988 invoiced once per year). It is annual billing only; customers wanting month-to-month billing must use the Starter plan instead."
+  },
+  {
+    "item_id": "s07-x2",
+    "source": "s07",
+    "owner": "tom",
+    "domain_tags": [
+      "pricing",
+      "sales-process"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "Sales reps should not quote discounts off the cuff for the Pro plan; if a prospect pushes for a discount, loop in Tom, who can evaluate multi-year deal options."
+  },
+  {
+    "item_id": "s08-x1",
+    "source": "s08",
+    "owner": "sam",
+    "domain_tags": [
+      "dashboard",
+      "export",
+      "data-pipeline"
+    ],
+    "valid_until": "2026-12-28",
+    "statement": "Synchronous CSV export from the dashboard UI is capped at 1,000,000 rows; any export exceeding that limit is silently truncated without warning."
+  },
+  {
+    "item_id": "s08-x2",
+    "source": "s08",
+    "owner": "sam",
+    "domain_tags": [
+      "dashboard",
+      "export",
+      "data-pipeline"
+    ],
+    "valid_until": "2026-12-28",
+    "statement": "For exports larger than 1,000,000 rows, use the 'Schedule export' option under the export button dropdown in the dashboard, which runs an async job via the reports pipeline and delivers a gzipped CSV to a configured S3 bucket or a signed email link; this has a practical cap of ~50M rows."
+  },
+  {
+    "item_id": "s08-x3",
+    "source": "s08",
+    "owner": "sam",
+    "domain_tags": [
+      "pricing",
+      "export"
+    ],
+    "valid_until": "2026-12-28",
+    "statement": "Async/scheduled dashboard exports are available only on the Growth plan and above."
+  },
+  {
+    "item_id": "s08-x4",
+    "source": "s08",
+    "owner": "sam",
+    "domain_tags": [
+      "dashboard",
+      "export",
+      "troubleshooting"
+    ],
+    "valid_until": null,
+    "statement": "CSV export row counts can appear off before hitting any truncation limit due to the dashboard's timezone setting — if a customer expects local-time bucketing but the dashboard is set to UTC, row totals can differ from expectations across day boundaries."
+  },
+  {
+    "item_id": "s08-x5",
+    "source": "s08",
+    "owner": "devon",
+    "domain_tags": [
+      "api",
+      "data-pipeline"
+    ],
+    "valid_until": null,
+    "statement": "The Query API supports cursor-based pagination with no row ceiling (loop until next_cursor is null), making it suitable for customers who want programmatic, automated data pulls instead of CSV exports."
+  },
+  {
+    "item_id": "s08-x6",
+    "source": "s08",
+    "owner": "sam",
+    "domain_tags": [
+      "support",
+      "troubleshooting",
+      "export"
+    ],
+    "valid_until": null,
+    "statement": "If a customer's sync CSV export was truncated, support can confirm exactly how many rows were dropped by grepping the export service logs for the customer's org id."
+  },
+  {
+    "item_id": "s09-x1",
+    "source": "s09",
+    "owner": "devon",
+    "domain_tags": [
+      "api",
+      "security",
+      "troubleshooting"
+    ],
+    "valid_until": null,
+    "statement": "To safely rotate a customer's API key without dropping their traffic: (1) generate the new key in the admin console, (2) update the customer's config to use the new key, (3) verify traffic is flowing on the new key, (4) wait ~24 hours after confirming the new key is active before revoking the old key, to allow any cached or in-flight requests using the old key to complete."
+  },
+  {
+    "item_id": "s09-x2",
+    "source": "s09",
+    "owner": "devon",
+    "domain_tags": [
+      "api",
+      "troubleshooting"
+    ],
+    "valid_until": null,
+    "statement": "To verify per-key API traffic during key rotation, go to the admin console, select the customer's org, then the API keys tab — each key shows last-seen timestamp and request count over the last hour, letting you confirm the new key's traffic is climbing while the old key's traffic flatlines."
+  },
+  {
+    "item_id": "s09-x3",
+    "source": "s09",
+    "owner": "devon",
+    "domain_tags": [
+      "api",
+      "security"
+    ],
+    "valid_until": null,
+    "statement": "If an API key is suspected to have leaked (e.g., committed to a public repo), you can rate-limit the old key down during the 24-hour rotation buffer period to reduce risk of abuse instead of leaving it at full capacity."
+  },
+  {
+    "item_id": "s10-x1",
+    "source": "s10",
+    "owner": "tom",
+    "domain_tags": [
+      "sso",
+      "pricing",
+      "enterprise"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "SSO/SAML support is only available on the enterprise tier as part of the security add-on bundle; it must be included in the contract before it can be promised to a prospect."
+  },
+  {
+    "item_id": "s10-x2",
+    "source": "s10",
+    "owner": "devon",
+    "domain_tags": [
+      "sso",
+      "onboarding",
+      "provisioning"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "For a fresh enterprise tenant, platform engineering must enable the SSO flag on the org record before the self-serve SSO configuration option appears in Settings > Security > SSO for the customer admin."
+  },
+  {
+    "item_id": "s10-x3",
+    "source": "s10",
+    "owner": "devon",
+    "domain_tags": [
+      "sso",
+      "onboarding"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "To enable SSO for a new enterprise customer, drop the org_slug in #platform-eng with a link to the closed deal; the SSO flag is usually enabled the same day."
+  },
+  {
+    "item_id": "s10-x4",
+    "source": "s10",
+    "owner": "devon",
+    "domain_tags": [
+      "sso",
+      "saml"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "The SAML ACS (assertion consumer service) URL is https://auth.ternwave.com/saml/acs/{org_slug} and is per-tenant, not a shared endpoint across customers."
+  },
+  {
+    "item_id": "s10-x5",
+    "source": "s10",
+    "owner": "devon",
+    "domain_tags": [
+      "sso",
+      "saml"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "The SAML SP entity ID is https://auth.ternwave.com/saml/metadata/{org_slug}, also per-tenant."
+  },
+  {
+    "item_id": "s10-x6",
+    "source": "s10",
+    "owner": "devon",
+    "domain_tags": [
+      "sso",
+      "saml",
+      "troubleshooting"
+    ],
+    "valid_until": null,
+    "statement": "Customer IdPs configuring SAML SSO must send the NameID as the user's email address using format urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress. Sending a persistent NameID instead creates orphaned users and causes login to silently fail with a generic 'access denied' error. Okta and Azure AD default to persistent NameID, so customers using these IdPs must be explicitly told to switch to emailAddress format."
+  },
+  {
+    "item_id": "s10-x7",
+    "source": "s10",
+    "owner": "devon",
+    "domain_tags": [
+      "sso",
+      "saml",
+      "azure-ad"
+    ],
+    "valid_until": null,
+    "statement": "For Azure AD SSO integrations, the group claim must be named `ternwave_role` to enable SCIM-less role mapping; otherwise all users will default to the plain viewer role."
+  },
+  {
+    "item_id": "s10-x8",
+    "source": "s10",
+    "owner": "devon",
+    "domain_tags": [
+      "sso",
+      "provisioning",
+      "compliance"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "JIT (just-in-time) user provisioning is enabled by default for SSO customers. SCIM auto-provisioning is available but requires separate enablement and is considered finicky; JIT is recommended unless the customer specifically needs deprovisioning automation for compliance reasons."
+  },
+  {
+    "item_id": "s11-x1",
+    "source": "s11",
+    "owner": "sam",
+    "domain_tags": [
+      "data-pipeline",
+      "retention"
+    ],
+    "valid_until": "2026-12-28",
+    "statement": "Raw event data is retained for 90 days before being rolled up into aggregated form. After 90 days, individual events are no longer queryable — only aggregated/rolled-up data is available in dashboards and reports."
+  },
+  {
+    "item_id": "s11-x2",
+    "source": "s11",
+    "owner": "sam",
+    "domain_tags": [
+      "data-pipeline",
+      "sales",
+      "retention"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "Customers requiring longer raw event data retention than the standard 90 days need to discuss custom arrangements with sales/solutions teams."
+  },
+  {
+    "item_id": "s12-x1",
+    "source": "s12",
+    "owner": "tom",
+    "domain_tags": [
+      "sales",
+      "sandbox",
+      "demo"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "To set up a sandbox account for a prospect demo, go to Flowdeck admin > Sandboxes > New and select the 'demo-tier' template, which pre-seeds ~30 days of synthetic events using the 'acme-storefront' sample dataset (with funnels and retention cohorts already built)."
+  },
+  {
+    "item_id": "s12-x2",
+    "source": "s12",
+    "owner": "aisha",
+    "domain_tags": [
+      "sandbox",
+      "data-retention",
+      "sales"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "Sandbox accounts auto-expire after 14 days and their data is purged; if a deal cycle is longer than 14 days, set the sandbox's Expiry setting to 90d to keep it alive. Extending expiry beyond 90 days requires approval from Carlos to avoid accumulating zombie sandboxes."
+  },
+  {
+    "item_id": "s12-x3",
+    "source": "s12",
+    "owner": "tom",
+    "domain_tags": [
+      "sandbox",
+      "naming-convention",
+      "support"
+    ],
+    "valid_until": null,
+    "statement": "When naming demo sandbox accounts, do not use a real customer email domain or name it after a live customer, since this has caused confusion with the customer's production tenant in support. Use the naming convention 'demo-<prospect>' instead."
+  },
+  {
+    "item_id": "s12-x4",
+    "source": "s12",
+    "owner": "devon",
+    "domain_tags": [
+      "api",
+      "rate-limits",
+      "sandbox"
+    ],
+    "valid_until": "2026-12-28",
+    "statement": "Sandbox tenants automatically get a scoped Query API key, but these sandbox API keys are rate-limited to 60 requests per minute, so scripted demos should paginate slowly to avoid throttling."
+  },
+  {
+    "item_id": "s13-x1",
+    "source": "s13",
+    "owner": "aisha",
+    "domain_tags": [
+      "scheduling",
+      "reporting",
+      "timezone"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "Since the Q1 2026 update, scheduled reports run based on the account-level timezone setting (found under settings > general), not UTC and not individual user timezone. Previously, all scheduled reports ran in UTC regardless of account settings."
+  },
+  {
+    "item_id": "s14-x1",
+    "source": "s14",
+    "owner": "sam",
+    "domain_tags": [
+      "data-pipeline",
+      "onboarding"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "New Flowdeck pipelines must be requested via the `/pipeline-request` slash command in the #flowdeck-requests channel (not created manually); the modal requires customer/tenant ID, source (SDK vs Query API import), expected daily event volume, and retention tier, which creates a ticket for data eng to pick up."
+  },
+  {
+    "item_id": "s14-x2",
+    "source": "s14",
+    "owner": "ingrid",
+    "domain_tags": [
+      "data-pipeline",
+      "billing"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "For sandbox/demo Flowdeck pipelines, set the retention tier to `ephemeral-30d` to avoid being billed against warehouse storage."
+  },
+  {
+    "item_id": "s14-x3",
+    "source": "s14",
+    "owner": "ingrid",
+    "domain_tags": [
+      "data-pipeline",
+      "troubleshooting"
+    ],
+    "valid_until": null,
+    "statement": "Flowdeck pipeline names must be prefixed with the tenant slug (e.g. `acme_events_ingest`); without this prefix, the warehouse grants job can't map it and the customer will see an empty dashboard even though data is flowing."
+  },
+  {
+    "item_id": "s14-x4",
+    "source": "s14",
+    "owner": "sam",
+    "domain_tags": [
+      "data-pipeline",
+      "support-sla"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "Standard Flowdeck pipeline requests have a turnaround of about 1 business day, while sandbox/demo pipeline requests are usually approved the same day since they are low risk."
+  },
+  {
+    "item_id": "s14-x5",
+    "source": "s14",
+    "owner": "sam",
+    "domain_tags": [
+      "data-pipeline",
+      "access-control"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "Running the `/pipeline-request` command requires no special access beyond being a member of #flowdeck-requests; it is open to all @sales and @cs employees."
+  },
+  {
+    "item_id": "s15-x1",
+    "source": "s15",
+    "owner": "carlos",
+    "domain_tags": [
+      "refunds",
+      "approval-process"
+    ],
+    "valid_until": "2026-12-28",
+    "statement": "Refunds under $5,000 can be approved directly by the CS lead without additional sign-off. Refunds at or above $5,000 require finance sign-off in addition to CS lead approval."
+  },
+  {
+    "item_id": "s16-x1",
+    "source": "s16",
+    "owner": "sam",
+    "domain_tags": [
+      "data-pipeline",
+      "troubleshooting"
+    ],
+    "valid_until": null,
+    "statement": "Events that fail schema validation during ingest are not returned as errors to the SDK; instead they are silently routed to the `ingest_dead_letter` table in the warehouse, so the sending app appears to succeed even though the event was rejected."
+  },
+  {
+    "item_id": "s16-x2",
+    "source": "s16",
+    "owner": "sam",
+    "domain_tags": [
+      "data-pipeline",
+      "troubleshooting"
+    ],
+    "valid_until": null,
+    "statement": "To debug missing events, query the ingest_dead_letter table filtered by project_id and received_at to see reject reasons and counts, e.g.: select event_name, reject_reason, count(*) from ingest_dead_letter where project_id = '<id>' and received_at > now() - interval '2 days' group by 1,2 order by 3 desc."
+  },
+  {
+    "item_id": "s16-x3",
+    "source": "s16",
+    "owner": "devon",
+    "domain_tags": [
+      "sdk",
+      "data-pipeline",
+      "troubleshooting"
+    ],
+    "valid_until": null,
+    "statement": "The 'timestamp_out_of_range' rejection reason fires when an event's ts field is more than 24 hours in the future or before the year 2010; a common cause is a device clock issue or the SDK sending epoch seconds instead of the expected epoch milliseconds."
+  },
+  {
+    "item_id": "s16-x4",
+    "source": "s16",
+    "owner": "devon",
+    "domain_tags": [
+      "sdk",
+      "troubleshooting"
+    ],
+    "valid_until": null,
+    "statement": "The SDK expects event timestamps in epoch milliseconds; if a client sends epoch seconds, timestamps should be corrected by multiplying by 1000 or by using the Ternwave.now() helper, which formats the timestamp correctly."
+  },
+  {
+    "item_id": "s16-x5",
+    "source": "s16",
+    "owner": "sam",
+    "domain_tags": [
+      "data-pipeline",
+      "support-sla"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "Rows in the ingest_dead_letter table are retained for 30 days; events dropped due to schema validation failures can be recovered by filing a backfill request with the project id and time window once the underlying data issue (e.g. incorrect timestamp format) is fixed, and the backfill will be queued for re-ingestion."
+  },
+  {
+    "item_id": "s17-x1",
+    "source": "s17",
+    "owner": "devon",
+    "domain_tags": [
+      "feature-flags",
+      "deployment"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "All new feature flags must be created in LaunchDarkly, not the internal flagd service. The flagd service is deprecated; existing YAML configs in the flagd repo are leftover flags not yet migrated and should not be used as a template for new flags."
+  },
+  {
+    "item_id": "s17-x2",
+    "source": "s17",
+    "owner": "devon",
+    "domain_tags": [
+      "feature-flags",
+      "onboarding"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "Engineers can access LaunchDarkly by signing in with SSO using their work Google account; if the relevant project isn't visible, they should ping devon to be added to the ternwave-platform project."
+  },
+  {
+    "item_id": "s18-x1",
+    "source": "s18",
+    "owner": "maya",
+    "domain_tags": [
+      "feature-flags",
+      "infra",
+      "deployment"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "The company is migrating off LaunchDarkly to flagd for cost savings; all new feature flags should be created in flagd going forward, not LaunchDarkly. Existing flags in LaunchDarkly can remain and will be migrated in waves."
+  },
+  {
+    "item_id": "s19-x1",
+    "source": "s19",
+    "owner": "devon",
+    "domain_tags": [
+      "webhooks",
+      "api"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "Webhook deliveries are retried up to 5 times with exponential backoff intervals of 1 minute, 5 minutes, 25 minutes, 2 hours, and 10 hours after a failure."
+  },
+  {
+    "item_id": "s19-x2",
+    "source": "s19",
+    "owner": "devon",
+    "domain_tags": [
+      "webhooks",
+      "api"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "If all 5 webhook retry attempts fail, the customer's webhook endpoint is automatically disabled to avoid repeatedly hitting a dead URL."
+  },
+  {
+    "item_id": "s19-x3",
+    "source": "s19",
+    "owner": "devon",
+    "domain_tags": [
+      "webhooks",
+      "support"
+    ],
+    "valid_until": null,
+    "statement": "To re-enable a webhook endpoint after it was auto-disabled, the customer can re-enable it from the webhook settings page, or support can flip it in the admin panel — but first confirm the endpoint is responding with 2xx status codes."
+  },
+  {
+    "item_id": "s20-x1",
+    "source": "s20",
+    "owner": "ingrid",
+    "domain_tags": [
+      "data-pipeline",
+      "troubleshooting"
+    ],
+    "valid_until": null,
+    "statement": "When running a Flowdeck backfill job for a customer, always chunk by day using the `--chunk-days 1` flag instead of running the whole range in one job. Loading a large range (e.g. 60 days) into the staging partition at once can OOM the worker for high-volume tenants; Flowdeck does not auto-split ranges."
+  },
+  {
+    "item_id": "s20-x2",
+    "source": "s20",
+    "owner": "ingrid",
+    "domain_tags": [
+      "data-pipeline",
+      "data-quality"
+    ],
+    "valid_until": null,
+    "statement": "Flowdeck backfills are not idempotent by default. Always pass `--dedup-on event_id` when backfilling to avoid double-counting events if the customer already sent partial data during the broken window (keyed on the customer's event_id)."
+  },
+  {
+    "item_id": "s20-x3",
+    "source": "s20",
+    "owner": "sam",
+    "domain_tags": [
+      "data-pipeline",
+      "reporting"
+    ],
+    "valid_until": null,
+    "statement": "Backfilled data appears in customer dashboards automatically on the next hourly rollup cycle, but previously generated scheduled reports for those dates do not retroactively regenerate — report jobs must be manually re-run (contact Sam) if corrected reports are needed."
+  },
+  {
+    "item_id": "s20-x4",
+    "source": "s20",
+    "owner": "ingrid",
+    "domain_tags": [
+      "data-pipeline",
+      "cost-management",
+      "policy"
+    ],
+    "valid_until": "2027-07-01",
+    "statement": "Any Flowdeck backfill job covering more than 30 days requires a +1 approval from Ingrid or Sam in the job comments before running, because large backfills can spike warehouse costs."
+  }
+]

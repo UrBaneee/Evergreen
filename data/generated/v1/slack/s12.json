@@ -1,0 +1,71 @@
+{
+  "doc_id": "s12",
+  "type": "slack",
+  "seeded_defects": [],
+  "content": {
+    "channel": "#sales-solutions",
+    "topic_summary": "Erin asks how to set up a sandbox account for a prospect demo; Tom walks her through the self-serve process and a data-retention gotcha.",
+    "messages": [
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:12:00Z",
+        "text": "hey team, got a demo with a prospect (Northwind Retail) friday. how do I spin up a sandbox account so I can show live dashboards?"
+      },
+      {
+        "user": "tom",
+        "ts": "2026-05-14T09:15:00Z",
+        "text": "nice one! there's a self-serve flow. go to Flowdeck admin > Sandboxes > New, pick the \"demo-tier\" template. it pre-seeds ~30 days of synthetic events so dashboards aren't empty"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:16:00Z",
+        "text": "oh sweet, so I don't have to generate fake events manually?"
+      },
+      {
+        "user": "tom",
+        "ts": "2026-05-14T09:17:00Z",
+        "text": "correct. the demo-tier template loads the \"acme-storefront\" sample dataset. it's got funnels, retention cohorts, etc already built so it demos well"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:20:00Z",
+        "text": "heads up on a gotcha: sandbox accounts auto-expire after 14 days and the data gets purged. if your deal cycle is longer than that you need to tag it `keep-alive` in the sandbox settings or it'll vanish mid-cycle 😬"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:21:00Z",
+        "text": "good to know. how do I set keep-alive?"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:23:00Z",
+        "text": "in the sandbox settings there's an \"Expiry\" dropdown — switch it from 14d to 90d. anything past 90d needs Carlos to approve so we don't accumulate zombie sandboxes"
+      },
+      {
+        "user": "tom",
+        "ts": "2026-05-14T09:25:00Z",
+        "text": "also don't use a real customer email domain when naming it. we had a case last year where a sandbox named after a live customer got confused with their prod tenant in support. use `demo-<prospect>` naming"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:26:00Z",
+        "text": "got it, demo-northwind it is. can I show the Query API in a sandbox too?"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T09:31:00Z",
+        "text": "yep, sandbox tenants get a scoped API key automatically. one thing — sandbox keys are rate-limited to 60 req/min so don't do a big scripted demo hammering it, it'll throttle and look bad. paginate slowly and you're fine"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:33:00Z",
+        "text": "perfect. thanks all, spinning it up now 🙌"
+      },
+      {
+        "user": "tom",
+        "ts": "2026-05-14T09:35:00Z",
+        "text": "ping me before friday if you want a dry run, happy to poke holes in the flow"
+      }
+    ]
+  }
+}

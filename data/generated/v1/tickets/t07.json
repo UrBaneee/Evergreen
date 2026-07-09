@@ -1,0 +1,52 @@
+{
+  "doc_id": "t07",
+  "type": "ticket",
+  "seeded_defects": [
+    "dup-002"
+  ],
+  "content": {
+    "ticket_id": "TW-4821",
+    "title": "Webhook endpoint got disabled — why?",
+    "requester": "Nathan Prewitt",
+    "assignee": "devon",
+    "status": "resolved",
+    "created_at": "2026-05-18T09:14:00Z",
+    "comments": [
+      {
+        "author": "Nathan Prewitt",
+        "ts": "2026-05-18T09:14:00Z",
+        "text": "Hi — our webhook endpoint that receives Ternwave events suddenly stopped getting deliveries this morning. Dashboard shows it as 'disabled'. We didn't change anything on our side. Can you tell me what happened and how to turn it back on?"
+      },
+      {
+        "author": "aisha",
+        "ts": "2026-05-18T10:02:00Z",
+        "text": "Hi Nathan, thanks for reaching out. Looks like your endpoint was returning 503s for a stretch late yesterday, so our system was retrying. Let me loop in Devon from our API platform team to explain exactly what triggered the disable — he owns webhooks."
+      },
+      {
+        "author": "devon",
+        "ts": "2026-05-18T11:20:00Z",
+        "text": "Hey Nathan, Devon here. Here's how our retry logic works: when a delivery fails, we don't give up immediately — we attempt it 5 more times with steadily increasing gaps between tries. The first retry is after about 1 minute, then 5 minutes, then 25 minutes, then 2 hours, and the final one 10 hours later. If all of those still fail, we automatically disable the endpoint to avoid hammering a dead URL. Your endpoint failed every attempt in that window, which is why it got switched off."
+      },
+      {
+        "author": "Nathan Prewitt",
+        "ts": "2026-05-18T13:45:00Z",
+        "text": "Ah that makes sense — we had a deploy that broke our ingest route around that time. It's fixed now. How do we re-enable it?"
+      },
+      {
+        "author": "devon",
+        "ts": "2026-05-18T14:10:00Z",
+        "text": "Great. I've just re-enabled it from our side and sent a test ping — you should see a 200 come through. Going forward, as long as your endpoint responds 2xx you won't hit the retry ladder at all. If you ever see it disabled again, it means all 5 backoff attempts failed, so worth checking your logs for that time range."
+      },
+      {
+        "author": "Nathan Prewitt",
+        "ts": "2026-05-18T14:33:00Z",
+        "text": "Got the test ping, 200 on our end. Thanks for the quick help!"
+      },
+      {
+        "author": "aisha",
+        "ts": "2026-05-18T14:40:00Z",
+        "text": "Glad that's sorted, Nathan. Marking this resolved — feel free to reopen if deliveries stall again."
+      }
+    ]
+  }
+}

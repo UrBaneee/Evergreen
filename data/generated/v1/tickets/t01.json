@@ -1,0 +1,50 @@
+{
+  "doc_id": "t01",
+  "type": "ticket",
+  "seeded_defects": [],
+  "content": {
+    "ticket_id": "TW-48213",
+    "title": "Dashboard loading very slowly (>30s) since last week",
+    "requester": "Nadia Feldman",
+    "assignee": "aisha",
+    "status": "resolved",
+    "created_at": "2026-05-18T09:14:00Z",
+    "comments": [
+      {
+        "author": "Nadia Feldman",
+        "ts": "2026-05-18T09:14:00Z",
+        "text": "Hi team, our main product dashboard has been taking 30+ seconds to load for the past week or so. It used to be near-instant. Nothing changed on our side. This is affecting our whole analytics team every morning. Can you help?"
+      },
+      {
+        "author": "aisha",
+        "ts": "2026-05-18T10:02:00Z",
+        "text": "Hi Nadia, thanks for reaching out and sorry for the slowdown. Can you tell me which dashboard specifically (name or URL), and roughly how many widgets/charts are on it? Also what date range are you defaulting to?"
+      },
+      {
+        "author": "Nadia Feldman",
+        "ts": "2026-05-18T11:20:00Z",
+        "text": "It's our \"Growth Overview\" dashboard. About 18 widgets. Default range is Last 90 days. We did add a few funnel charts recently but honestly not that many."
+      },
+      {
+        "author": "aisha",
+        "ts": "2026-05-18T13:45:00Z",
+        "text": "Thanks, that helps. I pulled up your workspace and I can see the issue. A couple of those funnel widgets are running unbatched breakdowns across a high-cardinality property (user_id), which forces per-widget full scans instead of hitting the pre-aggregated rollup tables. That's why load time exploded even though you only added a few charts.\n\nGotcha worth knowing: on the Ternwave Platform, dashboards only use the fast rollup tables when the query range aligns to day boundaries AND the breakdown property has fewer than ~1000 distinct values. Breaking down by user_id blows past that and falls back to raw event scans. Best fix is to break down by a bucketed property (e.g. plan_tier or cohort) instead of user_id, or move the per-user funnels to a saved segment. I'd also recommend dropping the default range to Last 30 days for the overview and keeping 90-day views on a separate dashboard."
+      },
+      {
+        "author": "Nadia Feldman",
+        "ts": "2026-05-19T08:30:00Z",
+        "text": "That makes a lot of sense. We changed the two funnel breakdowns to plan_tier and set default range to 30 days. Load time is back down to ~4s. Is there anything else we can do to keep it snappy?"
+      },
+      {
+        "author": "aisha",
+        "ts": "2026-05-19T10:15:00Z",
+        "text": "4s is much healthier. One more tip: enable \"Scheduled refresh\" on the dashboard (Settings > Performance). It warms the query cache overnight so the first morning load hits cache instead of recomputing. Combined with day-aligned ranges that should keep you consistently under a few seconds. I'll mark this resolved but reopen anytime if it creeps back up."
+      },
+      {
+        "author": "Nadia Feldman",
+        "ts": "2026-05-19T10:40:00Z",
+        "text": "Enabled the scheduled refresh. Thanks so much Aisha, huge improvement. You can close it out."
+      }
+    ]
+  }
+}

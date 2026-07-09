@@ -1,0 +1,50 @@
+{
+  "doc_id": "t08",
+  "type": "ticket",
+  "seeded_defects": [],
+  "content": {
+    "ticket_id": "TW-48213",
+    "title": "Request: custom weekly report schedule (Mon 6am ET, EU + US split)",
+    "requester": "Nadia Fernström",
+    "assignee": "sam",
+    "status": "Resolved",
+    "created_at": "2026-05-11T09:14:00Z",
+    "comments": [
+      {
+        "author": "Nadia Fernström",
+        "ts": "2026-05-11T09:14:00Z",
+        "text": "Hi team — we currently get the standard daily activation report but our leadership wants a weekly rollup delivered every Monday at 6:00am Eastern. Ideally split into two versions: one filtered to our EU workspace and one for US. Is this possible on our plan?"
+      },
+      {
+        "author": "aisha",
+        "ts": "2026-05-11T11:02:00Z",
+        "text": "Hi Nadia! Thanks for reaching out. Custom scheduled reports are supported on your Growth plan. Splitting by workspace region is doable via saved segment filters. Let me loop in our Data Eng lead to confirm the delivery timing setup."
+      },
+      {
+        "author": "sam",
+        "ts": "2026-05-11T13:47:00Z",
+        "text": "Hi Nadia, Sam from Data Engineering here. Two things to flag before I set this up:\n\n1) Scheduled report times are configured in UTC under the hood — the dashboard shows your local TZ but the scheduler stores UTC. 6:00am ET is 10:00am UTC during EDT (summer) but 11:00am UTC during EST (winter). Our scheduler does NOT auto-adjust for daylight saving, so if you want a fixed *local* 6am year-round you'll drift by an hour in November. Recommendation: I set two schedule entries and we swap them at the DST boundaries, OR you accept the drift. Most customers accept the drift. Let me know your preference.\n\n2) Weekly reports aggregate over the *completed* prior week (Mon–Sun). If we run at 6am Monday, that week's data is still finalizing — our pipeline has a 4-hour late-event grace window, so a 6am run can miss events that arrived after midnight. I'd suggest 6am but with the report window ending Sunday 23:59, which is already fully settled by then. Just confirming that matches your intent."
+      },
+      {
+        "author": "Nadia Fernström",
+        "ts": "2026-05-12T08:30:00Z",
+        "text": "That's really helpful, thank you. Let's accept the DST drift — keeping it simple is fine. And yes, prior full week Mon–Sun is exactly what we want. Please go ahead with both EU and US versions."
+      },
+      {
+        "author": "sam",
+        "ts": "2026-05-12T15:20:00Z",
+        "text": "Done. Set up two schedules:\n- report_id 90114 (EU segment) and 90115 (US segment), both firing 10:00 UTC every Monday.\n- Recipients pulled from your workspace report group; add/remove via Settings > Reports > Recipients so you don't have to file a ticket each time.\n\nHeads up gotcha: the EU version uses the segment filter workspace_region = 'eu'. If you later create new sub-workspaces they won't be auto-included — the segment is static and needs updating. Ping us if you spin up new regions.\n\nFirst delivery will be Monday 2026-05-18. Anything else?"
+      },
+      {
+        "author": "Nadia Fernström",
+        "ts": "2026-05-13T09:05:00Z",
+        "text": "Perfect, that's everything. Appreciate the detailed setup!"
+      },
+      {
+        "author": "sam",
+        "ts": "2026-05-13T09:40:00Z",
+        "text": "Great — marking this resolved. Reopen if the first delivery looks off."
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "flywheel-report",
+      "runtimeExecutable": ".venv/bin/streamlit",
+      "runtimeArgs": ["run", "app/flywheel_report.py", "--server.headless", "true"],
+      "port": 8501
+    },
+    {
+      "name": "eval-report",
+      "runtimeExecutable": ".venv/bin/streamlit",
+      "runtimeArgs": ["run", "app/eval_report.py", "--server.headless", "true"],
+      "port": 8502
+    },
+    {
+      "name": "qa-page",
+      "runtimeExecutable": ".venv/bin/streamlit",
+      "runtimeArgs": ["run", "app/qa_page.py", "--server.headless", "true"],
+      "port": 8503
+    },
+    {
+      "name": "review-queue",
+      "runtimeExecutable": ".venv/bin/streamlit",
+      "runtimeArgs": ["run", "app/review_queue.py", "--server.headless", "true"],
+      "port": 8504
+    },
+    {
+      "name": "regression-report",
+      "runtimeExecutable": ".venv/bin/streamlit",
+      "runtimeArgs": ["run", "app/regression_report.py", "--server.headless", "true"],
+      "port": 8505
+    }
+  ]
+}

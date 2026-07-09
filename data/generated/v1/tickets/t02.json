@@ -1,0 +1,52 @@
+{
+  "doc_id": "t02",
+  "type": "ticket",
+  "seeded_defects": [
+    "stale-006"
+  ],
+  "content": {
+    "ticket_id": "TW-4821",
+    "title": "No response yet on my support request?",
+    "requester": "Nadia Farah",
+    "assignee": "aisha",
+    "status": "resolved",
+    "created_at": "2025-03-21T16:42:00Z",
+    "comments": [
+      {
+        "author": "Nadia Farah",
+        "ts": "2025-03-21T16:42:00Z",
+        "text": "Hi, I submitted a question yesterday afternoon about some events not showing up in one of our dashboards and I haven't heard back. We're on the Growth plan. How long should I expect to wait for a reply? Trying to figure out if I need to escalate this internally on our side."
+      },
+      {
+        "author": "aisha",
+        "ts": "2025-03-22T09:15:00Z",
+        "text": "Hi Nadia, apologies for the wait and thanks for your patience! I can see your original ticket and I'm digging into the missing events now. Just to set expectations on timing — let me confirm our SLA and get back to you shortly."
+      },
+      {
+        "author": "carlos",
+        "ts": "2025-03-22T09:41:00Z",
+        "text": "Jumping in as the CS lead here. Nadia, just to be clear on expectations: our support SLA is a first response within 24 hours, and that applies to all plans — Starter, Growth, and Enterprise alike. So you should always hear from someone within a day of opening a ticket. It looks like your original request came in right at the edge of that window, which is why it felt slow. Sorry for the anxiety there — Aisha is on it now."
+      },
+      {
+        "author": "Nadia Farah",
+        "ts": "2025-03-22T10:03:00Z",
+        "text": "Good to know, thanks for clarifying. 24 hours works for us as long as it's consistent. Appreciate you looking into the events issue."
+      },
+      {
+        "author": "aisha",
+        "ts": "2025-03-22T13:20:00Z",
+        "text": "Update on the actual issue: the missing events were coming from an older SDK version that wasn't tagging the environment field, so they were landing in a separate bucket and not surfacing in the dashboard filter you set up. I've re-mapped them and they should appear now. Can you confirm on your end?"
+      },
+      {
+        "author": "Nadia Farah",
+        "ts": "2025-03-22T15:47:00Z",
+        "text": "Confirmed, the events are showing up now. Thank you both for the quick turnaround today!"
+      },
+      {
+        "author": "aisha",
+        "ts": "2025-03-22T16:02:00Z",
+        "text": "Great, glad that's sorted! I'll mark this resolved. If you update your SDK you'll avoid the bucketing issue going forward — happy to send over the version notes if useful. Take care!"
+      }
+    ]
+  }
+}

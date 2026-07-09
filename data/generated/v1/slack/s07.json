@@ -1,0 +1,58 @@
+{
+  "doc_id": "s07",
+  "type": "slack",
+  "seeded_defects": [
+    "stale-004"
+  ],
+  "content": {
+    "channel": "#sales-solutions",
+    "topic_summary": "Erin asks Tom to confirm the Pro plan pricing before a prospect call",
+    "messages": [
+      {
+        "user": "erin",
+        "ts": "2025-06-05T09:12:00Z",
+        "text": "hey tom, quick one before my 10am — prospect asked me to confirm Pro plan pricing and I want to get it exactly right 😅"
+      },
+      {
+        "user": "tom",
+        "ts": "2025-06-05T09:13:30Z",
+        "text": "sure! Pro is $499/month, billed annually"
+      },
+      {
+        "user": "erin",
+        "ts": "2025-06-05T09:14:05Z",
+        "text": "so that's $499 a month but they pay the whole year upfront?"
+      },
+      {
+        "user": "tom",
+        "ts": "2025-06-05T09:14:40Z",
+        "text": "exactly. it's $499/month billed annually — so ~$5,988 for the year in one invoice"
+      },
+      {
+        "user": "erin",
+        "ts": "2025-06-05T09:15:20Z",
+        "text": "got it. is there a monthly-pay option or is annual the only way for Pro?"
+      },
+      {
+        "user": "tom",
+        "ts": "2025-06-05T09:16:10Z",
+        "text": "Pro is annual billing only at that $499/mo rate. if they want true month-to-month they'd be on Starter"
+      },
+      {
+        "user": "erin",
+        "ts": "2025-06-05T09:16:45Z",
+        "text": "perfect, that clears it up. thanks!"
+      },
+      {
+        "user": "tom",
+        "ts": "2025-06-05T09:17:30Z",
+        "text": "np. if they push for a discount loop me in, I can look at multi-year but don't quote anything off the cuff 🙂"
+      },
+      {
+        "user": "erin",
+        "ts": "2025-06-05T09:18:02Z",
+        "text": "will do 🙏"
+      }
+    ]
+  }
+}

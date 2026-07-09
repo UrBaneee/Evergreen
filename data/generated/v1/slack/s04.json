@@ -1,0 +1,76 @@
+{
+  "doc_id": "s04",
+  "type": "slack",
+  "seeded_defects": [],
+  "content": {
+    "channel": "#data-eng",
+    "topic_summary": "Erin asks where to find warehouse table docs; Sam points to the dbt docs site and shares a gotcha about the events_raw vs events_clean tables.",
+    "messages": [
+      {
+        "user": "erin",
+        "ts": "2026-05-14T10:02:00Z",
+        "text": "hey all, dumb question — where do i find docs on the warehouse tables? trying to answer a prospect question about what fields are available in the events data"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T10:05:00Z",
+        "text": "i think there's something in the wiki? i always just ask sam lol"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T10:06:00Z",
+        "text": "haha ok"
+      },
+      {
+        "user": "ingrid",
+        "ts": "2026-05-14T10:11:00Z",
+        "text": "the wiki one is pretty stale, don't trust the column lists there"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T10:14:00Z",
+        "text": "yeah ignore the wiki page. the source of truth is the dbt docs site — data.internal.ternwave.com/docs. it auto-generates from our models so column descriptions are always current"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T10:15:00Z",
+        "text": "you'll need to be on VPN and it's SSO gated, ping me if you can't get in"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T10:16:00Z",
+        "text": "amazing, thank you 🙏"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T10:18:00Z",
+        "text": "one gotcha for the prospect convo: don't reference `events_raw` for field availability. that table has everything as landed from the SDK including malformed/duplicate rows. the customer-facing schema is `events_clean` which is deduped + type-coerced. anything not in events_clean isn't queryable via the Query API"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T10:19:00Z",
+        "text": "also custom event props live in a nested `properties` json column in events_clean, not as top-level columns — worth flagging so they don't expect a fixed schema"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T10:21:00Z",
+        "text": "oh that's super helpful, they specifically asked about custom props. so i tell them those come back as a json blob?"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T10:23:00Z",
+        "text": "correct. and in the Query API you access them with `properties.your_key`. the docs site has an example query under the events_clean model page"
+      },
+      {
+        "user": "ingrid",
+        "ts": "2026-05-14T10:25:00Z",
+        "text": "+1 and if they ask about retention — events_clean keeps 25 months by default, older stuff rolls to cold storage and isn't in the live warehouse"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T10:26:00Z",
+        "text": "noted, thanks both — bookmarking the docs site now"
+      }
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "doc_id": "s14",
+  "type": "slack",
+  "seeded_defects": [],
+  "content": {
+    "channel": "#data-eng",
+    "topic_summary": "Erin asks how to request a new Flowdeck pipeline for a customer; Sam and Ingrid explain the process and a gotcha about naming and warehouse permissions.",
+    "messages": [
+      {
+        "user": "erin",
+        "ts": "2026-05-12T09:14:00Z",
+        "text": "hey all, dumb q — a prospect wants a custom event pipeline set up for their demo. how do I actually request a new Flowdeck pipeline?"
+      },
+      {
+        "user": "tom",
+        "ts": "2026-05-12T09:16:00Z",
+        "text": "pretty sure there's a form somewhere? sam would know"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-12T09:22:00Z",
+        "text": "yeah don't just spin one up manually 🙅 we route all new pipeline requests through the #flowdeck-requests channel using the `/pipeline-request` slash command"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-12T09:23:00Z",
+        "text": "it opens a modal — you need: customer/tenant ID, source (SDK vs Query API import), expected daily event volume, and retention tier. that creates a ticket that data eng picks up"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-12T09:24:00Z",
+        "text": "ooh nice. is this ok for a demo/sandbox too or just prod customers?"
+      },
+      {
+        "user": "ingrid",
+        "ts": "2026-05-12T09:27:00Z",
+        "text": "for sandbox/demo set the retention tier to `ephemeral-30d` — otherwise you get billed against warehouse storage and finance pings us at month end 😅"
+      },
+      {
+        "user": "ingrid",
+        "ts": "2026-05-12T09:28:00Z",
+        "text": "also gotcha: the pipeline name MUST be prefixed with the tenant slug (e.g. `acme_events_ingest`). if you skip the prefix the warehouse grants job can't map it and the customer sees an empty dashboard even though data is flowing"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-12T09:29:00Z",
+        "text": "oh that would've bitten me. so tenant slug prefix always"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-12T09:31:00Z",
+        "text": "yep. and turnaround is ~1 business day for standard, but sandbox ones we usually approve same day since they're low risk"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-12T09:32:00Z",
+        "text": "perfect. the demo is thursday so plenty of time. do I need any special access to run /pipeline-request?"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-12T09:35:00Z",
+        "text": "nope, it's open to all @sales and @cs folks. just make sure you're actually in #flowdeck-requests or the command won't resolve"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-12T09:36:00Z",
+        "text": "joining now. thanks both 🙏"
+      },
+      {
+        "user": "ingrid",
+        "ts": "2026-05-12T09:38:00Z",
+        "text": "👍 tag me on the ticket if it's the thursday demo and I'll fast-track"
+      }
+    ]
+  }
+}

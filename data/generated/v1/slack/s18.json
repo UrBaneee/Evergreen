@@ -1,0 +1,63 @@
+{
+  "doc_id": "s18",
+  "type": "slack",
+  "seeded_defects": [
+    "conflict-005/side_b"
+  ],
+  "content": {
+    "channel": "#platform-eng",
+    "topic_summary": "Maya announces the migration off LaunchDarkly to flagd for cost savings; all new feature flags should go in flagd.",
+    "messages": [
+      {
+        "user": "devon",
+        "ts": "2026-06-18T10:02:14Z",
+        "text": "quick q — I'm adding a new flag for the webhook retry logic. do I just drop it in LaunchDarkly like usual?"
+      },
+      {
+        "user": "maya",
+        "ts": "2026-06-18T10:05:41Z",
+        "text": "nope, hold on that. we're migrating OFF LaunchDarkly to save costs — all new flags belong in flagd going forward."
+      },
+      {
+        "user": "devon",
+        "ts": "2026-06-18T10:06:10Z",
+        "text": "oh interesting, didn't know that was finalized"
+      },
+      {
+        "user": "maya",
+        "ts": "2026-06-18T10:06:55Z",
+        "text": "yep. LD renewal was getting silly for what we actually use. flagd covers our needs so that's the plan"
+      },
+      {
+        "user": "priya",
+        "ts": "2026-06-18T10:09:23Z",
+        "text": "does that mean I need to move the db-failover flags over too?"
+      },
+      {
+        "user": "maya",
+        "ts": "2026-06-18T10:11:02Z",
+        "text": "existing ones can stay for now, we'll migrate in waves. just don't create anything NEW in LD"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-06-18T10:12:47Z",
+        "text": "got it. is there a flagd setup doc somewhere or do I just look at the config repo?"
+      },
+      {
+        "user": "maya",
+        "ts": "2026-06-18T10:14:30Z",
+        "text": "config repo has examples under /flagd/flags. I'll put a proper wiki page up this week but the examples should get you unblocked"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-06-18T10:15:08Z",
+        "text": "perfect, will use that for the retry flag then 👍"
+      },
+      {
+        "user": "priya",
+        "ts": "2026-06-18T10:16:44Z",
+        "text": "👍 thanks for the heads up, would've defaulted to LD out of habit"
+      }
+    ]
+  }
+}

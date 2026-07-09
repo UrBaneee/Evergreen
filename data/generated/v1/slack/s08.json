@@ -1,0 +1,71 @@
+{
+  "doc_id": "s08",
+  "type": "slack",
+  "seeded_defects": [],
+  "content": {
+    "channel": "#support-eng",
+    "topic_summary": "Aisha asks about the CSV export row limit on dashboards; Sam explains the 1M row cap, the async export path, and a gotcha about timezone-based row counts.",
+    "messages": [
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:14:00Z",
+        "text": "quick q — a customer (Brightloom) is saying their dashboard CSV export is getting cut off. is there a hard limit on how many rows you can export?"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:14:22Z",
+        "text": "they expected ~2.3M rows and got a file with way fewer"
+      },
+      {
+        "user": "tom",
+        "ts": "2026-05-12T09:17:05Z",
+        "text": "pretty sure there's a cap but i don't remember the number"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-12T09:21:40Z",
+        "text": "yeah the synchronous CSV download from the dashboard UI is capped at 1,000,000 rows. anything above that gets silently truncated (which is a known UX wart, sorry)"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-12T09:22:18Z",
+        "text": "for anything bigger they should use the async export instead — in the dashboard, the export button has a little dropdown, pick \"Schedule export\" and it runs through the reports pipeline and drops a gzipped CSV to their configured S3 bucket or emails a signed link. no row cap there (well, 50M practically)"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:23:10Z",
+        "text": "oh nice, didn't know the dropdown existed. do they need a specific plan for the async one?"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-12T09:24:33Z",
+        "text": "async/scheduled exports are Growth plan and up. Brightloom is on Enterprise so they're fine"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-12T09:26:02Z",
+        "text": "one gotcha: the row count depends on the dashboard's timezone setting. if their events span a boundary and they've got the dashboard in UTC but expect local-time buckets, the row totals can look off before you even hit the truncation. worth double checking that first"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:27:15Z",
+        "text": "good call, their expected 2.3M might be inflated by a bucketing diff. i'll verify"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:29:40Z",
+        "text": "also fyi if they'd rather pull programmatically the Query API handles pagination cleanly, no 1M ceiling. cursor-based, just loop until next_cursor is null"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:31:02Z",
+        "text": "perfect, i'll offer both — async export for a one-off and Query API if they want it automated. thanks both 🙏"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-12T09:32:20Z",
+        "text": "👍 and if the sync truncation actually bit them, tell them we log it — I can grep the export service for their org id to confirm exactly how many rows got dropped"
+      }
+    ]
+  }
+}

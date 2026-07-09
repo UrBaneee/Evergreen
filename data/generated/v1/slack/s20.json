@@ -1,0 +1,81 @@
+{
+  "doc_id": "s20",
+  "type": "slack",
+  "seeded_defects": [],
+  "content": {
+    "channel": "#data-eng",
+    "topic_summary": "Aisha asks how to run a historical data backfill for a customer; Sam and Ingrid walk her through the Flowdeck backfill job, chunking gotchas, and the dedup requirement.",
+    "messages": [
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:12:00Z",
+        "text": "hey team, customer Brightloom just fixed their SDK config and wants their last 60 days of events backfilled into their dashboards. how do i kick off a backfill?"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:12:40Z",
+        "text": "they have the raw events stored on their side btw, can re-send them"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T09:20:15Z",
+        "text": "you don't run it yourself directly — it goes through Flowdeck. there's a `backfill` job template you clone per customer"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T09:21:02Z",
+        "text": "`flowdeck jobs create --template backfill --tenant brightloom --from 2026-03-15 --to 2026-05-14`"
+      },
+      {
+        "user": "ingrid",
+        "ts": "2026-05-14T09:24:33Z",
+        "text": "⚠️ big gotcha before you do that: always chunk by day, not the whole 60d range in one job. the backfill pipeline loads everything into a staging partition first and a 60-day range for a high-volume tenant will blow the staging memory limit and OOM the worker. Flowdeck won't auto-split for you."
+      },
+      {
+        "user": "ingrid",
+        "ts": "2026-05-14T09:25:10Z",
+        "text": "there's a `--chunk-days 1` flag exactly for this. set it and it fans out into per-day sub-jobs"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:26:41Z",
+        "text": "oh good to know. so `--chunk-days 1` and it handles the rest?"
+      },
+      {
+        "user": "ingrid",
+        "ts": "2026-05-14T09:28:05Z",
+        "text": "yep. also — and this is the important one — backfills are NOT idempotent by default. if Brightloom already got partial events through during the broken window, you'll double-count unless you pass `--dedup-on event_id`. we key on the customer's event_id to drop dupes."
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T09:29:50Z",
+        "text": "+1, we've had two support escalations from skipping dedup. inflated MAU numbers, not fun to unwind"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:31:12Z",
+        "text": "got it. does the data show up in dashboards automatically after or do I need to trigger a re-aggregation?"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T09:34:20Z",
+        "text": "dashboards will pick it up on the next rollup cycle (hourly). scheduled reports that already ran for those dates won't retroactively regenerate though — if Brightloom needs corrected reports for that window, ping me and I'll re-run the report jobs manually"
+      },
+      {
+        "user": "ingrid",
+        "ts": "2026-05-14T09:35:48Z",
+        "text": "and one policy note: backfills >30 days need a +1 from me or Sam in the job comments, since they can spike warehouse costs. just tag one of us on the Flowdeck job before you approve it"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:37:02Z",
+        "text": "perfect, this is exactly what i needed. going to run it chunked + deduped and tag you for the sign-off. thanks both 🙏"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-14T09:38:15Z",
+        "text": "👍 ping the channel if any sub-jobs go red, sometimes a single day retries on a transient staging lock"
+      }
+    ]
+  }
+}

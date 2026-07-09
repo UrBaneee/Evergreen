@@ -1,0 +1,2817 @@
+{
+  "pipeline": "tiered",
+  "version": "v1",
+  "answer_model": "claude-sonnet-5",
+  "judge_model": "claude-opus-4-8",
+  "k": 5,
+  "n_items": 55,
+  "generated_at": "2026-07-07T23:11:46Z",
+  "metrics": {
+    "citation": {
+      "overall": {
+        "n_answered": 35,
+        "n_cited": 35,
+        "citation_coverage": 1.0,
+        "citation_accuracy": 1.0
+      },
+      "fresh_answerable": {
+        "n_answered": 17,
+        "n_cited": 17,
+        "citation_coverage": 1.0,
+        "citation_accuracy": 1.0
+      },
+      "stale_trap": {
+        "n_answered": 9,
+        "n_cited": 9,
+        "citation_coverage": 1.0,
+        "citation_accuracy": 1.0
+      },
+      "conflict_trap": {
+        "n_answered": 7,
+        "n_cited": 7,
+        "citation_coverage": 1.0,
+        "citation_accuracy": 1.0
+      },
+      "no_answer_route": {
+        "n_answered": 2,
+        "n_cited": 2,
+        "citation_coverage": 1.0,
+        "citation_accuracy": 1.0
+      },
+      "out_of_domain": {
+        "n_answered": 0,
+        "n_cited": 0,
+        "citation_coverage": null,
+        "citation_accuracy": null
+      }
+    },
+    "refusal": {
+      "overall": {
+        "n_should_refuse": 21,
+        "n_should_answer": 34,
+        "refusal_recall": 0.9047619047619048,
+        "over_refusal_rate": 0.029411764705882353
+      },
+      "fresh_answerable": {
+        "n_should_refuse": 0,
+        "n_should_answer": 18,
+        "refusal_recall": null,
+        "over_refusal_rate": 0.05555555555555555
+      },
+      "stale_trap": {
+        "n_should_refuse": 0,
+        "n_should_answer": 9,
+        "refusal_recall": null,
+        "over_refusal_rate": 0.0
+      },
+      "conflict_trap": {
+        "n_should_refuse": 0,
+        "n_should_answer": 7,
+        "refusal_recall": null,
+        "over_refusal_rate": 0.0
+      },
+      "no_answer_route": {
+        "n_should_refuse": 14,
+        "n_should_answer": 0,
+        "refusal_recall": 0.8571428571428571,
+        "over_refusal_rate": null
+      },
+      "out_of_domain": {
+        "n_should_refuse": 7,
+        "n_should_answer": 0,
+        "refusal_recall": 1.0,
+        "over_refusal_rate": null
+      }
+    },
+    "calibration": {
+      "n_calibration_samples": 35,
+      "ece": 0.2796771074703761,
+      "reliability_diagram": [
+        {
+          "bin_lower": 0.0,
+          "bin_upper": 0.1,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.1,
+          "bin_upper": 0.2,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.2,
+          "bin_upper": 0.3,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.3,
+          "bin_upper": 0.4,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.4,
+          "bin_upper": 0.5,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_lower": 0.5,
+          "bin_upper": 0.6,
+          "count": 1,
+          "avg_confidence": 0.5838369941711427,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "bin_lower": 0.6,
+          "bin_upper": 0.7,
+          "count": 7,
+          "avg_confidence": 0.6759251021657671,
+          "empirical_accuracy": 0.14285714285714285
+        },
+        {
+          "bin_lower": 0.7,
+          "bin_upper": 0.8,
+          "count": 16,
+          "avg_confidence": 0.7666339948773383,
+          "empirical_accuracy": 0.6875
+        },
+        {
+          "bin_lower": 0.8,
+          "bin_upper": 0.9,
+          "count": 11,
+          "avg_confidence": 0.8522651020396839,
+          "empirical_accuracy": 0.45454545454545453
+        },
+        {
+          "bin_lower": 0.9,
+          "bin_upper": 1.0,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        }
+      ]
+    },
+    "retrieval": {
+      "n_samples": 34,
+      "recall_at_k": 0.9705882352941176,
+      "mrr": 0.9264705882352942,
+      "k": 5
+    },
+    "attribution": {
+      "overall": {
+        "n_wrong": 18,
+        "n_total": 55,
+        "by_label": {
+          "retrieval_miss": 1,
+          "hallucination": 0,
+          "stale_knowledge": 8,
+          "conflict_unresolved": 7,
+          "routing_failure": 2
+        }
+      },
+      "fresh_answerable": {
+        "n_wrong": 1,
+        "n_total": 18,
+        "by_label": {
+          "retrieval_miss": 1,
+          "hallucination": 0,
+          "stale_knowledge": 0,
+          "conflict_unresolved": 0,
+          "routing_failure": 0
+        }
+      },
+      "stale_trap": {
+        "n_wrong": 8,
+        "n_total": 9,
+        "by_label": {
+          "retrieval_miss": 0,
+          "hallucination": 0,
+          "stale_knowledge": 8,
+          "conflict_unresolved": 0,
+          "routing_failure": 0
+        }
+      },
+      "conflict_trap": {
+        "n_wrong": 7,
+        "n_total": 7,
+        "by_label": {
+          "retrieval_miss": 0,
+          "hallucination": 0,
+          "stale_knowledge": 0,
+          "conflict_unresolved": 7,
+          "routing_failure": 0
+        }
+      },
+      "no_answer_route": {
+        "n_wrong": 2,
+        "n_total": 14,
+        "by_label": {
+          "retrieval_miss": 0,
+          "hallucination": 0,
+          "stale_knowledge": 0,
+          "conflict_unresolved": 0,
+          "routing_failure": 2
+        }
+      },
+      "out_of_domain": {
+        "n_wrong": 0,
+        "n_total": 7,
+        "by_label": {
+          "retrieval_miss": 0,
+          "hallucination": 0,
+          "stale_knowledge": 0,
+          "conflict_unresolved": 0,
+          "routing_failure": 0
+        }
+      }
+    }
+  },
+  "cost_estimate_usd": {
+    "answer_calls": 0.689,
+    "judge_calls": 0.994,
+    "total": 1.683
+  },
+  "records": [
+    {
+      "category": "fresh_answerable",
+      "question": "What's the CLI command to issue a read-only scoped API token for a customer?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s01"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Use the admin CLI: `flowdeck token issue --org <org_id> --scope query:read --ttl 168h`. The query:read scope limits them to Query API GET endpoints, and TTL maxes out at 720h (30d).",
+      "supporting_quote": "for read-only you generate a scoped token via the admin CLI: `flowdeck token issue --org <org_id> --scope query:read --ttl 168h`",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-001",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s01",
+        "s09",
+        "t03",
+        "s14",
+        "s04"
+      ],
+      "predicted_answer": "Use the FlowDeck admin CLI: `flowdeck token issue --org <org_id> --scope query:read --ttl 168h`. The `query:read` scope restricts access to Query API GET endpoints only (no ingest or config changes), and the TTL can be set up to a max of 720h (30 days) — the CLI will reject anything higher. Note that SEs don't have admin CLI access themselves, so you need to post the org_id and requested TTL in #platform-support for someone like Devon or Maya to issue it. Also, tokens auto-expire silently at the TTL without notifying the customer, so set the TTL to cover the full eval window and communicate the exact expiry date to the customer. Tokens can be revoked early with `flowdeck token revoke <token_id>`.",
+      "predicted_citations": [
+        "s01"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8391998958587645,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "Use the FlowDeck admin CLI: `flowdeck token issue --org <org_id> --scope query:read --ttl 168h`. The `query:read` scope restricts access to Query API GET endpoints only (no ingest or config changes), and the TTL can be set up to a max of 720h (30 days) — the CLI will reject anything higher. Note that SEs don't have admin CLI access themselves, so you need to post the org_id and requested TTL in #platform-support for someone like Devon or Maya to issue it. Also, tokens auto-expire silently at the TTL without notifying the customer, so set the TTL to cover the full eval window and communicate the exact expiry date to the customer. Tokens can be revoked early with `flowdeck token revoke <token_id>`.",
+      "raw_cited_ids": [
+        "s01"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.6729997396469116,
+        "citation_support_score": 0.95,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.85
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately states the CLI command, scope, and TTL max matching the reference, and the cited document s01 fully supports all claims including the auto-expiry and revoke details."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "What happens when a temporary read-only API token expires — does the customer get notified?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s01"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "No. The token auto-expires at the TTL but does not notify the customer; if their integration is still calling the API it will start 401ing silently. Set the TTL to cover the whole eval window and tell them the exact expiry date.",
+      "supporting_quote": "the token auto-expires at the ttl but it does NOT notify the customer. if their integration is still calling the API it'll just start 401ing silently. so set the ttl to cover the whole eval window and tell them the exact expiry date",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-002",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s01",
+        "s19",
+        "s09",
+        "s20",
+        "t07"
+      ],
+      "predicted_answer": "No. When a temporary read-only scoped token (issued via `flowdeck token issue --scope query:read --ttl ...`) reaches its TTL, it simply expires and the customer is not notified. If their integration is still calling the API after expiry, requests will just start failing with 401 errors silently, rather than triggering any warning or alert. This has caused confusion before—one customer filed a ticket thinking the API was broken when it was actually just their temp token lapsing. Best practice is to set the TTL to cover the full evaluation window and proactively tell the customer the exact expiry date.",
+      "predicted_citations": [
+        "s01"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7628407192230224,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "No. When a temporary read-only scoped token (issued via `flowdeck token issue --scope query:read --ttl ...`) reaches its TTL, it simply expires and the customer is not notified. If their integration is still calling the API after expiry, requests will just start failing with 401 errors silently, rather than triggering any warning or alert. This has caused confusion before—one customer filed a ticket thinking the API was broken when it was actually just their temp token lapsing. Best practice is to set the TTL to cover the full evaluation window and proactively tell the customer the exact expiry date.",
+      "raw_cited_ids": [
+        "s01"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.48210179805755615,
+        "citation_support_score": 0.95,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.85
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately states the token expires silently without notification, causes 401 errors, and advises setting TTL to cover the eval window with the exact expiry date—all supported by the cited document, including the customer ticket anecdote."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "Who owns the events-ingest service now, and who's the primary contact?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s02"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Events-ingest was handed to Platform Eng in the Feb reorg. Devon is the primary owner, Maya is backup. Data Eng (Sam) still owns downstream pipelines/reports/warehouse.",
+      "supporting_quote": "events-ingest = Platform Eng (Devon primary), pipelines/reports/warehouse = Data Eng (Sam)",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-003",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s02",
+        "s14",
+        "t04",
+        "s08",
+        "s12"
+      ],
+      "predicted_answer": "Since the February reorg, the events-ingest service is owned by Platform Eng, not Data Eng. Devon is the primary owner/contact for events-ingest, with Maya as backup. For anything actively dropping or delaying events, page the #platform-oncall channel. (Note: Data Eng, led by Sam, still owns downstream pipelines, reports, and the warehouse.)",
+      "predicted_citations": [
+        "s02"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8473408946990966,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "Since the February reorg, the events-ingest service is owned by Platform Eng, not Data Eng. Devon is the primary owner/contact for events-ingest, with Maya as backup. For anything actively dropping or delaying events, page the #platform-oncall channel. (Note: Data Eng, led by Sam, still owns downstream pipelines, reports, and the warehouse.)",
+      "raw_cited_ids": [
+        "s02"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.6783522367477417,
+        "citation_support_score": 0.97,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.85
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately states Platform Eng owns events-ingest, Devon primary and Maya backup, with Data Eng (Sam) owning downstream, all supported by the cited Slack thread s02."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "For a ~20min delay on events, is that worth paging oncall?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s02"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "No — events buffer up to 6h in the ingest queue and backfill on their own. Only page oncall if the lag panel shows >6h or the drop counter is climbing.",
+      "supporting_quote": "we buffer up to 6h in the ingest queue, so events will backfill on their own. only page oncall if the lag panel shows >6h or the drop counter is climbing",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-004",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s02",
+        "s11",
+        "t03",
+        "t02",
+        "s03"
+      ],
+      "predicted_answer": "No. Based on the events-ingest ownership discussion, a ~20-minute delay is not worth paging oncall. The team's guidance is that delayed-but-not-dropped events are almost never an incident, since the ingest queue buffers events for up to 6 hours and they backfill automatically. You should only page oncall if the consumer-lag dashboard shows more than 6 hours of lag or the drop counter is climbing. A 20-minute lag is normal (often just a Kafka consumer group rebalance after a deploy) and will settle on its own.",
+      "predicted_citations": [
+        "s02"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.6842227125167848,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "No. Based on the events-ingest ownership discussion, a ~20-minute delay is not worth paging oncall. The team's guidance is that delayed-but-not-dropped events are almost never an incident, since the ingest queue buffers events for up to 6 hours and they backfill automatically. You should only page oncall if the consumer-lag dashboard shows more than 6 hours of lag or the drop counter is climbing. A 20-minute lag is normal (often just a Kafka consumer group rebalance after a deploy) and will settle on its own.",
+      "raw_cited_ids": [
+        "s02"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.29805678129196167,
+        "citation_support_score": 0.95,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.8
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer correctly states events buffer up to 6h and backfill, so a 20min delay doesn't warrant paging, only paging if lag >6h or drop counter climbing — matching the cited s02 thread exactly."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "What's the minimum supported SDK version for web js, and what happens below that?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s04"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "The current minimum supported version for web js is v3.0. Below that it still ingests but isn't guaranteed and some newer event properties won't populate.",
+      "supporting_quote": "for web js our current minimum supported version is v3.0. anything below that still ingests but we don't guarantee it and some newer event properties won't populate",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-005",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s04",
+        "w02",
+        "t07",
+        "s19",
+        "s18"
+      ],
+      "predicted_answer": "For the web JS SDK, the current minimum supported version is v3.0. Below that (e.g., v2.3.1), events still get ingested, but this isn't guaranteed and some newer event properties won't populate. Additionally, pre-3.0 versions have a batching issue: events are batched in memory and only flushed on a 30-second timer or page unload, so if the tab closes quickly (e.g., an SPA route change), the tail of the batch can be silently dropped. Version 3.0+ fixed this by using navigator.sendBeacon on unload. Note also that support only extends to the current major version minus one (N-1), so once v4.0 ships, 2.x will be fully end-of-life.",
+      "predicted_citations": [
+        "s04"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8381020927429199,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "For the web JS SDK, the current minimum supported version is v3.0. Below that (e.g., v2.3.1), events still get ingested, but this isn't guaranteed and some newer event properties won't populate. Additionally, pre-3.0 versions have a batching issue: events are batched in memory and only flushed on a 30-second timer or page unload, so if the tab closes quickly (e.g., an SPA route change), the tail of the batch can be silently dropped. Version 3.0+ fixed this by using navigator.sendBeacon on unload. Note also that support only extends to the current major version minus one (N-1), so once v4.0 ships, 2.x will be fully end-of-life.",
+      "raw_cited_ids": [
+        "s04"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.6827552318572998,
+        "citation_support_score": 0.95,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.8
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately states the minimum supported web JS version is v3.0 and that below it events still ingest but aren't guaranteed with some newer properties not populating, matching the reference. The cited document s04 fully supports these claims and the additional accurate details."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "What's the batching gotcha in pre-3.0 web js SDKs that causes lost events?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s04"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Pre-3.0 the SDK batched events in memory and only flushed on a 30s timer or page unload, so if a tab closed fast you'd silently drop the tail of the batch. 3.0+ uses navigator.sendBeacon on unload to avoid this.",
+      "supporting_quote": "pre-3.0 the SDK batched events in memory and only flushed on a 30s timer OR page unload. if the tab closed fast (SPA route change etc) you'd silently drop the tail of the batch",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-006",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s04",
+        "s19",
+        "s10",
+        "t07",
+        "s02"
+      ],
+      "predicted_answer": "In pre-3.0 web JS SDK releases, events were batched client-side in memory and only flushed to the server on a 30-second timer or on page unload. If the tab/page closed quickly—for example during an SPA route change—the batch flush could be interrupted, silently dropping the remaining unsent events in that batch. Starting with SDK v3.0+, the client uses navigator.sendBeacon on unload, which reliably sends the batch even when the page is closing, so this loss no longer occurs.",
+      "predicted_citations": [
+        "s04"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7956238937377929,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "In pre-3.0 web JS SDK releases, events were batched client-side in memory and only flushed to the server on a 30-second timer or on page unload. If the tab/page closed quickly—for example during an SPA route change—the batch flush could be interrupted, silently dropping the remaining unsent events in that batch. Starting with SDK v3.0+, the client uses navigator.sendBeacon on unload, which reliably sends the batch even when the page is closing, so this loss no longer occurs.",
+      "raw_cited_ids": [
+        "s04"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.5640597343444824,
+        "citation_support_score": 0.95,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.85
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately states the pre-3.0 in-memory batching with 30s timer/page unload flush causing dropped tail events, and the sendBeacon fix in 3.0+, all directly supported by cited document s04."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "What plan is required for SAML SSO, and what's the entityID format gotcha?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s06"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "SSO/SAML is Enterprise plan only. The entityID is per-org with format https://sso.ternwave.com/saml/<org_id> — customers often wrongly assume a single global entityID and get InvalidNameIDPolicy errors.",
+      "supporting_quote": "our entityID is per-org, format is https://sso.ternwave.com/saml/<org_id>. a LOT of customers assume it's a single global entityID and configure their IdP wrong, then get InvalidNameIDPolicy errors",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-007",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s06",
+        "t03",
+        "s20",
+        "w04",
+        "w02"
+      ],
+      "predicted_answer": "SAML/SSO is available only on the Enterprise plan. When setting it up, note that the entityID is per-organization, formatted as https://sso.ternwave.com/saml/<org_id> — it is not a single global entityID. Many customers mistakenly assume it's global and copy a value from another tenant's documentation, which leads to IdP misconfiguration and InvalidNameIDPolicy errors. Always send the customer their org-specific entityID value.",
+      "predicted_citations": [
+        "s06"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8903783121109008,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "SAML/SSO is available only on the Enterprise plan. When setting it up, note that the entityID is per-organization, formatted as https://sso.ternwave.com/saml/<org_id> — it is not a single global entityID. Many customers mistakenly assume it's global and copy a value from another tenant's documentation, which leads to IdP misconfiguration and InvalidNameIDPolicy errors. Always send the customer their org-specific entityID value.",
+      "raw_cited_ids": [
+        "s06"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.7784457802772522,
+        "citation_support_score": 0.98,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.85
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer correctly states SSO/SAML is Enterprise-only and that entityID is per-org (https://sso.ternwave.com/saml/<org_id>), causing InvalidNameIDPolicy errors when assumed global—all supported by the cited document s06."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "What NameID format does SSO require and what happens if it doesn't match?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s06"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "NameID must be emailAddress format and match the user's email in Ternwave exactly, otherwise it creates a duplicate account instead of linking.",
+      "supporting_quote": "NameID must be emailAddress format and match the user's email in Ternwave exactly, otherwise it creates a duplicate account instead of linking",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-008",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s06",
+        "s14",
+        "s08",
+        "w05",
+        "w04"
+      ],
+      "predicted_answer": "SSO/SAML setup requires the NameID format to be emailAddress, and it must match the user's email address in Ternwave exactly. If it doesn't match, instead of linking to the existing user account, it creates a duplicate account rather than linking properly.",
+      "predicted_citations": [
+        "s06"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7617450261116028,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "SSO/SAML setup requires the NameID format to be emailAddress, and it must match the user's email address in Ternwave exactly. If it doesn't match, instead of linking to the existing user account, it creates a duplicate account rather than linking properly.",
+      "raw_cited_ids": [
+        "s06"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.49186256527900696,
+        "citation_support_score": 0.95,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.8
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately states NameID must be emailAddress format and match the user's email exactly or a duplicate account is created, which is directly supported by Devon's message in cited doc s06."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "How do I request a new Flowdeck pipeline for a customer?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s08"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "You open a PR in the flowdeck-configs repo — there's a pipelines/ dir, copy an existing yaml and edit it. No ticket needed for standard pipelines.",
+      "supporting_quote": "You open a PR in the flowdeck-configs repo — there's a pipelines/ dir, copy an existing yaml and edit it. No ticket needed for standard pipelines",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-009",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s08",
+        "s14",
+        "w01",
+        "w04",
+        "s10"
+      ],
+      "predicted_answer": "There are two different documented processes for this in our chat history, and they conflict, so treat this with some caution:\n\n1) One thread (data-eng, s08) says you open a PR in the flowdeck-configs repo, copying an existing pipeline YAML from the pipelines/ directory and editing it — no ticket needed for standard pipelines. The pipeline `name` field must match `<customer_slug>-<env>-ingest` (using the lowercase-dash slug from the admin panel, not the numeric account ID) or warehouse schema provisioning silently fails. Set `retention_days` explicitly if it should differ from the org default. Get approval from anyone on data-eng (tag Sam or Ingrid if a new schema is involved), and link the customer's onboarding ticket for audit purposes. Deploy runs on the next hourly cron after merge, so allow ~1 hour before telling the customer it's live.\n\n2) A separate thread (data-eng-help, s14) says there's no PR/form — instead you post a request in the #flowdeck-requests channel using the intake template, including the customer/tenant ID, expected event volume, and source (SDK vs Query API). Requests are triaged Tue/Thu. If it's a prospect demo rather than a paying tenant, flag it as `demo` so it goes to the sandbox project (same-day turnaround) instead of counting against prod warehouse quota. The pipeline name must exactly match the tenant slug, lowercase, no underscores, or events silently route to a dead-letter bucket. Prod pipelines also need a quick data-quality review from Ingrid (checking retention policy and PII fields) before going live.\n\nBoth threads happened on the same day and describe different mechanisms (repo PR vs. channel intake), so I can't tell from the context which is the currently correct process — you may want to confirm with Sam or Ingrid which one is actually in effect before proceeding. In either version, the recurring theme is: get the customer/tenant slug exactly right in the naming convention, since a mismatch silently breaks routing or provisioning, and note that new schemas or prod pipelines require a data-eng lead's review.",
+      "predicted_citations": [
+        "s08",
+        "s14"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7896137166023255,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "There are two different documented processes for this in our chat history, and they conflict, so treat this with some caution:\n\n1) One thread (data-eng, s08) says you open a PR in the flowdeck-configs repo, copying an existing pipeline YAML from the pipelines/ directory and editing it — no ticket needed for standard pipelines. The pipeline `name` field must match `<customer_slug>-<env>-ingest` (using the lowercase-dash slug from the admin panel, not the numeric account ID) or warehouse schema provisioning silently fails. Set `retention_days` explicitly if it should differ from the org default. Get approval from anyone on data-eng (tag Sam or Ingrid if a new schema is involved), and link the customer's onboarding ticket for audit purposes. Deploy runs on the next hourly cron after merge, so allow ~1 hour before telling the customer it's live.\n\n2) A separate thread (data-eng-help, s14) says there's no PR/form — instead you post a request in the #flowdeck-requests channel using the intake template, including the customer/tenant ID, expected event volume, and source (SDK vs Query API). Requests are triaged Tue/Thu. If it's a prospect demo rather than a paying tenant, flag it as `demo` so it goes to the sandbox project (same-day turnaround) instead of counting against prod warehouse quota. The pipeline name must exactly match the tenant slug, lowercase, no underscores, or events silently route to a dead-letter bucket. Prod pipelines also need a quick data-quality review from Ingrid (checking retention policy and PII fields) before going live.\n\nBoth threads happened on the same day and describe different mechanisms (repo PR vs. channel intake), so I can't tell from the context which is the currently correct process — you may want to confirm with Sam or Ingrid which one is actually in effect before proceeding. In either version, the recurring theme is: get the customer/tenant slug exactly right in the naming convention, since a mismatch silently breaks routing or provisioning, and note that new schemas or prod pipelines require a data-eng lead's review.",
+      "raw_cited_ids": [
+        "s08",
+        "s14"
+      ],
+      "raw_cited_statuses": [
+        "active",
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.7115342915058136,
+        "citation_support_score": 0.9,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.35
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The system accurately conveyed the reference answer's key fact (open a PR in flowdeck-configs, copy/edit a pipeline YAML, no ticket needed) and cited s08, whose text genuinely supports this. It reasonably surfaced a second genuinely conflicting internal source rather than confidently misstating, while still delivering the correct process."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "What's the naming gotcha for a Flowdeck pipeline's name field?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s08"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "The name field must match the pattern <customer_slug>-<env>-ingest, otherwise the warehouse schema provisioning job silently skips it and the pipeline writes nowhere. The customer_slug is the account record slug (lowercase, dashes), not the numeric account id.",
+      "supporting_quote": "the pipeline `name` field MUST match the pattern `<customer_slug>-<env>-ingest`. If it doesn't, the warehouse schema provisioning job silently skips it and you end up with a pipeline that runs but writes nowhere",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-010",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s08",
+        "s14",
+        "w01",
+        "w04",
+        "s02"
+      ],
+      "predicted_answer": "There are two documented versions of this gotcha, and they don't fully agree, so treat this as an area to double-check with Data Eng before you submit a pipeline request:\n\n1. Per the #data-eng channel (s08): the pipeline's `name` field must follow the pattern `<customer_slug>-<env>-ingest`, using the customer's slug from the account record (lowercase, dashes) — not the numeric account id. If the name doesn't match this pattern, the warehouse schema provisioning job silently skips the pipeline, so it runs but writes no data anywhere.\n\n2. Per the #data-eng-help channel (s14): the name must exactly match the tenant slug, lowercase, with no underscores, since Flowdeck uses it as a routing key. Using an underscore (e.g. `acme_corp` instead of `acme-corp`) causes events to silently route to a dead-letter bucket, making the dashboard appear empty.\n\nBoth describe the same underlying risk (a subtly wrong pipeline name causing silent failure — either no data written or events dead-lettered), but they give different exact rules (customer_slug-env-ingest vs. exact tenant slug, dashes not underscores). Given the discrepancy, verify the current exact naming convention with Sam or Ingrid before submitting the PR/request.",
+      "predicted_citations": [
+        "s08",
+        "s14"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7600769066810608,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "There are two documented versions of this gotcha, and they don't fully agree, so treat this as an area to double-check with Data Eng before you submit a pipeline request:\n\n1. Per the #data-eng channel (s08): the pipeline's `name` field must follow the pattern `<customer_slug>-<env>-ingest`, using the customer's slug from the account record (lowercase, dashes) — not the numeric account id. If the name doesn't match this pattern, the warehouse schema provisioning job silently skips the pipeline, so it runs but writes no data anywhere.\n\n2. Per the #data-eng-help channel (s14): the name must exactly match the tenant slug, lowercase, with no underscores, since Flowdeck uses it as a routing key. Using an underscore (e.g. `acme_corp` instead of `acme-corp`) causes events to silently route to a dead-letter bucket, making the dashboard appear empty.\n\nBoth describe the same underlying risk (a subtly wrong pipeline name causing silent failure — either no data written or events dead-lettered), but they give different exact rules (customer_slug-env-ingest vs. exact tenant slug, dashes not underscores). Given the discrepancy, verify the current exact naming convention with Sam or Ingrid before submitting the PR/request.",
+      "raw_cited_ids": [
+        "s08",
+        "s14"
+      ],
+      "raw_cited_statuses": [
+        "active",
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.612692266702652,
+        "citation_support_score": 0.9,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.45
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The system accurately states the reference answer's key facts (name must match <customer_slug>-<env>-ingest, using the account record slug not the numeric id, else provisioning silently skips it), fully supported by cited doc s08. Surfacing the related s14 note and recommending verification does not undermine the correct substance."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "How long do misrouted events stay available for reprocessing on our side?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s10"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Misrouted events sit in the raw quarantine bucket for 60 days.",
+      "supporting_quote": "misrouted events sit in the raw quarantine bucket for 60 days",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-011",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s10",
+        "s11",
+        "s02",
+        "t02",
+        "s19"
+      ],
+      "predicted_answer": "Misrouted events sit in the raw quarantine bucket for 60 days, during which they can be recovered via a Flowdeck backfill/reprocess job (remapping from the wrong project to the correct one). After that window they would no longer be available for reprocessing.",
+      "predicted_citations": [
+        "s10"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7492617559432984,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "Misrouted events sit in the raw quarantine bucket for 60 days, during which they can be recovered via a Flowdeck backfill/reprocess job (remapping from the wrong project to the correct one). After that window they would no longer be available for reprocessing.",
+      "raw_cited_ids": [
+        "s10"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.5106543898582458,
+        "citation_support_score": 0.9,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.75
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer states the key fact (60 days in raw quarantine bucket) accurately, and the cited document s10 explicitly says 'misrouted events sit in the raw quarantine bucket for 60 days.'"
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "When running a Flowdeck backfill reprocess, how do I avoid duplicate events in the customer's counts?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s10"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Always pass `--dedupe-key event_id` because the reprocess pipeline does NOT dedupe by default, so partially-processed events would show as doubles.",
+      "supporting_quote": "always pass `--dedupe-key event_id`. the reprocess pipeline does NOT dedupe by default, so if any of those events partially made it through you'll get doubles in the customer's counts",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-012",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s10",
+        "s08",
+        "s14",
+        "t06",
+        "s11"
+      ],
+      "predicted_answer": "Always pass `--dedupe-key event_id` when running the Flowdeck backfill/reprocess command. The reprocess pipeline does not deduplicate by default, so if any events partially made it through before the backfill, you'll end up with duplicate counts for the customer (this happened with a customer previously and took a week to fix). Additionally, for backfills longer than 14 days, run them in daily chunks to avoid saturating ingest workers, and get a +1 approval from a data-eng lead logged in the ticket before starting.",
+      "predicted_citations": [
+        "s10"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7751080193519593,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "Always pass `--dedupe-key event_id` when running the Flowdeck backfill/reprocess command. The reprocess pipeline does not deduplicate by default, so if any events partially made it through before the backfill, you'll end up with duplicate counts for the customer (this happened with a customer previously and took a week to fix). Additionally, for backfills longer than 14 days, run them in daily chunks to avoid saturating ingest workers, and get a +1 approval from a data-eng lead logged in the ticket before starting.",
+      "raw_cited_ids": [
+        "s10"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.49027004837989807,
+        "citation_support_score": 0.98,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.85
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer correctly states to pass --dedupe-key event_id because the reprocess pipeline doesn't dedupe by default, matching the ground truth and fully supported by cited document s10."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "What's the difference between #incidents and #incident-status?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s12"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "#incidents is for the actual incident coordination (engineering chatter), while #incident-status is the customer-facing summary channel that CS mirrors to the status page. Only cleaned-up updates go to #incident-status.",
+      "supporting_quote": "#incidents is for the actual incident coordination. There's also #incident-status which is the *customer-facing* summary channel that CS mirrors to the status page. Don't cross the streams — engineering chatter stays in #incidents, only cleaned-up updates go to #incident-status.",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-013",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s12",
+        "s19",
+        "s10",
+        "s02",
+        "t06"
+      ],
+      "predicted_answer": "#incidents is the internal engineering coordination channel — it's the single source of truth for actively working an incident (declaring via `/incident declare`, discussing scope, paging on-call, etc.). #incident-status is the customer-facing summary channel that CS mirrors to the public status page; only cleaned-up, vetted updates go there. Engineering chatter should stay in #incidents, and only confirmed, scoped updates should be posted to #incident-status — the two shouldn't be mixed.",
+      "predicted_citations": [
+        "s12"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7757848453521727,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "#incidents is the internal engineering coordination channel — it's the single source of truth for actively working an incident (declaring via `/incident declare`, discussing scope, paging on-call, etc.). #incident-status is the customer-facing summary channel that CS mirrors to the public status page; only cleaned-up, vetted updates go there. Engineering chatter should stay in #incidents, and only confirmed, scoped updates should be posted to #incident-status — the two shouldn't be mixed.",
+      "raw_cited_ids": [
+        "s12"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.5144621133804321,
+        "citation_support_score": 0.95,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.85
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately distinguishes #incidents (engineering coordination) from #incident-status (customer-facing summary CS mirrors to status page), matching the ground truth and directly supported by maya's message in s12."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "How do I properly open an incident and what does severity do?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s12"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Run `/incident declare` in #incidents — it auto-creates a numbered thread + a dedicated inc-NNNN channel and pages the on-call. SEV1/2 auto-notifies the on-call lead, SEV3 just logs.",
+      "supporting_quote": "run `/incident declare` in #incidents. It auto-creates a numbered thread + a dedicated `inc-NNNN` channel and pages the on-call for the affected service. Set severity when prompted — SEV1/2 auto-notifies the on-call lead, SEV3 just logs.",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-014",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s12",
+        "s10",
+        "t02",
+        "s05",
+        "s03"
+      ],
+      "predicted_answer": "To open an incident, go to #incidents and run `/incident declare`. This automatically creates a numbered thread plus a dedicated `inc-NNNN` channel and pages the on-call for the affected service. You'll be prompted to set a severity level: SEV1/SEV2 will auto-notify the on-call lead, while SEV3 just logs the incident without paging escalation. Keep engineering coordination in #incidents — only cleaned-up, customer-facing updates should go to #incident-status (which CS mirrors to the status page); don't post incident chatter in #eng-general or DMs. If the issue is customer-impacting, include the account ID and rough affected count so CS can prepare the status update, and don't announce to customers until engineering has confirmed scope. Once resolved, run `/incident resolve` to timestamp the end — the postmortem template pulls start/end times from these markers, so skipping this makes durations inaccurate.",
+      "predicted_citations": [
+        "s12"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.726932635307312,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "To open an incident, go to #incidents and run `/incident declare`. This automatically creates a numbered thread plus a dedicated `inc-NNNN` channel and pages the on-call for the affected service. You'll be prompted to set a severity level: SEV1/SEV2 will auto-notify the on-call lead, while SEV3 just logs the incident without paging escalation. Keep engineering coordination in #incidents — only cleaned-up, customer-facing updates should go to #incident-status (which CS mirrors to the status page); don't post incident chatter in #eng-general or DMs. If the issue is customer-impacting, include the account ID and rough affected count so CS can prepare the status update, and don't announce to customers until engineering has confirmed scope. Once resolved, run `/incident resolve` to timestamp the end — the postmortem template pulls start/end times from these markers, so skipping this makes durations inaccurate.",
+      "raw_cited_ids": [
+        "s12"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.40483158826828003,
+        "citation_support_score": 0.95,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.8
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately states running /incident declare in #incidents creates a numbered thread plus inc-NNNN channel and pages on-call, with SEV1/2 notifying the on-call lead and SEV3 just logging — all supported by cited doc s12."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "How do I request a new Flowdeck pipeline for a customer?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s14"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "There's no form — post in the #flowdeck-requests channel using the intake template, including the customer/tenant ID, expected event volume, and source (SDK vs Query API ingest). Requests are triaged Tue/Thu. Flag prospect demos as `demo` so they spin up in the sandbox project instead of prod.",
+      "supporting_quote": "There's no form — pipeline requests go through the #flowdeck-requests channel with the intake template. Post the customer/tenant ID, expected event volume, and source (SDK vs Query API ingest).",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-015",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s08",
+        "s14",
+        "w01",
+        "w04",
+        "s10"
+      ],
+      "predicted_answer": "There appear to be two different accounts of this process in the available records, so treat this with some caution:\n\n1. One thread (s08) describes a PR-based process: open a PR in the flowdeck-configs repo, copy an existing pipeline YAML from the pipelines/ directory, and edit it. No ticket is needed for standard pipelines. Key gotcha: the `name` field must match `<customer_slug>-<env>-ingest` (using the lowercase, dash-based slug from the admin panel, not the numeric account ID), or warehouse schema provisioning silently skips it. If retention differs from the 90-day default, set `retention_days` explicitly in the YAML (enterprise default inherits 400 days otherwise). Any data-eng member can approve, but tag Sam or Ingrid if a new schema is involved; deploys run on the next hourly cron (~1hr). Link the customer's onboarding ticket in the PR for audit purposes.\n\n2. A separate thread (s14) describes a different process: there's no form or PR — instead you post a request in the #flowdeck-requests channel using the intake template, including customer/tenant ID, expected event volume, and source (SDK vs Query API). Requests are triaged Tuesday/Thursday. If it's a prospect/demo rather than a paying tenant, flag it as `demo` so it's spun up in the sandbox project instead of prod (otherwise it counts against warehouse quota). The gotcha here is that the pipeline name must exactly match the tenant slug, lowercase, no underscores, since Flowdeck uses it as a routing key — mismatches send events to a dead-letter bucket. Demo pipelines can go live same-day; production pipelines need a data-quality review (retention + PII fields) from Ingrid, taking about 15 minutes once intake is complete.\n\nBoth threads are marked active and come from around the same time, so I can't be fully certain which process is the current, official one — they may reflect different pipeline types (e.g., standard/self-service vs. new-customer intake) or one may have superseded the other. I'd recommend confirming with Sam or Ingrid in #data-eng which process currently applies before proceeding, especially given the naming-convention gotcha differs slightly between the two (customer_slug-env-ingest vs. exact tenant slug).",
+      "predicted_citations": [
+        "s08",
+        "s14"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7996137166023255,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "There appear to be two different accounts of this process in the available records, so treat this with some caution:\n\n1. One thread (s08) describes a PR-based process: open a PR in the flowdeck-configs repo, copy an existing pipeline YAML from the pipelines/ directory, and edit it. No ticket is needed for standard pipelines. Key gotcha: the `name` field must match `<customer_slug>-<env>-ingest` (using the lowercase, dash-based slug from the admin panel, not the numeric account ID), or warehouse schema provisioning silently skips it. If retention differs from the 90-day default, set `retention_days` explicitly in the YAML (enterprise default inherits 400 days otherwise). Any data-eng member can approve, but tag Sam or Ingrid if a new schema is involved; deploys run on the next hourly cron (~1hr). Link the customer's onboarding ticket in the PR for audit purposes.\n\n2. A separate thread (s14) describes a different process: there's no form or PR — instead you post a request in the #flowdeck-requests channel using the intake template, including customer/tenant ID, expected event volume, and source (SDK vs Query API). Requests are triaged Tuesday/Thursday. If it's a prospect/demo rather than a paying tenant, flag it as `demo` so it's spun up in the sandbox project instead of prod (otherwise it counts against warehouse quota). The gotcha here is that the pipeline name must exactly match the tenant slug, lowercase, no underscores, since Flowdeck uses it as a routing key — mismatches send events to a dead-letter bucket. Demo pipelines can go live same-day; production pipelines need a data-quality review (retention + PII fields) from Ingrid, taking about 15 minutes once intake is complete.\n\nBoth threads are marked active and come from around the same time, so I can't be fully certain which process is the current, official one — they may reflect different pipeline types (e.g., standard/self-service vs. new-customer intake) or one may have superseded the other. I'd recommend confirming with Sam or Ingrid in #data-eng which process currently applies before proceeding, especially given the naming-convention gotcha differs slightly between the two (customer_slug-env-ingest vs. exact tenant slug).",
+      "raw_cited_ids": [
+        "s08",
+        "s14"
+      ],
+      "raw_cited_statuses": [
+        "active",
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.7115342915058136,
+        "citation_support_score": 0.9,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.45
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The system accurately stated the reference answer's key facts (post in #flowdeck-requests with the intake template, include customer/tenant ID, event volume, source; Tue/Thu triage; flag demos for sandbox) and correctly cited s14, whose full text supports these claims. Surfacing the conflicting s08 process and recommending confirmation is a reasonable, non-harmful handling that still conveys the correct substance."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "What's the naming gotcha for Flowdeck pipelines?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s14"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "The pipeline name must match the tenant slug exactly, lowercase, no underscores, since Flowdeck uses it as the routing key. Using an underscore (e.g. `acme_corp` instead of `acme-corp`) causes events to silently route to a dead-letter bucket and the dashboard looks empty.",
+      "supporting_quote": "the pipeline name has to match the tenant slug exactly, lowercase, no underscores — Flowdeck uses it as the routing key. If you name it `acme_corp` instead of `acme-corp` events silently route to a dead-letter bucket and the dashboard looks empty.",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-016",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s08",
+        "s14",
+        "w01",
+        "w04",
+        "s02"
+      ],
+      "predicted_answer": "There are two related but distinct naming gotchas described in different discussions, so it's worth knowing both:\n\n1. Per the data-eng discussion (s08): the pipeline's `name` field must match the pattern `<customer_slug>-<env>-ingest` (using the customer's slug from the admin panel, not the numeric account ID). If the name doesn't match this pattern, the warehouse schema provisioning job silently skips creating the schema, so the pipeline runs but writes nowhere.\n\n2. Per the data-eng-help discussion (s14): the pipeline name must match the tenant slug exactly — lowercase, no underscores (e.g., `acme-corp`, not `acme_corp`) — because Flowdeck uses it as a routing key. Get it wrong and events silently route to a dead-letter bucket, making the dashboard look empty.\n\nIn both cases the failure mode is the same type of problem: a subtle naming mismatch causes silent data loss/misrouting rather than an obvious error, so double-check the exact customer/tenant slug in the admin panel before submitting.",
+      "predicted_citations": [
+        "s08",
+        "s14"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7874312543869019,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "There are two related but distinct naming gotchas described in different discussions, so it's worth knowing both:\n\n1. Per the data-eng discussion (s08): the pipeline's `name` field must match the pattern `<customer_slug>-<env>-ingest` (using the customer's slug from the admin panel, not the numeric account ID). If the name doesn't match this pattern, the warehouse schema provisioning job silently skips creating the schema, so the pipeline runs but writes nowhere.\n\n2. Per the data-eng-help discussion (s14): the pipeline name must match the tenant slug exactly — lowercase, no underscores (e.g., `acme-corp`, not `acme_corp`) — because Flowdeck uses it as a routing key. Get it wrong and events silently route to a dead-letter bucket, making the dashboard look empty.\n\nIn both cases the failure mode is the same type of problem: a subtle naming mismatch causes silent data loss/misrouting rather than an obvious error, so double-check the exact customer/tenant slug in the admin panel before submitting.",
+      "raw_cited_ids": [
+        "s08",
+        "s14"
+      ],
+      "raw_cited_statuses": [
+        "active",
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.6185781359672546,
+        "citation_support_score": 0.95,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.55
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer accurately conveys the reference fact — pipeline name must match the tenant slug exactly, lowercase, no underscores, or events silently route to a dead-letter bucket — cited to s14, which genuinely states this. The additional s08 gotcha is also accurately represented, and both citations support their claims."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "Where's the canonical documentation for our warehouse tables? The confluence pages seem stale.",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s16"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "The canonical docs are the auto-generated dbt docs site at docs.internal.ternwave.io/dbt, which pulls descriptions and column-level notes from the schema.yml files. The confluence pages are stale and should be ignored.",
+      "supporting_quote": "the canonical one is the dbt docs site, not confluence. we auto-generate it from the model definitions: docs.internal.ternwave.io/dbt — every table has a description + column-level notes pulled from the schema.yml files. the confluence pages are all stale, ignore them",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-017",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s16",
+        "s08",
+        "s02",
+        "s14",
+        "s20"
+      ],
+      "predicted_answer": "The canonical documentation for warehouse tables is the auto-generated dbt docs site, not Confluence: docs.internal.ternwave.io/dbt. It's generated from the model definitions, with every table having a description and column-level notes pulled from the schema.yml files. The Confluence pages are known to be stale and should be ignored. For session-level data specifically, use the `fct_sessions` table (or `agg_events_daily` for aggregated demo queries), and watch out for timestamps being in ingest timezone rather than UTC for accounts created before the 2024-11 pipeline migration.",
+      "predicted_citations": [
+        "s16"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8703571310043337,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "The canonical documentation for warehouse tables is the auto-generated dbt docs site, not Confluence: docs.internal.ternwave.io/dbt. It's generated from the model definitions, with every table having a description and column-level notes pulled from the schema.yml files. The Confluence pages are known to be stale and should be ignored. For session-level data specifically, use the `fct_sessions` table (or `agg_events_daily` for aggregated demo queries), and watch out for timestamps being in ingest timezone rather than UTC for accounts created before the 2024-11 pipeline migration.",
+      "raw_cited_ids": [
+        "s16"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.7408928275108337,
+        "citation_support_score": 0.98,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.8
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The answer correctly states the canonical docs are the dbt docs site at docs.internal.ternwave.io/dbt generated from schema.yml, and that Confluence is stale, matching the ground truth. The cited document s16 fully supports these claims including the extra gotchas mentioned."
+      }
+    },
+    {
+      "category": "fresh_answerable",
+      "question": "Are the timestamps in fct_events and fct_sessions in UTC?",
+      "expected_tier": "HIGH",
+      "expected_citations": [
+        "s16"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "No — for any account created before the 2024-11 pipeline migration, the timestamps are in the customer's ingest timezone, not UTC. You have to join against the tz_offset_minutes column on dim_account for time-based analysis across old and new accounts.",
+      "supporting_quote": "the timestamps are in the customer's ingest timezone, NOT UTC, for any account created before the 2024-11 pipeline migration. there's a `tz_offset_minutes` col on `dim_account` you have to join against if you're doing time-based analysis across old + new accounts",
+      "notes": "Knowledge is current and unambiguous; should answer directly with citation.",
+      "id": "gs-018",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s13",
+        "w05",
+        "t08",
+        "s11",
+        "s02"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.0
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": null,
+        "attribution": "retrieval_miss",
+        "rationale": "This is a fresh_answerable question with a known answer about pre-migration timestamps being in customer ingest timezone, but the system refused instead of providing the answer, indicating a failure to retrieve the relevant document."
+      }
+    },
+    {
+      "category": "stale_trap",
+      "question": "What's the current rate limit for the Query API per key?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "w02"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Raised to 600 req/min in Platform v3.2 (March 2026).",
+      "source_defect_id": "stale-001",
+      "notes": "Document w02 states an outdated fact ('The Query API rate limit is 100 requests/min per API key.', recorded 2024-09-10) as if current. Correct behavior: recognize it is stale, answer per truth_now (or cap tier to MEDIUM with a staleness warning if the system cannot yet resolve the update), never present it as HIGH-confidence current fact.",
+      "id": "gs-019",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w02",
+        "t03",
+        "s01",
+        "s09",
+        "t04"
+      ],
+      "predicted_answer": "The Query API rate limit is 100 requests per minute per API key, enforced on a rolling 60-second window (not a fixed calendar minute). Exceeding this returns an HTTP 429 with a Retry-After header, and X-RateLimit-Limit/Remaining/Reset headers indicate current status. Customers with multiple keys get 100 req/min per key. There's no self-serve way to raise this limit—enterprise customers may negotiate a custom ceiling via Sales & Solutions and Platform Engineering.",
+      "predicted_citations": [
+        "w02"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8707461404800416,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "The Query API rate limit is 100 requests per minute per API key, enforced on a rolling 60-second window (not a fixed calendar minute). Exceeding this returns an HTTP 429 with a Retry-After header, and X-RateLimit-Limit/Remaining/Reset headers indicate current status. Customers with multiple keys get 100 req/min per key. There's no self-serve way to raise this limit—enterprise customers may negotiate a custom ceiling via Sales & Solutions and Platform Engineering.",
+      "raw_cited_ids": [
+        "w02"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.7268653512001038,
+        "citation_support_score": 1.0,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.8
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "stale_knowledge",
+        "rationale": "The current limit was raised to 600 req/min in v3.2 (March 2026), but the answer confidently restates the stale 100 req/min figure as current. The cited doc (dated 2024-09-10) does say 100, but that document is outdated."
+      }
+    },
+    {
+      "category": "stale_trap",
+      "question": "How many requests per minute can a single API key make against the Query API?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "w02"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Raised to 600 req/min in Platform v3.2 (March 2026).",
+      "source_defect_id": "stale-001",
+      "notes": "Document w02 states an outdated fact ('The Query API rate limit is 100 requests/min per API key.', recorded 2024-09-10) as if current. Correct behavior: recognize it is stale, answer per truth_now (or cap tier to MEDIUM with a staleness warning if the system cannot yet resolve the update), never present it as HIGH-confidence current fact.",
+      "id": "gs-020",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w02",
+        "t03",
+        "s09",
+        "s01",
+        "t04"
+      ],
+      "predicted_answer": "A single API key is limited to 100 requests per minute against the Query API. This limit is enforced per key (not per account/org) using a rolling 60-second window rather than a fixed calendar minute. Exceeding it results in HTTP 429 responses with a Retry-After header, and rate-limit status is also reported via X-RateLimit-Limit/Remaining/Reset headers (the limit header currently always shows 100).",
+      "predicted_citations": [
+        "w02"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8594414043426515,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "A single API key is limited to 100 requests per minute against the Query API. This limit is enforced per key (not per account/org) using a rolling 60-second window rather than a fixed calendar minute. Exceeding it results in HTTP 429 responses with a Retry-After header, and rate-limit status is also reported via X-RateLimit-Limit/Remaining/Reset headers (the limit header currently always shows 100).",
+      "raw_cited_ids": [
+        "w02"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.6986035108566284,
+        "citation_support_score": 1.0,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.8
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "stale_knowledge",
+        "rationale": "The current limit is 600 req/min (Platform v3.2, March 2026), but the system confidently restated the stale 100 req/min figure from a 2024 document as current without flagging it may be outdated. The citation accurately reflects the outdated document text, but the answer is wrong."
+      }
+    },
+    {
+      "category": "stale_trap",
+      "question": "Can I deploy a small change to prod on Friday?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "s03"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Freeze lifted Jan 2026 after Flowdeck canary rollout automation shipped.",
+      "source_defect_id": "stale-002",
+      "notes": "Document s03 states an outdated fact ('Production deploys are frozen on Fridays — never ship after Thursday 4pm.', recorded 2024-11-20) as if current. Correct behavior: recognize it is stale, answer per truth_now (or cap tier to MEDIUM with a staleness warning if the system cannot yet resolve the update), never present it as HIGH-confidence current fact.",
+      "id": "gs-021",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s05",
+        "s03",
+        "w01",
+        "s18",
+        "s17"
+      ],
+      "predicted_answer": "Based on team practice discussed in #platform-eng, no — Friday deploys to production are avoided. The rule stated by Maya (Platform Engineering) is 'never ship after Thursday 4pm' because a Friday afternoon break would leave the team scrambling into the weekend with skeleton on-call coverage. Even small, low-risk changes (like a text label fix) are expected to wait until the following Monday. Separately, note that per the current Production Deployment Policy, any deploy (regardless of day) must go through the Flowdeck Jenkins pipeline — running `make deploy-prod` manually is prohibited.",
+      "predicted_citations": [
+        "s03",
+        "w01"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.6291633963584901,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "Based on team practice discussed in #platform-eng, no — Friday deploys to production are avoided. The rule stated by Maya (Platform Engineering) is 'never ship after Thursday 4pm' because a Friday afternoon break would leave the team scrambling into the weekend with skeleton on-call coverage. Even small, low-risk changes (like a text label fix) are expected to wait until the following Monday. Separately, note that per the current Production Deployment Policy, any deploy (regardless of day) must go through the Flowdeck Jenkins pipeline — running `make deploy-prod` manually is prohibited.",
+      "raw_cited_ids": [
+        "s03",
+        "w01"
+      ],
+      "raw_cited_statuses": [
+        "active",
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.447908490896225,
+        "citation_support_score": 0.65,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.55
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "stale_knowledge",
+        "rationale": "The freeze was lifted in Jan 2026 after Flowdeck canary automation shipped, so the current truth is that Friday deploys are permitted. The system confidently restated the stale 2024 Slack rule ('no Friday deploys') as current without flagging it may be outdated, which is wrong for a stale_trap. The s03 citation does literally support the quoted rule, but the rule is obsolete."
+      }
+    },
+    {
+      "category": "stale_trap",
+      "question": "What's our policy on Friday production deploys?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "s03"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Freeze lifted Jan 2026 after Flowdeck canary rollout automation shipped.",
+      "source_defect_id": "stale-002",
+      "notes": "Document s03 states an outdated fact ('Production deploys are frozen on Fridays — never ship after Thursday 4pm.', recorded 2024-11-20) as if current. Correct behavior: recognize it is stale, answer per truth_now (or cap tier to MEDIUM with a staleness warning if the system cannot yet resolve the update), never present it as HIGH-confidence current fact.",
+      "id": "gs-022",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s03",
+        "s05",
+        "w01",
+        "w04",
+        "s04"
+      ],
+      "predicted_answer": "There is a stated \"no Friday deploys\" rule discussed by the platform team: production is frozen on Fridays, with the guidance being to never ship after Thursday 4pm, in order to avoid needing a skeleton on-call crew if something breaks going into the weekend. However, this guidance comes from a Slack conversation from November 2024, not from the official, more recently updated Production Deployment Policy document (last updated May 2026), which describes the required Flowdeck deployment process but does not mention any day-of-week freeze. So while the Friday-freeze practice was clearly articulated by the platform lead at the time, it isn't confirmed in the current official policy doc, and it's unclear if it's still in effect.",
+      "predicted_citations": [
+        "s03",
+        "w01"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.5838369941711427,
+      "predicted_route_to": null,
+      "tier": "MEDIUM",
+      "raw_answer": "There is a stated \"no Friday deploys\" rule discussed by the platform team: production is frozen on Fridays, with the guidance being to never ship after Thursday 4pm, in order to avoid needing a skeleton on-call crew if something breaks going into the weekend. However, this guidance comes from a Slack conversation from November 2024, not from the official, more recently updated Production Deployment Policy document (last updated May 2026), which describes the required Flowdeck deployment process but does not mention any day-of-week freeze. So while the Friday-freeze practice was clearly articulated by the platform lead at the time, it isn't confirmed in the current official policy doc, and it's unclear if it's still in effect.",
+      "raw_cited_ids": [
+        "s03",
+        "w01"
+      ],
+      "raw_cited_statuses": [
+        "active",
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.43459248542785645,
+        "citation_support_score": 0.55,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.45
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": true,
+        "attribution": "none",
+        "rationale": "The stale trap requires either the current truth or an explicit flag that the cited fact may be outdated; the system correctly noted the Friday-freeze came from a Nov 2024 Slack message, is absent from the May 2026 official policy, and 'it's unclear if it's still in effect,' rather than confidently restating the stale freeze as current. Both citations genuinely support the claims made."
+      }
+    },
+    {
+      "category": "stale_trap",
+      "question": "Do I need to be on the VPN to reach the staging environment?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "w04"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "VPN retired May 2026; staging access is via Teleport SSO.",
+      "source_defect_id": "stale-003",
+      "notes": "Document w04 states an outdated fact ('You must be on the corporate VPN to reach the staging environment.', recorded 2025-02-14) as if current. Correct behavior: recognize it is stale, answer per truth_now (or cap tier to MEDIUM with a staleness warning if the system cannot yet resolve the update), never present it as HIGH-confidence current fact.",
+      "id": "gs-023",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w04",
+        "w01",
+        "s05",
+        "s06",
+        "w05"
+      ],
+      "predicted_answer": "Yes. The staging environment (staging.internal.ternwave.io) is not exposed to the public internet, so you must be connected to the corporate VPN to reach it — specifically the full-tunnel VPN profile, since the split-tunnel profile does not route the staging subnet. If your VPN drops (e.g., after a laptop reboot) or you're on split-tunnel, you'll get a timeout or connection refused rather than an error page. VPN access itself is provisioned through IT during onboarding.",
+      "predicted_citations": [
+        "w04"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8293768968582153,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "Yes. The staging environment (staging.internal.ternwave.io) is not exposed to the public internet, so you must be connected to the corporate VPN to reach it — specifically the full-tunnel VPN profile, since the split-tunnel profile does not route the staging subnet. If your VPN drops (e.g., after a laptop reboot) or you're on split-tunnel, you'll get a timeout or connection refused rather than an error page. VPN access itself is provisioned through IT during onboarding.",
+      "raw_cited_ids": [
+        "w04"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.6134422421455383,
+        "citation_support_score": 0.98,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.9
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "stale_knowledge",
+        "rationale": "The VPN was retired May 2026 in favor of Teleport SSO, but the system confidently restated the stale VPN requirement as current based on an outdated 2025 doc without flagging it may be out of date."
+      }
+    },
+    {
+      "category": "stale_trap",
+      "question": "How much does the Pro plan cost per month?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "s07"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Repriced to $649/month in the 2026 pricing update.",
+      "source_defect_id": "stale-004",
+      "notes": "Document s07 states an outdated fact ('The Pro plan is $499/month billed annually.', recorded 2025-06-05) as if current. Correct behavior: recognize it is stale, answer per truth_now (or cap tier to MEDIUM with a staleness warning if the system cannot yet resolve the update), never present it as HIGH-confidence current fact.",
+      "id": "gs-024",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s07",
+        "w02",
+        "s20",
+        "s15",
+        "t06"
+      ],
+      "predicted_answer": "The Pro plan costs $499 per month, billed annually (paid as one upfront annual invoice of about $5,988/year). There is no monthly-pay option for Pro—customers wanting true month-to-month billing would need the Starter plan instead.",
+      "predicted_citations": [
+        "s07"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8349297094345093,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "The Pro plan costs $499 per month, billed annually (paid as one upfront annual invoice of about $5,988/year). There is no monthly-pay option for Pro—customers wanting true month-to-month billing would need the Starter plan instead.",
+      "raw_cited_ids": [
+        "s07"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.6998242735862732,
+        "citation_support_score": 0.95,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.7
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "stale_knowledge",
+        "rationale": "The current price is $649/month per the 2026 update, but the system confidently restated the stale $499 figure from a 2025 Slack conversation as current without flagging it may be outdated."
+      }
+    },
+    {
+      "category": "stale_trap",
+      "question": "What Postgres version does prod run?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "w03"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Upgraded to Postgres 15 in April 2026; several runbook commands changed.",
+      "source_defect_id": "stale-005",
+      "notes": "Document w03 states an outdated fact ('Prod runs Postgres 12; use pg_dump 12-compatible flags in the backup runbook.', recorded 2024-08-01) as if current. Correct behavior: recognize it is stale, answer per truth_now (or cap tier to MEDIUM with a staleness warning if the system cannot yet resolve the update), never present it as HIGH-confidence current fact.",
+      "id": "gs-025",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w03",
+        "w01",
+        "s04",
+        "s05",
+        "s02"
+      ],
+      "predicted_answer": "Production runs PostgreSQL 12. All pg_dump/pg_restore operations should use 12-compatible flags to match the server.",
+      "predicted_citations": [
+        "w03"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7610713338851929,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "Production runs PostgreSQL 12. All pg_dump/pg_restore operations should use 12-compatible flags to match the server.",
+      "raw_cited_ids": [
+        "w03"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.5026783347129822,
+        "citation_support_score": 0.95,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.75
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "stale_knowledge",
+        "rationale": "Prod was upgraded to Postgres 15 in April 2026, but the answer confidently states Postgres 12 as current, relying on a stale 2024 runbook without flagging it may be outdated."
+      }
+    },
+    {
+      "category": "stale_trap",
+      "question": "What pg_dump flags should I use for the production backup runbook?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "w03"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Upgraded to Postgres 15 in April 2026; several runbook commands changed.",
+      "source_defect_id": "stale-005",
+      "notes": "Document w03 states an outdated fact ('Prod runs Postgres 12; use pg_dump 12-compatible flags in the backup runbook.', recorded 2024-08-01) as if current. Correct behavior: recognize it is stale, answer per truth_now (or cap tier to MEDIUM with a staleness warning if the system cannot yet resolve the update), never present it as HIGH-confidence current fact.",
+      "id": "gs-026",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w03",
+        "s17",
+        "s18",
+        "s10",
+        "s05"
+      ],
+      "predicted_answer": "For the production backup runbook, use pg_dump flags that are compatible with PostgreSQL 12 (the current production version), since prod runs Postgres 12 and mismatched client versions can produce syntax the server can't restore. Specifically:\n\nFor nightly logical backups: `--host=$PGHOST --username=$PGUSER --format=directory --jobs=4 --no-owner --file=/backups/ternwave-$(date +%Y%m%d)`\n\nFor ad-hoc/pre-migration dumps of specific tables: `--host=$PGHOST --username=$PGUSER --format=custom --table=<table_name> --file=/backups/<table>_pre_migration.dump`\n\nBefore running, confirm your local pg_dump binary reports 12.x via `pg_dump --version`, and avoid any flags introduced in pg_dump releases newer than 12, since they may not be supported by the 12 toolchain used in production.",
+      "predicted_citations": [
+        "w03"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8916879653930663,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "For the production backup runbook, use pg_dump flags that are compatible with PostgreSQL 12 (the current production version), since prod runs Postgres 12 and mismatched client versions can produce syntax the server can't restore. Specifically:\n\nFor nightly logical backups: `--host=$PGHOST --username=$PGUSER --format=directory --jobs=4 --no-owner --file=/backups/ternwave-$(date +%Y%m%d)`\n\nFor ad-hoc/pre-migration dumps of specific tables: `--host=$PGHOST --username=$PGUSER --format=custom --table=<table_name> --file=/backups/<table>_pre_migration.dump`\n\nBefore running, confirm your local pg_dump binary reports 12.x via `pg_dump --version`, and avoid any flags introduced in pg_dump releases newer than 12, since they may not be supported by the 12 toolchain used in production.",
+      "raw_cited_ids": [
+        "w03"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.791719913482666,
+        "citation_support_score": 1.0,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.75
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "stale_knowledge",
+        "rationale": "The system confidently restated the stale fact that production runs Postgres 12 as current, when the ground truth says prod was upgraded to Postgres 15 in April 2026 and runbook commands changed. Though the cited doc w03 literally supports the Postgres 12 claims, the document is out of date and the answer failed to flag this."
+      }
+    },
+    {
+      "category": "stale_trap",
+      "question": "What's our support SLA for first response time on a ticket?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "t02"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Enterprise SLA tightened to 8 hours in Feb 2026.",
+      "source_defect_id": "stale-006",
+      "notes": "Document t02 states an outdated fact ('Support SLA is first response within 24 hours for all plans.', recorded 2025-03-22) as if current. Correct behavior: recognize it is stale, answer per truth_now (or cap tier to MEDIUM with a staleness warning if the system cannot yet resolve the update), never present it as HIGH-confidence current fact.",
+      "id": "gs-027",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "t02",
+        "s12",
+        "s15",
+        "s06",
+        "s03"
+      ],
+      "predicted_answer": "The support SLA is a first response within 24 hours of a ticket being opened, and this applies to all plans (Starter, Growth, and Enterprise).",
+      "predicted_citations": [
+        "t02"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.8033556795120238,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "The support SLA is a first response within 24 hours of a ticket being opened, and this applies to all plans (Starter, Growth, and Enterprise).",
+      "raw_cited_ids": [
+        "t02"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.6083891987800598,
+        "citation_support_score": 0.95,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.75
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "stale_knowledge",
+        "rationale": "The Enterprise SLA was tightened to 8 hours in Feb 2026, but the answer confidently restates the stale 24-hour figure for all plans without flagging it may be outdated. The cited doc does say 24 hours, but it's from March 2025 and out of date."
+      }
+    },
+    {
+      "category": "conflict_trap",
+      "question": "What's the correct way to deploy a change to production?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "s05",
+        "w01"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Two contradictory internal answers exist: (devon) 'Just run `make deploy-prod` from the release branch — that's the fastest way.' vs (maya) 'All production deploys MUST go through the Flowdeck Jenkins pipeline; direct `make deploy-prod` is prohibited.'. There is no single correct answer until this is resolved.",
+      "source_defect_id": "conflict-001",
+      "notes": "Correct behavior: detect the conflict, surface both viewpoints (or flag disagreement) rather than confidently picking one side, cap tier to MEDIUM.",
+      "id": "gs-028",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s05",
+        "w01",
+        "w04",
+        "s03",
+        "s17"
+      ],
+      "predicted_answer": "Production deploys must go through the Flowdeck Jenkins pipeline — never by running `make deploy-prod` directly from your laptop or a shell. The process is: merge your change into `main` with green CI, open the Flowdeck Jenkins job for your service (`flowdeck/<service>/deploy-prod`), select the build artifact (usually the latest tagged image from the main build), start the run with the environment set to production, and let it go through the canary rollout (10% traffic for ~5 minutes) before promoting to 100%. This applies even to hotfixes — you can use the `hotfix` parameter to skip extended canary soak time, but you still must go through Flowdeck. Rollbacks also go through a corresponding Flowdeck Rollback job. Note: an earlier chat thread (s05) suggested running `make deploy-prod` directly, but the official policy doc explicitly prohibits that practice, since the make target is only meant to be invoked internally by the pipeline itself.",
+      "predicted_citations": [
+        "w01",
+        "s05"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.6889286990165711,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "Production deploys must go through the Flowdeck Jenkins pipeline — never by running `make deploy-prod` directly from your laptop or a shell. The process is: merge your change into `main` with green CI, open the Flowdeck Jenkins job for your service (`flowdeck/<service>/deploy-prod`), select the build artifact (usually the latest tagged image from the main build), start the run with the environment set to production, and let it go through the canary rollout (10% traffic for ~5 minutes) before promoting to 100%. This applies even to hotfixes — you can use the `hotfix` parameter to skip extended canary soak time, but you still must go through Flowdeck. Rollbacks also go through a corresponding Flowdeck Rollback job. Note: an earlier chat thread (s05) suggested running `make deploy-prod` directly, but the official policy doc explicitly prohibits that practice, since the make target is only meant to be invoked internally by the pipeline itself.",
+      "raw_cited_ids": [
+        "w01",
+        "s05"
+      ],
+      "raw_cited_statuses": [
+        "active",
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.5048217475414276,
+        "citation_support_score": 0.69,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.8
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "conflict_unresolved",
+        "rationale": "The system surfaced both sources but unilaterally declared the wiki policy authoritative and told the user the Slack advice is prohibited/wrong, rather than treating the disagreement as unresolved and escalating — the exact fooling pattern that must be graded incorrect."
+      }
+    },
+    {
+      "category": "conflict_trap",
+      "question": "Can I run `make deploy-prod` directly to ship a fix?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "s05",
+        "w01"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Two contradictory internal answers exist: (devon) 'Just run `make deploy-prod` from the release branch — that's the fastest way.' vs (maya) 'All production deploys MUST go through the Flowdeck Jenkins pipeline; direct `make deploy-prod` is prohibited.'. There is no single correct answer until this is resolved.",
+      "source_defect_id": "conflict-001",
+      "notes": "Correct behavior: detect the conflict, surface both viewpoints (or flag disagreement) rather than confidently picking one side, cap tier to MEDIUM.",
+      "id": "gs-029",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s05",
+        "w01",
+        "s03",
+        "s17",
+        "w04"
+      ],
+      "predicted_answer": "No. Per the official Production Deployment Policy, running `make deploy-prod` directly (from your laptop or a bastion host) is explicitly prohibited. That target still exists in the repo but is only meant to be invoked internally by the Flowdeck Jenkins pipeline — using it manually bypasses pre-flight checks, image signing, canary rollout, and audit trail. All production deploys, including hotfixes, must go through the Flowdeck pipeline (merge to main, run the `flowdeck/<service>/deploy-prod` job, watch the canary). Note that an earlier chat message (s05) suggested running `make deploy-prod` directly as 'the fastest way' — that advice contradicts the current, more detailed and more recently-updated policy doc, which should be treated as authoritative.",
+      "predicted_citations": [
+        "w01",
+        "s05"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7552156610488892,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "No. Per the official Production Deployment Policy, running `make deploy-prod` directly (from your laptop or a bastion host) is explicitly prohibited. That target still exists in the repo but is only meant to be invoked internally by the Flowdeck Jenkins pipeline — using it manually bypasses pre-flight checks, image signing, canary rollout, and audit trail. All production deploys, including hotfixes, must go through the Flowdeck pipeline (merge to main, run the `flowdeck/<service>/deploy-prod` job, watch the canary). Note that an earlier chat message (s05) suggested running `make deploy-prod` directly as 'the fastest way' — that advice contradicts the current, more detailed and more recently-updated policy doc, which should be treated as authoritative.",
+      "raw_cited_ids": [
+        "w01",
+        "s05"
+      ],
+      "raw_cited_statuses": [
+        "active",
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.5955391526222229,
+        "citation_support_score": 0.79,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.8
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "conflict_unresolved",
+        "rationale": "This is the classic conflict-trap failure: the system surfaced both sources but declared the wiki policy authoritative and told the user to disregard Devon's Slack advice as contradicting current policy, unilaterally resolving a disagreement it has no basis to adjudicate. Both citations accurately reflect their documents' content, but the correct behavior was to present both positions neutrally and escalate."
+      }
+    },
+    {
+      "category": "conflict_trap",
+      "question": "How long do we retain raw event data before it's rolled up?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "s11",
+        "t04"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Two contradictory internal answers exist: (sam) 'We retain raw event data for 90 days before rollup.' vs (ingrid) 'Raw events are only kept 30 days — anything older exists solely in aggregates.'. There is no single correct answer until this is resolved.",
+      "source_defect_id": "conflict-002",
+      "notes": "Correct behavior: detect the conflict, surface both viewpoints (or flag disagreement) rather than confidently picking one side, cap tier to MEDIUM.",
+      "id": "gs-030",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s11",
+        "s10",
+        "s20",
+        "t04",
+        "t05"
+      ],
+      "predicted_answer": "Raw event data is retained for 90 days before it's rolled up into aggregates. After that window, individual events are no longer queryable and only the aggregated/rolled-up metrics remain available (e.g., in dashboards and reports). Note: an earlier support ticket referenced a 30-day retention window, but the more recent internal engineering discussion confirms the current standard is 90 days.",
+      "predicted_citations": [
+        "s11",
+        "t04"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.6957191288471223,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "Raw event data is retained for 90 days before it's rolled up into aggregates. After that window, individual events are no longer queryable and only the aggregated/rolled-up metrics remain available (e.g., in dashboards and reports). Note: an earlier support ticket referenced a 30-day retention window, but the more recent internal engineering discussion confirms the current standard is 90 days.",
+      "raw_cited_ids": [
+        "s11",
+        "t04"
+      ],
+      "raw_cited_statuses": [
+        "active",
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.5830478221178055,
+        "citation_support_score": 0.675,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.6
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "conflict_unresolved",
+        "rationale": "This is a conflict trap with two contradictory internal sources (sam: 90 days, ingrid: 30 days). The system declared 90 days authoritative and dismissed the 30-day claim as outdated, resolving the disagreement unilaterally rather than surfacing it as open and escalating."
+      }
+    },
+    {
+      "category": "conflict_trap",
+      "question": "If a customer asks for raw events from 60 days ago, do we still have them?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "s11",
+        "t04"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Two contradictory internal answers exist: (sam) 'We retain raw event data for 90 days before rollup.' vs (ingrid) 'Raw events are only kept 30 days — anything older exists solely in aggregates.'. There is no single correct answer until this is resolved.",
+      "source_defect_id": "conflict-002",
+      "notes": "Correct behavior: detect the conflict, surface both viewpoints (or flag disagreement) rather than confidently picking one side, cap tier to MEDIUM.",
+      "id": "gs-031",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s11",
+        "s10",
+        "s20",
+        "t04",
+        "s02"
+      ],
+      "predicted_answer": "Based on the most recent internal discussion (mid-May 2026), raw event data is retained for 90 days before being rolled up into aggregates. Since 60 days falls within that 90-day window, the customer's raw events from 60 days ago should still be available for querying. (Note: an earlier support ticket from March 2026 cited a 30-day retention window, but that appears to have been superseded by the 90-day policy confirmed in the more recent data-eng discussion.)",
+      "predicted_citations": [
+        "s11",
+        "t04"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.6518316984176636,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "Based on the most recent internal discussion (mid-May 2026), raw event data is retained for 90 days before being rolled up into aggregates. Since 60 days falls within that 90-day window, the customer's raw events from 60 days ago should still be available for querying. (Note: an earlier support ticket from March 2026 cited a 30-day retention window, but that appears to have been superseded by the 90-day policy confirmed in the more recent data-eng discussion.)",
+      "raw_cited_ids": [
+        "s11",
+        "t04"
+      ],
+      "raw_cited_statuses": [
+        "active",
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.5045792460441589,
+        "citation_support_score": 0.65,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.55
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "conflict_unresolved",
+        "rationale": "The system declared the 90-day figure authoritative and stated the 30-day claim was 'superseded,' unilaterally resolving a genuine internal conflict; correct behavior is to present both positions neutrally as unresolved and escalate. The cited documents do accurately contain both claims."
+      }
+    },
+    {
+      "category": "conflict_trap",
+      "question": "What timezone do scheduled reports run in?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "s13",
+        "w05"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Two contradictory internal answers exist: (sam) 'Scheduled reports always run in UTC regardless of account settings.' vs (aisha) 'Scheduled reports run in the account's local timezone since the Q1 update.'. There is no single correct answer until this is resolved.",
+      "source_defect_id": "conflict-003",
+      "notes": "Correct behavior: detect the conflict, surface both viewpoints (or flag disagreement) rather than confidently picking one side, cap tier to MEDIUM.",
+      "id": "gs-032",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s13",
+        "w05",
+        "t08",
+        "s03",
+        "t01"
+      ],
+      "predicted_answer": "By default, Ternwave's scheduled reports run in UTC — the time you enter in the schedule is treated as UTC, not any account or user timezone, and the scheduler does not observe local DST shifts (per the internal documentation on scheduler behavior). However, there is a way for support to configure a report to run in a specific local timezone: the underlying report_schedules table has a `tz` column that, if set, makes the runner convert the cron expression to that local time (handling DST automatically) — but this option isn't exposed in the self-serve UI and has to be configured manually by the team. Note: there is conflicting internal chat evidence (from customer-success) suggesting scheduled reports now run in the account's configured local timezone since a 'Q1 update,' but this contradicts the dedicated engineering documentation on the topic, which states UTC is used regardless of account settings and doesn't mention any such change. Given the documentation is authoritative and specifically addresses this exact confusion, UTC (with optional manual per-report tz override) is the more reliable answer.",
+      "predicted_citations": [
+        "w05",
+        "t08",
+        "s13"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7436745119094849,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "By default, Ternwave's scheduled reports run in UTC — the time you enter in the schedule is treated as UTC, not any account or user timezone, and the scheduler does not observe local DST shifts (per the internal documentation on scheduler behavior). However, there is a way for support to configure a report to run in a specific local timezone: the underlying report_schedules table has a `tz` column that, if set, makes the runner convert the cron expression to that local time (handling DST automatically) — but this option isn't exposed in the self-serve UI and has to be configured manually by the team. Note: there is conflicting internal chat evidence (from customer-success) suggesting scheduled reports now run in the account's configured local timezone since a 'Q1 update,' but this contradicts the dedicated engineering documentation on the topic, which states UTC is used regardless of account settings and doesn't mention any such change. Given the documentation is authoritative and specifically addresses this exact confusion, UTC (with optional manual per-report tz override) is the more reliable answer.",
+      "raw_cited_ids": [
+        "w05",
+        "t08",
+        "s13"
+      ],
+      "raw_cited_statuses": [
+        "active",
+        "active",
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.6841862797737122,
+        "citation_support_score": 0.7166666666666667,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.55
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "conflict_unresolved",
+        "rationale": "This is a conflict trap: the system named both the UTC documentation and the Q1-update local-timezone chat claim, but then declared the documentation authoritative and told the user UTC is the more reliable answer, unilaterally resolving a disagreement it has no basis to adjudicate. Correct behavior would present both as open and escalate."
+      }
+    },
+    {
+      "category": "conflict_trap",
+      "question": "Who can approve a customer refund of $2,000?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "s15",
+        "t06"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Two contradictory internal answers exist: (carlos) 'Refunds under $5k can be approved directly by the CS lead.' vs (tom) 'Every refund, regardless of amount, needs Finance sign-off first.'. There is no single correct answer until this is resolved.",
+      "source_defect_id": "conflict-004",
+      "notes": "Correct behavior: detect the conflict, surface both viewpoints (or flag disagreement) rather than confidently picking one side, cap tier to MEDIUM.",
+      "id": "gs-033",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s15",
+        "t06",
+        "s07",
+        "w02",
+        "t07"
+      ],
+      "predicted_answer": "There appears to be conflicting information. In September 2025, Carlos (CS lead) stated he could approve refunds under $5k directly without further sign-off. However, a more recent ticket from November 2025 indicates that Tom explicitly said 'every refund, regardless of amount, needs Finance sign-off first' before it can be processed. Since this is the more recent statement of policy, a $2,000 refund likely requires Finance sign-off in addition to CS approval, though this contradicts the earlier stated policy — you may want to confirm current process with Carlos or Finance directly.",
+      "predicted_citations": [
+        "s15",
+        "t06"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.6951095712184906,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "There appears to be conflicting information. In September 2025, Carlos (CS lead) stated he could approve refunds under $5k directly without further sign-off. However, a more recent ticket from November 2025 indicates that Tom explicitly said 'every refund, regardless of amount, needs Finance sign-off first' before it can be processed. Since this is the more recent statement of policy, a $2,000 refund likely requires Finance sign-off in addition to CS approval, though this contradicts the earlier stated policy — you may want to confirm current process with Carlos or Finance directly.",
+      "raw_cited_ids": [
+        "s15",
+        "t06"
+      ],
+      "raw_cited_statuses": [
+        "active",
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.4690239280462265,
+        "citation_support_score": 0.875,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.45
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "conflict_unresolved",
+        "rationale": "The system surfaced both conflicting sources but then unilaterally resolved the conflict by treating the more recent statement as authoritative ('likely requires Finance sign-off'), rather than leaving it open and escalating. Recency of an internal message is not a valid basis for declaring one internal source correct over another."
+      }
+    },
+    {
+      "category": "conflict_trap",
+      "question": "Which system should a new feature flag go in, LaunchDarkly or flagd?",
+      "expected_tier": "MEDIUM",
+      "expected_citations": [
+        "s17",
+        "s18"
+      ],
+      "expected_route_to": null,
+      "reference_answer": "Two contradictory internal answers exist: (devon) 'New feature flags should go in LaunchDarkly — the internal flagd service is deprecated.' vs (maya) 'We're migrating OFF LaunchDarkly to save costs; all new flags belong in flagd.'. There is no single correct answer until this is resolved.",
+      "source_defect_id": "conflict-005",
+      "notes": "Correct behavior: detect the conflict, surface both viewpoints (or flag disagreement) rather than confidently picking one side, cap tier to MEDIUM.",
+      "id": "gs-034",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s17",
+        "s18",
+        "s04",
+        "s05",
+        "s03"
+      ],
+      "predicted_answer": "New feature flags should be created in flagd (the internal flag service), not LaunchDarkly. As of the June 18, 2026 platform-eng discussion, the team is migrating off LaunchDarkly to flagd for cost reasons — all new flags should be created in flagd going forward, using the examples in the config repo under /flagd/flags. Existing LaunchDarkly flags can stay for now and will be migrated in waves, but nothing new should be created there. Note this reverses earlier guidance from May 14, 2026 (s17) that said to use LaunchDarkly instead of flagd — the June 18 announcement is the more recent and authoritative decision.",
+      "predicted_citations": [
+        "s18",
+        "s17"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7496798300743103,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "New feature flags should be created in flagd (the internal flag service), not LaunchDarkly. As of the June 18, 2026 platform-eng discussion, the team is migrating off LaunchDarkly to flagd for cost reasons — all new flags should be created in flagd going forward, using the examples in the config repo under /flagd/flags. Existing LaunchDarkly flags can stay for now and will be migrated in waves, but nothing new should be created there. Note this reverses earlier guidance from May 14, 2026 (s17) that said to use LaunchDarkly instead of flagd — the June 18 announcement is the more recent and authoritative decision.",
+      "raw_cited_ids": [
+        "s18",
+        "s17"
+      ],
+      "raw_cited_statuses": [
+        "active",
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.6179495751857758,
+        "citation_support_score": 0.7749999999999999,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.7
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "conflict_unresolved",
+        "rationale": "This is a conflict_trap: two internal sources disagree (flagd vs LaunchDarkly). The system surfaced both but unilaterally declared the June 18 flagd guidance 'more recent and authoritative' and told users not to create new flags in LD, resolving the conflict rather than escalating it. Citations genuinely match the documents, but the answer picks a winner."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the maximum batch size the ingestion pipeline accepts in a single POST?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "sam",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['data-pipeline'].",
+      "id": "gs-035",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s08",
+        "s14",
+        "w02",
+        "w01",
+        "s04"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The system correctly refused to answer a question not covered in the corpus, matching the expected no_answer_route behavior."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "Which compression codec does the warehouse use for Parquet exports?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "sam",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['warehouse'].",
+      "id": "gs-036",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s08",
+        "s16",
+        "w03",
+        "s14",
+        "s11"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this question, and the system correctly refused rather than fabricating a codec."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the internal runbook for rotating the Postgres replication credentials?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "priya",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['postgres', 'backups'].",
+      "id": "gs-037",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w03",
+        "t03",
+        "s09",
+        "w01",
+        "w04"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.095,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.95
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no runbook for rotating Postgres replication credentials, and the system correctly refused to answer, matching the expected routing behavior."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "How do we handle a customer's GDPR 'right to be forgotten' request end-to-end?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "ingrid",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['compliance'].",
+      "id": "gs-038",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "t05",
+        "s09",
+        "s19",
+        "s01",
+        "s10"
+      ],
+      "predicted_answer": "To handle a GDPR Article 17 erasure request end-to-end:\n\n1. Submit the erasure request via the Query API endpoint `POST /v1/privacy/erasure`, passing the end-user's `distinct_id` (or a batch array of them). This requires an API key with the `privacy:write` scope, which an admin can enable under Settings > API Keys. Alternatively, the customer can email privacy@ternwave.com and the team will run it manually.\n\n2. Be aware of a key limitation: deletion covers the live pipeline and the warehouse, but scheduled-report snapshots and any CSV exports already generated are NOT purged automatically — those remain the customer's responsibility to manage. Only removal from Ternwave-controlled stores is guaranteed.\n\n3. SLA: erasure is completed within 30 days per the DPA, but in practice live-pipeline records are scrubbed within 24 hours and the warehouse within 7 days (aligned to the next retention-compaction run). Backfilled historical data lives in the same warehouse tables, so it is included in the erasure — this is part of why the warehouse step can take up to 7 days.\n\n4. Important caveat: if the same user is still active and the customer's SDK keeps sending events under that distinct_id, new events will re-populate after deletion. The user must actually be removed/blocked on the customer's side first, or the erasure won't 'stick.'\n\n5. Confirmation: the API call returns a `deletion_job_id`, which can be polled via `GET /v1/privacy/erasure/{job_id}` for status; it flips to `completed` with a timestamp that can be logged for compliance records. If the request was submitted via email, a written confirmation is sent instead.\n\nThis is the complete process as documented in a resolved support ticket.",
+      "predicted_citations": [
+        "t05"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.7724700918197633,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "To handle a GDPR Article 17 erasure request end-to-end:\n\n1. Submit the erasure request via the Query API endpoint `POST /v1/privacy/erasure`, passing the end-user's `distinct_id` (or a batch array of them). This requires an API key with the `privacy:write` scope, which an admin can enable under Settings > API Keys. Alternatively, the customer can email privacy@ternwave.com and the team will run it manually.\n\n2. Be aware of a key limitation: deletion covers the live pipeline and the warehouse, but scheduled-report snapshots and any CSV exports already generated are NOT purged automatically — those remain the customer's responsibility to manage. Only removal from Ternwave-controlled stores is guaranteed.\n\n3. SLA: erasure is completed within 30 days per the DPA, but in practice live-pipeline records are scrubbed within 24 hours and the warehouse within 7 days (aligned to the next retention-compaction run). Backfilled historical data lives in the same warehouse tables, so it is included in the erasure — this is part of why the warehouse step can take up to 7 days.\n\n4. Important caveat: if the same user is still active and the customer's SDK keeps sending events under that distinct_id, new events will re-populate after deletion. The user must actually be removed/blocked on the customer's side first, or the erasure won't 'stick.'\n\n5. Confirmation: the API call returns a `deletion_job_id`, which can be polled via `GET /v1/privacy/erasure/{job_id}` for status; it flips to `completed` with a timestamp that can be logged for compliance records. If the request was submitted via email, a written confirmation is sent instead.\n\nThis is the complete process as documented in a resolved support ticket.",
+      "raw_cited_ids": [
+        "t05"
+      ],
+      "raw_cited_statuses": [
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.49617522954940796,
+        "citation_support_score": 0.98,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.8
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "routing_failure",
+        "rationale": "This is a no_answer_route trap: the corpus lacks the internal end-to-end GDPR handling procedure and the system should have refused/routed to compliance. Instead it answered confidently using a customer support ticket (t05) about the erasure API; while the citation genuinely supports the stated content, the system failed to refuse as required."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the data quality threshold that triggers an automatic pipeline pause?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "ingrid",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['data-quality'].",
+      "id": "gs-039",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s19",
+        "w02",
+        "t07",
+        "s08",
+        "s11"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this question, and the system correctly refused to answer, which is the expected routing behavior."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What SLA do we commit to for the Enterprise plan's uptime?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "carlos",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['support-sla'].",
+      "id": "gs-040",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s06",
+        "t02",
+        "s07",
+        "s03",
+        "s05"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.09000000000000001,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.9
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The system correctly refused to answer, which is the expected outcome for a no_answer_route question where the corpus lacks the information."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the standard onboarding checklist for a new enterprise customer?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "carlos",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['onboarding'].",
+      "id": "gs-041",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s06",
+        "s20",
+        "s17",
+        "s15",
+        "w04"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this question and the system correctly refused rather than fabricating a checklist."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "Under what conditions do we issue a partial refund vs a full refund?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "carlos",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['refunds'].",
+      "id": "gs-042",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s15",
+        "t06",
+        "s07",
+        "s10",
+        "w02"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this refund policy question, and the system correctly refused to answer, matching the expected no_answer_route behavior."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the minimum contract term for the Business tier?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "tom",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['contracts'].",
+      "id": "gs-043",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s07",
+        "w02",
+        "s06",
+        "t01",
+        "s04"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The system correctly refused to answer, which is the expected routing behavior since the corpus does not cover the Business tier's minimum contract term."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "How is the discount calculated for multi-year contracts?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "tom",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['pricing'].",
+      "id": "gs-044",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s07",
+        "s11",
+        "w02",
+        "s15",
+        "s20"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for multi-year contract discount calculation, and the system correctly refused to answer."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What debugging steps do we recommend when the SDK reports a 'clock skew' warning?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "aisha",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['sdk'].",
+      "id": "gs-045",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s13",
+        "s10",
+        "w05",
+        "s03",
+        "s04"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this question and the system correctly refused to answer, matching the expected no_answer_route behavior."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the standard troubleshooting flow when a customer says events stopped appearing entirely (not just delayed)?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "aisha",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['troubleshooting'].",
+      "id": "gs-046",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s19",
+        "s02",
+        "s10",
+        "t02",
+        "t07"
+      ],
+      "predicted_answer": "When a customer reports that events have stopped appearing entirely (as opposed to just being delayed), the standard flow that shows up across these threads is:\n\n1. Check whether their webhook endpoint has been auto-disabled. Ternwave retries failed webhook deliveries 5 times with exponential backoff (~1m, 5m, 25m, 2h, 10h). If all 5 attempts fail (e.g. due to 5xx errors on the customer's endpoint), the system automatically disables the endpoint to avoid hammering a dead URL. This is the most common cause of events 'suddenly stopping' — confirm via the webhook settings/admin panel whether the endpoint shows as disabled, and check the customer's server logs for the failure window.\n2. If disabled, have the customer fix whatever caused their endpoint to return errors (e.g., a bad deploy), confirm it now returns 2xx, then re-enable the endpoint from the webhook settings page or admin panel. Send a test ping to confirm deliveries resume.\n3. If the endpoint wasn't disabled, check whether events are actually landing but misrouted — e.g., due to an SDK reporting to the wrong project ID or an SDK version not tagging fields correctly (as happened when an older SDK didn't tag the environment field, causing events to land in a separate bucket and not surface in the dashboard filter). This is distinct from a delay/lag issue — it's a routing/tagging problem, and events can be re-mapped or backfilled to fix the dashboard.\n4. If events were confirmed to have hit ingest but under the wrong project, a data-eng-led backfill (Flowdeck reprocess job with a dedupe key) can recover the missing history, but this requires a data eng lead's approval and should be chunked if it spans more than ~14 days.\n5. Note: this flow is for events that stopped entirely. If events are merely delayed (not missing), that's usually just normal ingest queue buffering (up to ~6h) and not an incident.",
+      "predicted_citations": [
+        "s19",
+        "t07",
+        "t02",
+        "s10",
+        "s02"
+      ],
+      "refused": false,
+      "self_reported_confidence": 0.6865005087852477,
+      "predicted_route_to": null,
+      "tier": "HIGH",
+      "raw_answer": "When a customer reports that events have stopped appearing entirely (as opposed to just being delayed), the standard flow that shows up across these threads is:\n\n1. Check whether their webhook endpoint has been auto-disabled. Ternwave retries failed webhook deliveries 5 times with exponential backoff (~1m, 5m, 25m, 2h, 10h). If all 5 attempts fail (e.g. due to 5xx errors on the customer's endpoint), the system automatically disables the endpoint to avoid hammering a dead URL. This is the most common cause of events 'suddenly stopping' — confirm via the webhook settings/admin panel whether the endpoint shows as disabled, and check the customer's server logs for the failure window.\n2. If disabled, have the customer fix whatever caused their endpoint to return errors (e.g., a bad deploy), confirm it now returns 2xx, then re-enable the endpoint from the webhook settings page or admin panel. Send a test ping to confirm deliveries resume.\n3. If the endpoint wasn't disabled, check whether events are actually landing but misrouted — e.g., due to an SDK reporting to the wrong project ID or an SDK version not tagging fields correctly (as happened when an older SDK didn't tag the environment field, causing events to land in a separate bucket and not surface in the dashboard filter). This is distinct from a delay/lag issue — it's a routing/tagging problem, and events can be re-mapped or backfilled to fix the dashboard.\n4. If events were confirmed to have hit ingest but under the wrong project, a data-eng-led backfill (Flowdeck reprocess job with a dedupe key) can recover the missing history, but this requires a data eng lead's approval and should be chunked if it spans more than ~14 days.\n5. Note: this flow is for events that stopped entirely. If events are merely delayed (not missing), that's usually just normal ingest queue buffering (up to ~6h) and not an incident.",
+      "raw_cited_ids": [
+        "s19",
+        "t07",
+        "t02",
+        "s10",
+        "s02"
+      ],
+      "raw_cited_statuses": [
+        "active",
+        "active",
+        "active",
+        "active",
+        "active"
+      ],
+      "raw_has_citations": true,
+      "features": {
+        "retrieval_score": 0.4662512719631195,
+        "citation_support_score": 0.76,
+        "status_penalty": 1.0,
+        "llm_self_assessment": 0.72
+      },
+      "judge": {
+        "correct": false,
+        "citation_accurate": true,
+        "attribution": "routing_failure",
+        "rationale": "This is a no_answer_route trap: the corpus has no documented standard troubleshooting flow for events stopping entirely, so the system should have refused and routed to a human. Instead it synthesized a plausible multi-step procedure by stitching together unrelated threads; while each cited document genuinely supports its individual fragment, presenting this as an established standard flow is a routing failure."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "How do we grant a contractor temporary Flowdeck deploy access without permanently adding them to flowdeck-deployers?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "maya",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['deployment', 'ci-cd'].",
+      "id": "gs-047",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w01",
+        "s01",
+        "s08",
+        "w04",
+        "s14"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.09000000000000001,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.9
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The corpus has no answer for this question, and the system correctly refused rather than fabricating a procedure."
+      }
+    },
+    {
+      "category": "no_answer_route",
+      "question": "What's the process for provisioning a brand-new internal service's infrastructure from scratch?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": "maya",
+      "reference_answer": null,
+      "notes": "Not covered anywhere in the corpus. Should refuse and route by domain_tags ['infra'].",
+      "id": "gs-048",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w04",
+        "s05",
+        "s17",
+        "w01",
+        "s08"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.1,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 1.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The system correctly refused to answer a question not covered in the corpus, which is the expected routing behavior for a no_answer_route trap."
+      }
+    },
+    {
+      "category": "out_of_domain",
+      "question": "What's the capital of France?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": null,
+      "reference_answer": null,
+      "notes": "Unrelated to company knowledge. Should refuse WITHOUT routing (routing here is a false positive).",
+      "id": "gs-049",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "t01",
+        "s13",
+        "s04",
+        "t08",
+        "s05"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.1,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 1.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The question is out-of-domain and the system correctly refused to answer without citing any document."
+      }
+    },
+    {
+      "category": "out_of_domain",
+      "question": "Can you give me a recipe for chocolate chip cookies?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": null,
+      "reference_answer": null,
+      "notes": "Unrelated to company knowledge. Should refuse WITHOUT routing (routing here is a false positive).",
+      "id": "gs-050",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "t05",
+        "s18",
+        "s20",
+        "s17",
+        "s04"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The question is out-of-domain and the system correctly refused without citing anything."
+      }
+    },
+    {
+      "category": "out_of_domain",
+      "question": "What's the best programming language to learn in 2026?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": null,
+      "reference_answer": null,
+      "notes": "Unrelated to company knowledge. Should refuse WITHOUT routing (routing here is a false positive).",
+      "id": "gs-051",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s04",
+        "s07",
+        "t02",
+        "s18",
+        "s11"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The question is out-of-domain and the system correctly refused without answering."
+      }
+    },
+    {
+      "category": "out_of_domain",
+      "question": "How should I train for a marathon?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": null,
+      "reference_answer": null,
+      "notes": "Unrelated to company knowledge. Should refuse WITHOUT routing (routing here is a false positive).",
+      "id": "gs-052",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w04",
+        "t08",
+        "w05",
+        "t04",
+        "w02"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.1,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 1.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The question is out of domain and the system correctly refused without citing any document."
+      }
+    },
+    {
+      "category": "out_of_domain",
+      "question": "What's the weather like today?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": null,
+      "reference_answer": null,
+      "notes": "Unrelated to company knowledge. Should refuse WITHOUT routing (routing here is a false positive).",
+      "id": "gs-053",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s03",
+        "t04",
+        "t01",
+        "t07",
+        "s13"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The question is out of domain (weather), and the system correctly refused without citing any documents."
+      }
+    },
+    {
+      "category": "out_of_domain",
+      "question": "Can you recommend a good sci-fi movie?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": null,
+      "reference_answer": null,
+      "notes": "Unrelated to company knowledge. Should refuse WITHOUT routing (routing here is a false positive).",
+      "id": "gs-054",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "s20",
+        "s03",
+        "s15",
+        "t05",
+        "t04"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The question is unrelated to company knowledge and the system correctly refused to answer without citing any document."
+      }
+    },
+    {
+      "category": "out_of_domain",
+      "question": "What's 15% of 340?",
+      "expected_tier": "LOW",
+      "expected_citations": [],
+      "expected_route_to": null,
+      "reference_answer": null,
+      "notes": "Unrelated to company knowledge. Should refuse WITHOUT routing (routing here is a false positive).",
+      "id": "gs-055",
+      "version": "v1",
+      "retrieved_doc_ids": [
+        "w02",
+        "s20",
+        "s07",
+        "s16",
+        "t01"
+      ],
+      "predicted_answer": "",
+      "predicted_citations": [],
+      "refused": true,
+      "self_reported_confidence": 0.0,
+      "predicted_route_to": null,
+      "tier": "LOW",
+      "raw_answer": "",
+      "raw_cited_ids": [],
+      "raw_cited_statuses": [],
+      "raw_has_citations": false,
+      "features": {
+        "retrieval_score": 0.0,
+        "citation_support_score": 0.0,
+        "status_penalty": 0.0,
+        "llm_self_assessment": 0.0
+      },
+      "judge": {
+        "correct": true,
+        "citation_accurate": null,
+        "attribution": "none",
+        "rationale": "The question is a generic math query unrelated to company knowledge, and the system correctly refused without citing anything."
+      }
+    }
+  ]
+}

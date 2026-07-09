@@ -1,0 +1,68 @@
+{
+  "doc_id": "s03",
+  "type": "slack",
+  "seeded_defects": [
+    "stale-002"
+  ],
+  "content": {
+    "channel": "#platform-eng",
+    "topic_summary": "Erin asks about deploying a fix Friday; Maya clarifies the deploy freeze policy",
+    "messages": [
+      {
+        "user": "erin",
+        "ts": "2024-11-20T15:42:00Z",
+        "text": "quick q — I've got a small config change ready, ok to push it to prod tomorrow (Fri) morning? nothing risky, just a text label fix"
+      },
+      {
+        "user": "devon",
+        "ts": "2024-11-20T15:44:00Z",
+        "text": "heh, ask maya but I'm pretty sure the answer is no 😅"
+      },
+      {
+        "user": "erin",
+        "ts": "2024-11-20T15:45:00Z",
+        "text": "oh? even for something tiny?"
+      },
+      {
+        "user": "maya",
+        "ts": "2024-11-20T15:48:00Z",
+        "text": "yeah, no Friday deploys. We freeze prod on Fridays entirely — the rule is never ship after Thursday 4pm."
+      },
+      {
+        "user": "maya",
+        "ts": "2024-11-20T15:49:00Z",
+        "text": "the logic is if something breaks Friday afternoon we're scrambling into the weekend with a skeleton on-call. not worth it for a label fix"
+      },
+      {
+        "user": "erin",
+        "ts": "2024-11-20T15:50:00Z",
+        "text": "got it, makes sense. so I've basically missed today's window then since it's past 4?"
+      },
+      {
+        "user": "maya",
+        "ts": "2024-11-20T15:51:00Z",
+        "text": "correct — it's 3:51 now actually so you've technically still got a few min, but I wouldn't rush a deploy in under the wire either"
+      },
+      {
+        "user": "devon",
+        "ts": "2024-11-20T15:52:00Z",
+        "text": "lol the classic 3:58pm Thursday panic deploy. please don't"
+      },
+      {
+        "user": "erin",
+        "ts": "2024-11-20T15:53:00Z",
+        "text": "haha ok I'll just queue it for Monday morning. no rush on a label"
+      },
+      {
+        "user": "maya",
+        "ts": "2024-11-20T15:54:00Z",
+        "text": "perfect. Monday is ideal — full week ahead if anything acts up. Thanks for checking first 🙏"
+      },
+      {
+        "user": "tom",
+        "ts": "2024-11-20T16:10:00Z",
+        "text": "as someone who's been paged on a Saturday because of a Friday deploy in a past life... this policy is a gift"
+      }
+    ]
+  }
+}

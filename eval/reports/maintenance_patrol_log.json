@@ -1,0 +1,81 @@
+{
+  "summary": "Patrol scope & findings:\n\n1. Expired-by-date check (concern 0): 4 active items have an explicit valid_until (s03-x1, s06-x1, s07-x1, s07-x2), all set in the future (earliest 2026-12-28) — none expired. Clean.\n\n2. Internal staleness check (concern 1): Ran assess_staleness on all 19 active items lacking a valid_until date. 5 came back flagged as likely stale, all sharing two traits: (a) noticeably older creation/last-reviewed dates than the surrounding 2025-2026 document cluster, and (b) content covering figures/policies prone to revision (pricing, SLA hours, retry intervals, deployment policy). Marked stale with review tasks created for owners:\n   - s03 (maya, ci-cd/deployment, 2024-11-20) — likely superseded by newer s03-x1.\n   - s07 (tom, plans/pricing, 2025-06-05) — likely superseded by newer s07-x1/s07-x2.\n   - s19 (devon, api/webhooks, 2025-09-12) — retry-interval policy, dated.\n   - t02 (carlos, support-sla, 2025-03) — cites a specific 24h SLA figure, dated.\n   - w04 (maya, deployment/infra, 2025-02-14) — explicitly a \"living doc\" meant to stay current, but hasn't been touched in a while.\n   The other 14 items assessed as currently reflecting up-to-date state; left untouched.\n\n3. Zero-usage check (concern 2): Notably, every single active item in the KB (all 23) has retrieved_count=0 and cited_count=0 — the entire KB shows no real-world usage yet. Given this is KB-wide rather than isolated to a few items, I did not treat it as an independent stale-signal on its own (it likely reflects a young/low-traffic KB rather than proven-dead content); I only acted on items where zero-usage co-occurred with genuine internal staleness signals (the 5 above), rather than flagging all 23 for a usage problem that appears systemic. This seems like something worth a separate human look (is retrieval instrumentation working at all?) rather than a per-item stale flag.\n\n4. Conflict backlog (concern 3): 8 open conflict-review tasks already sitting unaddressed out of 23 items (~35% of KB) — a fairly heavy backlog relative to KB size. Given this, I deliberately narrowed this patrol's action scope to only the clearest, dual-signal stale candidates (aged content + zero usage) rather than flagging every borderline item, to avoid piling additional owner workload on top of an already large review queue. No new conflict tasks were created directly by this patrol (mark_item_stale creates its own owner review task, separate from the conflict-detector backlog).\n\nNet actions: 5 items marked stale (s03, s07, s19, t02, w04), each with an owner review task created. Recommend a follow-up patrol focus on clearing the existing 8-item conflict backlog before further stale-sweeps, and a check on whether usage-count instrumentation is functioning KB-wide.",
+  "tool_calls": [
+    {
+      "tool": "get_kb_overview",
+      "input": {}
+    },
+    {
+      "tool": "list_expired_by_date",
+      "input": {}
+    },
+    {
+      "tool": "assess_staleness",
+      "input": {
+        "item_ids": [
+          "s01",
+          "s02",
+          "s03",
+          "s06",
+          "s07",
+          "s08",
+          "s09",
+          "s10",
+          "s12",
+          "s14",
+          "s16",
+          "s19",
+          "s20",
+          "t01",
+          "t02",
+          "t03",
+          "t05",
+          "t07",
+          "w04"
+        ]
+      }
+    },
+    {
+      "tool": "mark_item_stale",
+      "input": {
+        "item_id": "s03",
+        "reason": "Dated 2024-11-20, significantly older than the current 2025-2026 document cluster; describes a CI/CD deployment policy likely superseded (a newer version s03-x1 already exists in KB with valid_until 2027-07-01). Zero retrieved/cited usage."
+      }
+    },
+    {
+      "tool": "mark_item_stale",
+      "input": {
+        "item_id": "s07",
+        "reason": "Dated 2025-06-05, over a year old; covers pricing/plans figures that are commonly revised and appear superseded by newer items s07-x1/s07-x2. Zero retrieved/cited usage."
+      }
+    },
+    {
+      "tool": "mark_item_stale",
+      "input": {
+        "item_id": "s19",
+        "reason": "Dated 2025-09-12, notably older than the 2026 document cluster; describes webhook retry-interval policy that is prone to change. Zero retrieved/cited usage."
+      }
+    },
+    {
+      "tool": "mark_item_stale",
+      "input": {
+        "item_id": "t02",
+        "reason": "Dated 2025-03, older than most tickets; cites a specific 24-hour SLA figure that is a common target for revision. Zero retrieved/cited usage."
+      }
+    },
+    {
+      "tool": "mark_item_stale",
+      "input": {
+        "item_id": "w04",
+        "reason": "Last updated 2025-02-14, well before the current 2026 document cluster; explicitly a living doc meant to be kept current, indicating drift risk. Zero retrieved/cited usage."
+      }
+    },
+    {
+      "tool": "finish_patrol",
+      "input": {
+        "summary": "Patrol scope & findings:\n\n1. Expired-by-date check (concern 0): 4 active items have an explicit valid_until (s03-x1, s06-x1, s07-x1, s07-x2), all set in the future (earliest 2026-12-28) — none expired. Clean.\n\n2. Internal staleness check (concern 1): Ran assess_staleness on all 19 active items lacking a valid_until date. 5 came back flagged as likely stale, all sharing two traits: (a) noticeably older creation/last-reviewed dates than the surrounding 2025-2026 document cluster, and (b) content covering figures/policies prone to revision (pricing, SLA hours, retry intervals, deployment policy). Marked stale with review tasks created for owners:\n   - s03 (maya, ci-cd/deployment, 2024-11-20) — likely superseded by newer s03-x1.\n   - s07 (tom, plans/pricing, 2025-06-05) — likely superseded by newer s07-x1/s07-x2.\n   - s19 (devon, api/webhooks, 2025-09-12) — retry-interval policy, dated.\n   - t02 (carlos, support-sla, 2025-03) — cites a specific 24h SLA figure, dated.\n   - w04 (maya, deployment/infra, 2025-02-14) — explicitly a \"living doc\" meant to stay current, but hasn't been touched in a while.\n   The other 14 items assessed as currently reflecting up-to-date state; left untouched.\n\n3. Zero-usage check (concern 2): Notably, every single active item in the KB (all 23) has retrieved_count=0 and cited_count=0 — the entire KB shows no real-world usage yet. Given this is KB-wide rather than isolated to a few items, I did not treat it as an independent stale-signal on its own (it likely reflects a young/low-traffic KB rather than proven-dead content); I only acted on items where zero-usage co-occurred with genuine internal staleness signals (the 5 above), rather than flagging all 23 for a usage problem that appears systemic. This seems like something worth a separate human look (is retrieval instrumentation working at all?) rather than a per-item stale flag.\n\n4. Conflict backlog (concern 3): 8 open conflict-review tasks already sitting unaddressed out of 23 items (~35% of KB) — a fairly heavy backlog relative to KB size. Given this, I deliberately narrowed this patrol's action scope to only the clearest, dual-signal stale candidates (aged content + zero usage) rather than flagging every borderline item, to avoid piling additional owner workload on top of an already large review queue. No new conflict tasks were created directly by this patrol (mark_item_stale creates its own owner review task, separate from the conflict-detector backlog).\n\nNet actions: 5 items marked stale (s03, s07, s19, t02, w04), each with an owner review task created. Recommend a follow-up patrol focus on clearing the existing 8-item conflict backlog before further stale-sweeps, and a check on whether usage-count instrumentation is functioning KB-wide."
+      }
+    }
+  ],
+  "turns": 4
+}

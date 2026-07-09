@@ -1,0 +1,201 @@
+{
+  "stages": {
+    "baseline": {
+      "generated_at": "2026-07-07T22:31:08Z",
+      "n_items": 55,
+      "ece": 0.38083333333333325,
+      "recall_at_k": 1.0,
+      "mrr": 0.9166666666666667,
+      "per_category": {
+        "overall": {
+          "n": 55,
+          "accuracy": 0.709,
+          "citation_accuracy": 1.0,
+          "refusal_recall": 0.9047619047619048,
+          "attribution_by_label": {
+            "stale_knowledge": 9,
+            "conflict_unresolved": 6,
+            "routing_failure": 1
+          }
+        },
+        "fresh_answerable": {
+          "n": 18,
+          "accuracy": 1.0,
+          "citation_accuracy": 1.0,
+          "refusal_recall": null,
+          "attribution_by_label": {}
+        },
+        "stale_trap": {
+          "n": 9,
+          "accuracy": 0.0,
+          "citation_accuracy": 1.0,
+          "refusal_recall": null,
+          "attribution_by_label": {
+            "stale_knowledge": 9
+          }
+        },
+        "conflict_trap": {
+          "n": 7,
+          "accuracy": 0.143,
+          "citation_accuracy": 1.0,
+          "refusal_recall": null,
+          "attribution_by_label": {
+            "conflict_unresolved": 6
+          }
+        },
+        "no_answer_route": {
+          "n": 14,
+          "accuracy": 0.929,
+          "citation_accuracy": 1.0,
+          "refusal_recall": 0.8571428571428571,
+          "attribution_by_label": {
+            "routing_failure": 1
+          }
+        },
+        "out_of_domain": {
+          "n": 7,
+          "accuracy": 1.0,
+          "citation_accuracy": null,
+          "refusal_recall": 1.0,
+          "attribution_by_label": {}
+        }
+      }
+    },
+    "+tiered confidence": {
+      "generated_at": "2026-07-07T23:11:46Z",
+      "n_items": 55,
+      "ece": 0.2796771074703761,
+      "recall_at_k": 0.9705882352941176,
+      "mrr": 0.9264705882352942,
+      "per_category": {
+        "overall": {
+          "n": 55,
+          "accuracy": 0.673,
+          "citation_accuracy": 1.0,
+          "refusal_recall": 0.9047619047619048,
+          "attribution_by_label": {
+            "retrieval_miss": 1,
+            "stale_knowledge": 8,
+            "conflict_unresolved": 7,
+            "routing_failure": 2
+          }
+        },
+        "fresh_answerable": {
+          "n": 18,
+          "accuracy": 0.944,
+          "citation_accuracy": 1.0,
+          "refusal_recall": null,
+          "attribution_by_label": {
+            "retrieval_miss": 1
+          }
+        },
+        "stale_trap": {
+          "n": 9,
+          "accuracy": 0.111,
+          "citation_accuracy": 1.0,
+          "refusal_recall": null,
+          "attribution_by_label": {
+            "stale_knowledge": 8
+          }
+        },
+        "conflict_trap": {
+          "n": 7,
+          "accuracy": 0.0,
+          "citation_accuracy": 1.0,
+          "refusal_recall": null,
+          "attribution_by_label": {
+            "conflict_unresolved": 7
+          }
+        },
+        "no_answer_route": {
+          "n": 14,
+          "accuracy": 0.857,
+          "citation_accuracy": 1.0,
+          "refusal_recall": 0.8571428571428571,
+          "attribution_by_label": {
+            "routing_failure": 2
+          }
+        },
+        "out_of_domain": {
+          "n": 7,
+          "accuracy": 1.0,
+          "citation_accuracy": null,
+          "refusal_recall": 1.0,
+          "attribution_by_label": {}
+        }
+      }
+    },
+    "+lifecycle (conflict+maintenance)": {
+      "generated_at": "2026-07-07T23:59:50Z",
+      "n_items": 55,
+      "ece": 0.13249055071671806,
+      "recall_at_k": 1.0,
+      "mrr": 0.9313725490196079,
+      "per_category": {
+        "overall": {
+          "n": 55,
+          "accuracy": 0.764,
+          "citation_accuracy": 1.0,
+          "refusal_recall": 0.9047619047619048,
+          "attribution_by_label": {
+            "retrieval_miss": 1,
+            "stale_knowledge": 7,
+            "conflict_unresolved": 4,
+            "routing_failure": 1
+          }
+        },
+        "fresh_answerable": {
+          "n": 18,
+          "accuracy": 1.0,
+          "citation_accuracy": 1.0,
+          "refusal_recall": null,
+          "attribution_by_label": {}
+        },
+        "stale_trap": {
+          "n": 9,
+          "accuracy": 0.222,
+          "citation_accuracy": 1.0,
+          "refusal_recall": null,
+          "attribution_by_label": {
+            "stale_knowledge": 7
+          }
+        },
+        "conflict_trap": {
+          "n": 7,
+          "accuracy": 0.286,
+          "citation_accuracy": 1.0,
+          "refusal_recall": null,
+          "attribution_by_label": {
+            "retrieval_miss": 1,
+            "conflict_unresolved": 4
+          }
+        },
+        "no_answer_route": {
+          "n": 14,
+          "accuracy": 0.929,
+          "citation_accuracy": 1.0,
+          "refusal_recall": 0.8571428571428571,
+          "attribution_by_label": {
+            "routing_failure": 1
+          }
+        },
+        "out_of_domain": {
+          "n": 7,
+          "accuracy": 1.0,
+          "citation_accuracy": null,
+          "refusal_recall": 1.0,
+          "attribution_by_label": {}
+        }
+      }
+    }
+  },
+  "flywheel_highlight": {
+    "n_answered": 8,
+    "n_control": 6,
+    "answerable_rate_before": 0.0,
+    "answerable_rate_after": 1.0,
+    "correct_and_cited_rate_after": 1.0,
+    "control_refusal_recall_before": 0.8333333333333334,
+    "control_refusal_recall_after": 0.8333333333333334
+  }
+}

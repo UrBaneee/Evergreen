@@ -1,0 +1,134 @@
+[
+  {
+    "doc_id": "s01",
+    "path": "data/generated/v1/slack/s01.json"
+  },
+  {
+    "doc_id": "s02",
+    "path": "data/generated/v1/slack/s02.json"
+  },
+  {
+    "doc_id": "s03",
+    "path": "data/generated/v1/slack/s03.json"
+  },
+  {
+    "doc_id": "s04",
+    "path": "data/generated/v1/slack/s04.json"
+  },
+  {
+    "doc_id": "s05",
+    "path": "data/generated/v1/slack/s05.json"
+  },
+  {
+    "doc_id": "s06",
+    "path": "data/generated/v1/slack/s06.json"
+  },
+  {
+    "doc_id": "s07",
+    "path": "data/generated/v1/slack/s07.json"
+  },
+  {
+    "doc_id": "s08",
+    "path": "data/generated/v1/slack/s08.json"
+  },
+  {
+    "doc_id": "s09",
+    "path": "data/generated/v1/slack/s09.json"
+  },
+  {
+    "doc_id": "s10",
+    "path": "data/generated/v1/slack/s10.json"
+  },
+  {
+    "doc_id": "s11",
+    "path": "data/generated/v1/slack/s11.json"
+  },
+  {
+    "doc_id": "s12",
+    "path": "data/generated/v1/slack/s12.json"
+  },
+  {
+    "doc_id": "s13",
+    "path": "data/generated/v1/slack/s13.json"
+  },
+  {
+    "doc_id": "s14",
+    "path": "data/generated/v1/slack/s14.json"
+  },
+  {
+    "doc_id": "s15",
+    "path": "data/generated/v1/slack/s15.json"
+  },
+  {
+    "doc_id": "s16",
+    "path": "data/generated/v1/slack/s16.json"
+  },
+  {
+    "doc_id": "s17",
+    "path": "data/generated/v1/slack/s17.json"
+  },
+  {
+    "doc_id": "s18",
+    "path": "data/generated/v1/slack/s18.json"
+  },
+  {
+    "doc_id": "s19",
+    "path": "data/generated/v1/slack/s19.json"
+  },
+  {
+    "doc_id": "s20",
+    "path": "data/generated/v1/slack/s20.json"
+  },
+  {
+    "doc_id": "w01",
+    "path": "data/generated/v1/wiki/w01.json"
+  },
+  {
+    "doc_id": "w02",
+    "path": "data/generated/v1/wiki/w02.json"
+  },
+  {
+    "doc_id": "w03",
+    "path": "data/generated/v1/wiki/w03.json"
+  },
+  {
+    "doc_id": "w04",
+    "path": "data/generated/v1/wiki/w04.json"
+  },
+  {
+    "doc_id": "w05",
+    "path": "data/generated/v1/wiki/w05.json"
+  },
+  {
+    "doc_id": "t01",
+    "path": "data/generated/v1/tickets/t01.json"
+  },
+  {
+    "doc_id": "t02",
+    "path": "data/generated/v1/tickets/t02.json"
+  },
+  {
+    "doc_id": "t03",
+    "path": "data/generated/v1/tickets/t03.json"
+  },
+  {
+    "doc_id": "t04",
+    "path": "data/generated/v1/tickets/t04.json"
+  },
+  {
+    "doc_id": "t05",
+    "path": "data/generated/v1/tickets/t05.json"
+  },
+  {
+    "doc_id": "t06",
+    "path": "data/generated/v1/tickets/t06.json"
+  },
+  {
+    "doc_id": "t07",
+    "path": "data/generated/v1/tickets/t07.json"
+  },
+  {
+    "doc_id": "t08",
+    "path": "data/generated/v1/tickets/t08.json"
+  }
+]

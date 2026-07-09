@@ -1,0 +1,57 @@
+{
+  "doc_id": "t03",
+  "type": "ticket",
+  "seeded_defects": [
+    "dup-001"
+  ],
+  "content": {
+    "ticket_id": "TW-4821",
+    "title": "How do I safely rotate our Query API key?",
+    "requester": "Nadia Fuchs",
+    "assignee": "aisha",
+    "status": "Resolved",
+    "created_at": "2025-11-12T09:14:00Z",
+    "comments": [
+      {
+        "author": "Nadia Fuchs",
+        "ts": "2025-11-12T09:14:00Z",
+        "text": "Hi team — our security policy requires us to rotate API credentials quarterly, and our Ternwave Query API key is due. What's the recommended way to do this without dropping any events or breaking our reporting integration in the middle of it?"
+      },
+      {
+        "author": "aisha",
+        "ts": "2025-11-12T10:02:00Z",
+        "text": "Hi Nadia! Great question and thanks for being proactive about it. Let me loop in one of our API platform engineers to give you the exact steps — I want to make sure you don't hit any downtime. One sec."
+      },
+      {
+        "author": "aisha",
+        "ts": "2025-11-12T10:05:00Z",
+        "text": "@devon — can you confirm the safe rotation flow for a customer-facing Query API key? Nadia wants to rotate without interrupting traffic."
+      },
+      {
+        "author": "devon",
+        "ts": "2025-11-12T11:20:00Z",
+        "text": "Hey Nadia, Devon here from the API platform team. The key thing is to overlap the old and new keys so nothing breaks. Start by generating a fresh key in the admin console — that new key is live immediately alongside your existing one. Then swap it into your application's config wherever the old key is referenced. Once that's deployed, keep an eye on the API traffic and confirm you're seeing requests come through on the new key. After you've verified it's actually being used, don't revoke the old one right away — leave it active for about 24 hours as a safety buffer in case some cached config or a straggling service is still using it. Once that window passes cleanly, go ahead and revoke the old key. That way there's zero downtime."
+      },
+      {
+        "author": "Nadia Fuchs",
+        "ts": "2025-11-12T14:47:00Z",
+        "text": "That's really helpful, thank you. Quick clarification — when I create the new key, do I need to re-specify the same scopes/permissions, or does it inherit them?"
+      },
+      {
+        "author": "devon",
+        "ts": "2025-11-12T15:31:00Z",
+        "text": "You'll set the scopes on the new key at creation time — it doesn't inherit them automatically, so just mirror whatever your current key has (read-only vs full query access, etc.). If you're unsure what your existing key is scoped to, the admin console shows it on the key detail page."
+      },
+      {
+        "author": "Nadia Fuchs",
+        "ts": "2025-11-13T16:22:00Z",
+        "text": "Perfect. Created the new key, matched the scopes, deployed the config change yesterday, and I can confirm traffic is flowing on the new key. I'll revoke the old one tomorrow after the 24h buffer. Thanks both!"
+      },
+      {
+        "author": "aisha",
+        "ts": "2025-11-13T16:40:00Z",
+        "text": "Awesome, glad that went smoothly! I'll mark this resolved — feel free to reopen if the old key revocation causes any surprises. 🎉"
+      }
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "doc_id": "s13",
+  "type": "slack",
+  "seeded_defects": [
+    "conflict-003/side_b"
+  ],
+  "content": {
+    "channel": "#customer-success",
+    "topic_summary": "Question about why a customer's scheduled report arrived at an unexpected time, resolved by clarifying timezone behavior after Q1 update",
+    "messages": [
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:12:00Z",
+        "text": "hey CS folks, got a prospect asking about scheduled reports — they said their test report came at a weird time and they thought it'd be UTC. is that expected?"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:15:00Z",
+        "text": "yep that's expected! scheduled reports run in the account's local timezone since the Q1 update. so if their account is set to say EST, a 9am report goes out at 9am eastern, not UTC"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:16:00Z",
+        "text": "ohh ok that makes way more sense. so it keys off the account tz setting, not the individual user?"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:17:00Z",
+        "text": "correct, it's the account-level timezone. you can check it under settings > general"
+      },
+      {
+        "user": "tom",
+        "ts": "2026-05-14T09:22:00Z",
+        "text": "good to know, i've had a couple prospects confused about this too. used to be all UTC before"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:23:00Z",
+        "text": "right, the old behavior was UTC for everyone but that tripped people up constantly. much cleaner now"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:25:00Z",
+        "text": "perfect, i'll let them know. so if they want a report at 9am their time they just set the account tz correctly and schedule for 9? 🙏"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T09:26:00Z",
+        "text": "exactly 👍 set the account tz first, then any schedule respects it automatically"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T09:27:00Z",
+        "text": "amazing, thanks aisha!"
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "doc_id": "s16",
+  "type": "slack",
+  "seeded_defects": [],
+  "content": {
+    "channel": "#support-eng",
+    "topic_summary": "Debugging why a customer's events aren't showing up in their dashboard; root cause turns out to be a schema-validation drop from a malformed SDK payload.",
+    "messages": [
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:14:00Z",
+        "text": "hey team, customer Brightloop says events from their iOS app stopped showing in their dashboard since ~yesterday afternoon. web events still flowing fine. anyone seen this?"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:15:20Z",
+        "text": "they swear they didn't change anything 🙃"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:22:10Z",
+        "text": "famous last words lol. did you check the ingest reject metrics for their project id?"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:24:00Z",
+        "text": "not yet, where do i look for that?"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-12T09:31:45Z",
+        "text": "gotcha you'll hit a lot: events that fail schema validation don't 404 or error back to the SDK — they get silently routed to the `ingest_dead_letter` table in the warehouse. so from the customer's side it looks like nothing happened, but the events did arrive."
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-12T09:32:30Z",
+        "text": "query it: `select event_name, reject_reason, count(*) from ingest_dead_letter where project_id = '<id>' and received_at > now() - interval '2 days' group by 1,2 order by 3 desc`"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:41:12Z",
+        "text": "ok ran it. 48k rows, reject_reason = 'timestamp_out_of_range' for basically all the iOS ones 👀"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:43:50Z",
+        "text": "classic. that fires when the event `ts` is more than 24h in the future or before 2010. usually a device clock issue OR they're sending epoch seconds where we expect epoch millis"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-12T09:45:05Z",
+        "text": "yep. if it's the millis/seconds thing the timestamps in dead_letter will look like they're in ~1970 or way in the future. check a sample row"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:49:30Z",
+        "text": "confirmed — ts values are like 1.7 billion = seconds. so their new iOS build is sending seconds instead of millis. they must've shipped an SDK integration change"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:52:00Z",
+        "text": "there it is. the SDK expects millis. tell them to multiply by 1000 or use our `Ternwave.now()` helper which formats it correctly"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:54:40Z",
+        "text": "amazing. and for the 48k already-dropped events — can we recover those or are they gone?"
+      },
+      {
+        "user": "sam",
+        "ts": "2026-05-12T10:02:15Z",
+        "text": "we can. dead_letter rows are retained 30 days, so file a backfill request and we can re-ingest them once you correct the ts field. ping me the project id and time window and i'll queue it after they fix the build."
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T10:04:00Z",
+        "text": "perfect, writing up the customer reply now. thanks both 🙏 saving this thread forever"
+      }
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "doc_id": "s05",
+  "type": "slack",
+  "seeded_defects": [
+    "conflict-001/side_a"
+  ],
+  "content": {
+    "channel": "#platform-eng",
+    "topic_summary": "Erin asks how to push a fix to prod; Devon explains the fastest deploy path.",
+    "messages": [
+      {
+        "user": "erin",
+        "ts": "2026-06-18T14:02:11Z",
+        "text": "quick q — I've got a small fix merged and I need to get it out to prod. what's the actual process for deploying? still figuring out the workflow here 😅"
+      },
+      {
+        "user": "tom",
+        "ts": "2026-06-18T14:03:40Z",
+        "text": "oh this is more a platform thing, devon or maya would know better than me"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-06-18T14:04:02Z",
+        "text": "yeah figured, just don't want to break anything on day one lol"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-06-18T14:06:19Z",
+        "text": "easy — just run `make deploy-prod` from the release branch. that's the fastest way."
+      },
+      {
+        "user": "erin",
+        "ts": "2026-06-18T14:07:05Z",
+        "text": "oh nice, that's it? do I need to be on a specific branch first?"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-06-18T14:08:12Z",
+        "text": "yep, checkout the release branch, then `make deploy-prod`. it handles the build and push for you"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-06-18T14:08:44Z",
+        "text": "amazing, way simpler than I expected"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-06-18T14:09:20Z",
+        "text": "👍 make sure your change is actually merged into release first though, otherwise you'll ship an old artifact"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-06-18T14:10:55Z",
+        "text": "got it — it's merged. running it now"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-06-18T14:15:31Z",
+        "text": "deploy went through 🎉 thanks devon!"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-06-18T14:16:02Z",
+        "text": "np, welcome to prod 😄"
+      }
+    ]
+  }
+}

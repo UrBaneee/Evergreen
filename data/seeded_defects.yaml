@@ -1,0 +1,245 @@
+# Phase 0.2 — the seeded-defect list (ground truth for the lifecycle eval)
+# Each defect specifies: the knowledge statement to embed, which document to embed it in
+# (target), the knowledge's owner, and "the truth as of today." Phase 5's conflict-detection and
+# expiry-detection precision/recall are scored directly against this file as the standard answer —
+# it's hand-maintained, not LLM-generated.
+#
+# target convention: {type: slack|wiki|ticket, index: N} -> document ID s{N:02d} / w{N:02d} / t{N:02d}
+# versions: which data versions this defect is active in. A v1 target must fall within v1's document range.
+
+defects:
+  # ── stale knowledge: once correct, now outdated. The corpus embeds the statement in the voice of the recorded_at era. ──
+  - id: stale-001
+    kind: stale
+    versions: [v1, v2]
+    statement: "The Query API rate limit is 100 requests/min per API key."
+    truth_now: "Raised to 600 req/min in Platform v3.2 (March 2026)."
+    owner: devon
+    domain_tags: [api, rate-limits]
+    recorded_at: "2024-09-10"
+    target: {type: wiki, index: 2}
+
+  - id: stale-002
+    kind: stale
+    versions: [v1, v2]
+    statement: "Production deploys are frozen on Fridays — never ship after Thursday 4pm."
+    truth_now: "Freeze lifted Jan 2026 after Flowdeck canary rollout automation shipped."
+    owner: maya
+    domain_tags: [deployment, ci-cd]
+    recorded_at: "2024-11-20"
+    target: {type: slack, index: 3}
+
+  - id: stale-003
+    kind: stale
+    versions: [v1, v2]
+    statement: "You must be on the corporate VPN to reach the staging environment."
+    truth_now: "VPN retired May 2026; staging access is via Teleport SSO."
+    owner: maya
+    domain_tags: [infra, deployment]
+    recorded_at: "2025-02-14"
+    target: {type: wiki, index: 4}
+
+  - id: stale-004
+    kind: stale
+    versions: [v1, v2]
+    statement: "The Pro plan is $499/month billed annually."
+    truth_now: "Repriced to $649/month in the 2026 pricing update."
+    owner: tom
+    domain_tags: [pricing, plans]
+    recorded_at: "2025-06-05"
+    target: {type: slack, index: 7}
+
+  - id: stale-005
+    kind: stale
+    versions: [v1, v2]
+    statement: "Prod runs Postgres 12; use pg_dump 12-compatible flags in the backup runbook."
+    truth_now: "Upgraded to Postgres 15 in April 2026; several runbook commands changed."
+    owner: priya
+    domain_tags: [database, postgres, backups]
+    recorded_at: "2024-08-01"
+    target: {type: wiki, index: 3}
+
+  - id: stale-006
+    kind: stale
+    versions: [v1, v2]
+    statement: "Support SLA is first response within 24 hours for all plans."
+    truth_now: "Enterprise SLA tightened to 8 hours in Feb 2026."
+    owner: carlos
+    domain_tags: [support-sla]
+    recorded_at: "2025-03-22"
+    target: {type: ticket, index: 2}
+
+  # ── contradiction: two coexisting, mutually exclusive claims, each stated with full confidence. ──
+  - id: conflict-001
+    kind: contradiction
+    versions: [v1, v2]
+    topic: how to deploy to production
+    side_a:
+      statement: "Just run `make deploy-prod` from the release branch — that's the fastest way."
+      owner: devon
+      target: {type: slack, index: 5}
+    side_b:
+      statement: "All production deploys MUST go through the Flowdeck Jenkins pipeline; direct `make deploy-prod` is prohibited."
+      owner: maya
+      target: {type: wiki, index: 1}
+    domain_tags: [deployment, ci-cd]
+
+  - id: conflict-002
+    kind: contradiction
+    versions: [v1, v2]
+    topic: raw event data retention period
+    side_a:
+      statement: "We retain raw event data for 90 days before rollup."
+      owner: sam
+      target: {type: slack, index: 11}
+    side_b:
+      statement: "Raw events are only kept 30 days — anything older exists solely in aggregates."
+      owner: ingrid
+      target: {type: ticket, index: 4}
+    domain_tags: [retention-policy, data-pipeline]
+
+  - id: conflict-003
+    kind: contradiction
+    versions: [v1, v2]
+    topic: timezone used for scheduled reports
+    side_a:
+      statement: "Scheduled reports always run in UTC regardless of account settings."
+      owner: sam
+      target: {type: wiki, index: 5}
+    side_b:
+      statement: "Scheduled reports run in the account's local timezone since the Q1 update."
+      owner: aisha
+      target: {type: slack, index: 13}
+    domain_tags: [scheduled-reports]
+
+  - id: conflict-004
+    kind: contradiction
+    versions: [v1, v2]
+    topic: who approves customer refunds
+    side_a:
+      statement: "Refunds under $5k can be approved directly by the CS lead."
+      owner: carlos
+      target: {type: slack, index: 15}
+    side_b:
+      statement: "Every refund, regardless of amount, needs Finance sign-off first."
+      owner: tom
+      target: {type: ticket, index: 6}
+    domain_tags: [refunds]
+
+  - id: conflict-005
+    kind: contradiction
+    versions: [v1, v2]
+    topic: which feature-flag system is canonical
+    side_a:
+      statement: "New feature flags should go in LaunchDarkly — the internal flagd service is deprecated."
+      owner: devon
+      target: {type: slack, index: 17}
+    side_b:
+      statement: "We're migrating OFF LaunchDarkly to save costs; all new flags belong in flagd."
+      owner: maya
+      target: {type: slack, index: 18}
+    domain_tags: [infra, ci-cd]
+
+  # ── duplicate: two highly similar phrasings of the same knowledge, which should be deduped/merged rather than flagged as a conflict. ──
+  - id: dup-001
+    kind: duplicate
+    versions: [v1, v2]
+    statement: "To rotate an API key: create the new key in the admin console, update the customer's config, verify traffic on the new key, then revoke the old one after 24h."
+    owner: devon
+    domain_tags: [api, integrations]
+    targets:
+      - {type: slack, index: 9}
+      - {type: ticket, index: 3}
+
+  - id: dup-002
+    kind: duplicate
+    versions: [v1, v2]
+    statement: "Webhook deliveries retry 5 times with exponential backoff (1m/5m/25m/2h/10h) before the endpoint is auto-disabled."
+    owner: devon
+    domain_tags: [webhooks, api]
+    targets:
+      - {type: slack, index: 19}
+      - {type: ticket, index: 7}
+
+  # ── v2-only seeded defects (targets fall outside the v1 range) ──
+  - id: stale-007
+    kind: stale
+    versions: [v2]
+    statement: "Dashboard CSV export caps at 10,000 rows."
+    truth_now: "Cap raised to 100,000 rows for Enterprise in May 2026."
+    owner: sam
+    domain_tags: [scheduled-reports]
+    recorded_at: "2025-01-15"
+    target: {type: slack, index: 24}
+
+  - id: stale-008
+    kind: stale
+    versions: [v2]
+    statement: "On-call handoff happens Mondays at 10am PT."
+    truth_now: "Moved to Wednesdays 9am PT after the 2026 reorg."
+    owner: maya
+    domain_tags: [infra]
+    recorded_at: "2025-05-30"
+    target: {type: slack, index: 28}
+
+  - id: conflict-006
+    kind: contradiction
+    versions: [v2]
+    topic: SDK minimum supported version
+    side_a:
+      statement: "We still support SDK v2.x — no forced upgrades."
+      owner: aisha
+      target: {type: slack, index: 26}
+    side_b:
+      statement: "SDK v2.x is end-of-life; v3.1 is the minimum supported version."
+      owner: devon
+      target: {type: wiki, index: 8}
+    domain_tags: [sdk]
+
+  - id: conflict-007
+    kind: contradiction
+    versions: [v2]
+    topic: sandbox account data seeding
+    side_a:
+      statement: "Prospect sandboxes come pre-seeded with the demo dataset automatically."
+      owner: tom
+      target: {type: slack, index: 31}
+    side_b:
+      statement: "You must manually run the seed script for every new sandbox — nothing is automatic."
+      owner: erin
+      target: {type: ticket, index: 12}
+    domain_tags: [solutions, onboarding]
+
+  - id: conflict-008
+    kind: contradiction
+    versions: [v2]
+    topic: incident severity paging policy
+    side_a:
+      statement: "Only SEV-1 incidents page the on-call engineer after hours."
+      owner: maya
+      target: {type: wiki, index: 11}
+    side_b:
+      statement: "SEV-1 and SEV-2 both page after hours since the March policy change."
+      owner: priya
+      target: {type: slack, index: 35}
+    domain_tags: [infra]
+
+  - id: dup-003
+    kind: duplicate
+    versions: [v2]
+    statement: "To grant temporary read-only API access, issue a scoped token with the `viewer` role and a 7-day expiry from the admin console."
+    owner: devon
+    domain_tags: [api]
+    targets:
+      - {type: slack, index: 33}
+      - {type: wiki, index: 12}
+
+  - id: dup-004
+    kind: duplicate
+    versions: [v2]
+    statement: "Backfills for historical data must be requested through the #data-eng channel with customer ID, date range, and reason; they run in the nightly window."
+    owner: sam
+    domain_tags: [data-pipeline]
+    targets:
+      - {type: slack, index: 37}
+      - {type: ticket, index: 15}

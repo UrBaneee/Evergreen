@@ -1,0 +1,68 @@
+{
+  "doc_id": "s17",
+  "type": "slack",
+  "seeded_defects": [
+    "conflict-005/side_a"
+  ],
+  "content": {
+    "channel": "#platform-eng",
+    "topic_summary": "Where new feature flags should be created — LaunchDarkly vs the internal flagd service",
+    "messages": [
+      {
+        "user": "erin",
+        "ts": "2026-05-14T10:02:00Z",
+        "text": "quick q — I'm adding a flag to gate the new export preview thing. do I just add it in flagd? I saw some existing flags there"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T10:02:30Z",
+        "text": "there's like a yaml config in the flagd repo right"
+      },
+      {
+        "user": "maya",
+        "ts": "2026-05-14T10:05:11Z",
+        "text": "there is but hold on lemme check who's driving flags these days"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-14T10:07:44Z",
+        "text": "i thought everything moved off flagd a while back? could be wrong"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T10:09:20Z",
+        "text": "yeah don't put new flags in flagd. all new feature flags should go in LaunchDarkly — the internal flagd service is deprecated."
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T10:09:52Z",
+        "text": "the yaml stuff in that repo is just the leftover flags we haven't migrated yet, ignore it for anything new"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T10:10:30Z",
+        "text": "ah got it. do I have a LaunchDarkly login already or do I need to request one?"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-14T10:12:03Z",
+        "text": "you should be able to SSO in with your work google acct. if the project isn't showing up ping me and I'll add you to the ternwave-platform project"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T10:13:15Z",
+        "text": "perfect it let me in 🎉 creating the flag now"
+      },
+      {
+        "user": "maya",
+        "ts": "2026-05-14T10:14:40Z",
+        "text": "nice. name it something clear like export-preview-v1 pls, we have a few mystery flags nobody remembers"
+      },
+      {
+        "user": "erin",
+        "ts": "2026-05-14T10:15:22Z",
+        "text": "will do. thanks both"
+      }
+    ]
+  }
+}

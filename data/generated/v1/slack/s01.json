@@ -1,0 +1,76 @@
+{
+  "doc_id": "s01",
+  "type": "slack",
+  "seeded_defects": [],
+  "content": {
+    "channel": "#platform-help",
+    "topic_summary": "Support engineer asks how to grant a customer temporary read-only API access; Devon explains the scoped token process and a key gotcha about expiry.",
+    "messages": [
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:14:00Z",
+        "text": "hey, a customer (Northlake Retail) wants read-only API access for their new analyst for like 2 weeks. what's the right way to set this up? don't want to hand out a full key"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:14:22Z",
+        "text": "is there a temp token thing?"
+      },
+      {
+        "user": "tom",
+        "ts": "2026-05-12T09:17:40Z",
+        "text": "i think there's a scoped token feature but idk the read-only part, devon would know"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:25:03Z",
+        "text": "yep. don't create a normal API key for this. use a scoped token via Flowdeck: `flowdeck tokens create --tenant <tenant_id> --scope query:read --ttl 14d`"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:25:44Z",
+        "text": "the `query:read` scope only allows GETs against the Query API — no writes, no config changes, no export triggers. exactly what you want for an analyst"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:26:30Z",
+        "text": "oh nice, and the ttl auto-expires it? no cleanup needed?"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:28:10Z",
+        "text": "mostly yes but here's the gotcha: the token stops working at ttl BUT it stays listed in the tenant's token table until the nightly reaper runs. so if the customer sees it in their dashboard after expiry and panics, that's expected. it's dead, just not swept yet"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:29:02Z",
+        "text": "also max ttl for a customer-scoped token is 30d. if you try to set longer it silently clamps to 30d, which has confused people before"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:30:15Z",
+        "text": "good to know. do i need approval to run this or can support do it directly?"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:32:40Z",
+        "text": "support can self-serve for read-only scopes. anything with write/admin scope needs a Platform sign-off in the ticket. read-only is fine, just log it in the customer's account notes so we have a trail"
+      },
+      {
+        "user": "carlos",
+        "ts": "2026-05-12T09:35:12Z",
+        "text": "+1 on the account notes, we got dinged in the last SOC2 review for temp creds without a paper trail. put the requester name + reason too"
+      },
+      {
+        "user": "aisha",
+        "ts": "2026-05-12T09:36:05Z",
+        "text": "perfect. running it now with 14d, will note it. thanks both 🙏"
+      },
+      {
+        "user": "devon",
+        "ts": "2026-05-12T09:37:20Z",
+        "text": "👍 and send the token to the customer over the secure share link, not raw in email pls"
+      }
+    ]
+  }
+}

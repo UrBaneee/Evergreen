@@ -1,0 +1,55 @@
+{
+  "doc_id": "t05",
+  "type": "ticket",
+  "seeded_defects": [],
+  "content": {
+    "ticket_id": "TW-48213",
+    "title": "GDPR data deletion request — how to submit end-user erasure",
+    "requester": "Lena Fischer",
+    "assignee": "ingrid",
+    "status": "resolved",
+    "created_at": "2026-05-18T09:12:00Z",
+    "comments": [
+      {
+        "author": "Lena Fischer",
+        "ts": "2026-05-18T09:12:00Z",
+        "text": "Hi, we received a GDPR erasure request from one of our end-users and need to delete all their event data from Ternwave. What's the process? We're on the Growth plan. Time-sensitive since we have 30 days to comply under GDPR."
+      },
+      {
+        "author": "aisha",
+        "ts": "2026-05-18T10:41:00Z",
+        "text": "Hi Lena, thanks for reaching out. We fully support GDPR Article 17 erasure requests. Let me loop in our data team for the exact procedure and turnaround. In the meantime — could you tell me whether you're identifying the user by your own user_id, or by the Ternwave distinct_id? That affects how we scope the deletion."
+      },
+      {
+        "author": "Lena Fischer",
+        "ts": "2026-05-18T11:03:00Z",
+        "text": "We identify them by our internal user_id, e.g. usr_88213. We set that as the identity when calling the SDK's identify() method."
+      },
+      {
+        "author": "ingrid",
+        "ts": "2026-05-18T13:20:00Z",
+        "text": "Hi Lena, Ingrid here from Data Engineering. Here's the process:\n\n1. Submit the erasure request via the Data Subject Request form in your dashboard (Settings → Privacy → Deletion Requests), or email privacy@ternwave.io with the user_id. The in-app form is preferred because it auto-logs the request for our audit trail.\n2. We run deletion against both the live ingest pipeline and the warehouse. Important gotcha: because you identify via user_id, we resolve that to the underlying distinct_id(s) first — a single user can map to multiple distinct_ids if they used identify() across devices before logging in. We delete all mapped identities, so you don't need to enumerate devices.\n3. SLA: we complete erasure within 14 calendar days, well inside the GDPR 30-day window. You'll get a written confirmation with the count of events purged.\n\nOne thing to be aware of: already-generated scheduled reports and CSV exports you've downloaded are NOT retroactively scrubbed — those are your copies to manage. Deletion covers our platform (dashboards, query API, warehouse) plus backups on the next backup rotation cycle (backups age out within 35 days)."
+      },
+      {
+        "author": "Lena Fischer",
+        "ts": "2026-05-18T14:02:00Z",
+        "text": "Very clear, thank you. Just submitted usr_88213 via the in-app form. Should I expect anything else?"
+      },
+      {
+        "author": "ingrid",
+        "ts": "2026-05-19T09:15:00Z",
+        "text": "Got it — I see request DSR-2026-0774 in the queue. Confirmed it resolved to 2 distinct_ids. Deletion job scheduled for tonight's run; you'll get the confirmation email once it completes and I'll drop a note here too."
+      },
+      {
+        "author": "ingrid",
+        "ts": "2026-05-20T08:47:00Z",
+        "text": "Done ✅ Purged 14,382 events across 2 distinct_ids from live + warehouse. Backup rotation will clear residual copies by 2026-06-24. Confirmation email sent to your privacy contact. Marking this resolved — reopen if you need anything else!"
+      },
+      {
+        "author": "Lena Fischer",
+        "ts": "2026-05-20T10:11:00Z",
+        "text": "Perfect, appreciate the quick turnaround. Closing on our end too."
+      }
+    ]
+  }
+}

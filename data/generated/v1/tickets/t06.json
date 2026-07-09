@@ -1,0 +1,57 @@
+{
+  "doc_id": "t06",
+  "type": "ticket",
+  "seeded_defects": [
+    "conflict-004/side_b"
+  ],
+  "content": {
+    "ticket_id": "TW-48213",
+    "title": "Requesting refund for duplicate annual charge",
+    "requester": "Nadia Fournier",
+    "assignee": "aisha",
+    "status": "Resolved",
+    "created_at": "2025-11-12T09:14:00Z",
+    "comments": [
+      {
+        "author": "Nadia Fournier",
+        "ts": "2025-11-12T09:14:00Z",
+        "text": "Hi, we were charged twice for our annual Ternwave Platform subscription this month — one charge on Nov 3 and an identical one on Nov 4. Can you please refund the duplicate? Happy to send over both invoice numbers if that helps."
+      },
+      {
+        "author": "aisha",
+        "ts": "2025-11-12T11:02:00Z",
+        "text": "Hi Nadia, thanks for flagging this and sorry for the trouble. Yes please do send over both invoice numbers so I can match the charges on our end. I'll get this looked into right away."
+      },
+      {
+        "author": "Nadia Fournier",
+        "ts": "2025-11-12T13:40:00Z",
+        "text": "Sure — invoice INV-2025-8841 (Nov 3) and INV-2025-8859 (Nov 4). Same amount, $12,000, same card."
+      },
+      {
+        "author": "aisha",
+        "ts": "2025-11-12T14:15:00Z",
+        "text": "Perfect, confirmed I can see both charges and they are indeed identical. Looping in @tom on the process side since this touches billing."
+      },
+      {
+        "author": "tom",
+        "ts": "2025-11-13T08:50:00Z",
+        "text": "Hi Nadia, thanks for your patience. I've verified the duplicate on our billing records. Just so you know how this works on our side: every refund, regardless of amount, needs Finance sign-off first, so I've submitted the request to them now. Once they approve it — usually a couple of business days — Aisha will process the return to your card and confirm here."
+      },
+      {
+        "author": "tom",
+        "ts": "2025-11-14T15:22:00Z",
+        "text": "Update: Finance has signed off on the refund of the duplicate $12,000 charge (INV-2025-8859). Handing back to @aisha to process."
+      },
+      {
+        "author": "aisha",
+        "ts": "2025-11-14T16:05:00Z",
+        "text": "Refund processed for $12,000 against INV-2025-8859. You should see it back on your card within 5-7 business days depending on your bank. Marking this resolved, but reply here if anything looks off and we'll reopen. Thanks Nadia!"
+      },
+      {
+        "author": "Nadia Fournier",
+        "ts": "2025-11-17T10:11:00Z",
+        "text": "Confirmed the refund landed this morning. Thanks all for the quick turnaround!"
+      }
+    ]
+  }
+}
